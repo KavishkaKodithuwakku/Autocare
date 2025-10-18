@@ -1,59 +1,44 @@
-package com.example.autocare
+package com.example.autocare.ui
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.example.autocare.R
+import com.example.autocare.adapter.MessageAdapter
+import com.example.autocare.model.Message
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
-
-/**
- * A simple [Fragment] subclass.
- * Use the [MessagesFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
 class MessagesFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
-        }
-    }
+    private lateinit var recyclerMessages: RecyclerView
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_messages, container, false)
-    }
+        val view = inflater.inflate(R.layout.fragment_messages, container, false)
+        recyclerMessages = view.findViewById(R.id.recyclerMessages)
 
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment MessagesFragment.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            MessagesFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
-                }
-            }
+        val messages = listOf(
+            Message("Sujith Auto", "The check engine light is on", "08:43", R.drawable.ic_profile),
+            Message("Royal Auto Distributors", "hello", "Tue", R.drawable.ic_car1),
+            Message("Unique Auto", "How much", "Sun", R.drawable.ic_car2),
+            Message("Auto Miraj", "Okay no problem", "23 Mar", R.drawable.ic_car3),
+            Message("P&D Mechanics", "😄", "18 Mar", R.drawable.ic_car4)
+        )
+
+        recyclerMessages.layoutManager = LinearLayoutManager(requireContext())
+        recyclerMessages.adapter = MessageAdapter(messages) { message ->
+            // Handle message click → e.g. open ChatActivity
+        }
+
+        view.findViewById<View>(R.id.btnBack).setOnClickListener {
+            requireActivity().onBackPressed()
+        }
+
+        return view
     }
 }
