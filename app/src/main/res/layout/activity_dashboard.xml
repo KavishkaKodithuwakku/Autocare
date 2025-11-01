@@ -1,6 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#F6F8FE">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <!-- Main content fragment container -->
+    <FrameLayout
+        android:id="@+id/nav_host_fragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" >
+
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/bottomNav"
+            android:layout_width="match_parent"
+            android:layout_height="81dp"
+            android:layout_gravity="bottom"
+            android:background="@drawable/bg_bottom_nav"
+            app:itemIconTint="@null"
+            app:itemTextColor="@null"
+            app:labelVisibilityMode="unlabeled"
+            app:menu="@menu/bottom_nav_menu" />
+
+    </FrameLayout>
+
+    <!-- Bottom Navigation Bar -->
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
+
