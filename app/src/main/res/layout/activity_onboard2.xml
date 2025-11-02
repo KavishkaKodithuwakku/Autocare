@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/dark_background"
+    tools:context=".Onboard.Onboard2Activity">
+
+<ImageView
+android:id="@+id/onboardImage2"
+android:layout_width="0dp"
+android:layout_height="300dp"
+android:layout_marginTop="60dp"
+android:layout_marginStart="30dp"
+android:layout_marginEnd="30dp"
+android:src="@drawable/ic_onboarding"
+android:scaleType="centerCrop"
+android:contentDescription="Onboarding Feature 2"
+app:layout_constraintTop_toTopOf="parent"
+app:layout_constraintStart_toStartOf="parent"
+app:layout_constraintEnd_toEndOf="parent" />
+
+<TextView
+android:id="@+id/onboardTitle2"
+android:layout_width="0dp"
+android:layout_height="wrap_content"
+android:text="Track Service History and Reminders"
+android:textSize="26sp"
+android:textColor="@color/white"
+android:textStyle="bold"
+android:gravity="center"
+android:layout_marginTop="40dp"
+android:layout_marginStart="30dp"
+android:layout_marginEnd="30dp"
+app:layout_constraintTop_toBottomOf="@id/onboardImage2"
+app:layout_constraintStart_toStartOf="parent"
+app:layout_constraintEnd_toEndOf="parent" />
+
+<TextView
+android:id="@+id/onboardDesc2"
+android:layout_width="0dp"
+android:layout_height="wrap_content"
+android:text="Never miss an oil change or tire rotation again. Get smart reminders based on your driving data."
+android:textSize="16sp"
+android:textColor="@color/white_opacity_70"
+android:gravity="center"
+android:layout_marginTop="15dp"
+android:layout_marginStart="40dp"
+android:layout_marginEnd="40dp"
+app:layout_constraintTop_toBottomOf="@id/onboardTitle2"
+app:layout_constraintStart_toStartOf="parent"
+app:layout_constraintEnd_toEndOf="parent" />
+
+<Button
+android:id="@+id/buttonGetStarted"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:text="NEXT"
+    android:textColor="@color/white"
+    android:backgroundTint="@color/red_primary"
+    android:layout_marginBottom="50dp"
+    android:layout_marginStart="30dp"
+    android:layout_marginEnd="30dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="12dp"
+    app:layout_constraintBottom_toBottomOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintEnd_toEndOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
