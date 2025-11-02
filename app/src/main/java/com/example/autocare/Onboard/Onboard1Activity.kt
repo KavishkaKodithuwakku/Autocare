@@ -16,8 +16,7 @@ class Onboard1Activity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // ඔබ තවමත් Onboard2Activity.kt ගොනුව නිර්මාණය කර නොමැති නම්,
-        // මෙම Activity එකෙන් Onboard2Activity වෙත යන විට යෙදුම නැවතත් crash විය හැක.
+
 
         enableEdgeToEdge()
         setContentView(R.layout.activity_onboard1)
@@ -30,7 +29,7 @@ class Onboard1Activity : AppCompatActivity() {
 
         nextButton = findViewById(R.id.buttonNext1)
 
-        // Next Button Click Listener - Onboarding 2 වෙත යොමු කරයි
+
         nextButton.setOnClickListener {
             val intent = Intent(this, Onboard2Activity::class.java)
             startActivity(intent)

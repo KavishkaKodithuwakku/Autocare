@@ -10,7 +10,7 @@ import androidx.core.view.WindowInsetsCompat
 import com.example.autocare.R
 import com.google.android.material.textfield.TextInputEditText
 
-// 🔴 Firebase Import
+
 import com.google.firebase.auth.FirebaseAuth
 
 class ForgotPasswordActivity : AppCompatActivity() {
@@ -18,7 +18,7 @@ class ForgotPasswordActivity : AppCompatActivity() {
     private lateinit var emailEditText: TextInputEditText
     private lateinit var resetButton: Button
 
-    // 🔴 Firebase Auth Instance
+    // Firebase Auth Instance
     private lateinit var auth: FirebaseAuth
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -32,7 +32,7 @@ class ForgotPasswordActivity : AppCompatActivity() {
             insets
         }
 
-        // 🔴 Initialize Firebase Auth
+        //  Initialize Firebase Auth
         auth = FirebaseAuth.getInstance()
 
         emailEditText = findViewById(R.id.editTextEmailReset)
@@ -51,21 +51,21 @@ class ForgotPasswordActivity : AppCompatActivity() {
             return
         }
 
-        // 🔴 Firebase Authentication හරහා Password Reset Email එක යවයි
+
         auth.sendPasswordResetEmail(email)
             .addOnCompleteListener { task ->
                 if (task.isSuccessful) {
-                    // සාර්ථකව Email එක යැවූ පසු
+
                     Toast.makeText(
                         this,
                         "Password reset link sent to $email. Check your inbox.",
                         Toast.LENGTH_LONG
                     ).show()
 
-                    // සාර්ථකව Email එක යැවීමෙන් පසු, නැවත Login තිරයට යොමු කරයි
+
                     finish()
                 } else {
-                    // අසාර්ථක වූ විට (උදා: එවැනි Email එකක් ලියාපදිංචි වී නොමැති නම්)
+
                     val errorMessage = task.exception?.message ?: "Failed to send reset email. Please try again."
                     Toast.makeText(this, errorMessage, Toast.LENGTH_LONG).show()
                 }

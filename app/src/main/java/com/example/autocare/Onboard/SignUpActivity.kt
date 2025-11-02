@@ -25,7 +25,7 @@ class SignUpActivity : AppCompatActivity() {
     private lateinit var signUpButton: Button
     private lateinit var loginPrompt: TextView
 
-    // 🔴 Firebase Instances
+    //  Firebase Instances
     private lateinit var auth: FirebaseAuth
     private lateinit var db: FirebaseFirestore
 
@@ -40,23 +40,23 @@ class SignUpActivity : AppCompatActivity() {
             insets
         }
 
-        // 🔴 Firebase Instances Initialize කිරීම
+
         auth = FirebaseAuth.getInstance()
         db = FirebaseFirestore.getInstance()
 
-        // UI මූලද්‍රව්‍ය Initialize කිරීම
+
         nameEditText = findViewById(R.id.editTextName)
         emailEditText = findViewById(R.id.editTextEmail)
         passwordEditText = findViewById(R.id.editTextPassword)
         signUpButton = findViewById(R.id.buttonSignUp)
         loginPrompt = findViewById(R.id.textLoginPrompt)
 
-        // Sign Up බොත්තම
+
         signUpButton.setOnClickListener {
             performSignUp()
         }
 
-        // Login වෙත මාරු වීම
+
         loginPrompt.setOnClickListener {
             val intent = Intent(this, LoginActivity::class.java)
             startActivity(intent)
@@ -79,38 +79,37 @@ class SignUpActivity : AppCompatActivity() {
             return
         }
 
-        // 🔴 1. Firebase Authentication හරහා User ලියාපදිංචි කිරීම
         auth.createUserWithEmailAndPassword(email, password)
             .addOnCompleteListener(this) { task ->
                 if (task.isSuccessful) {
                     val user = auth.currentUser
                     if (user != null) {
-                        // 🔴 2. සාර්ථක නම් Firestore වල User Data Save කරන්න
+
                         saveUserDataToFirestore(user.uid, name, email)
                     }
 
                 } else {
-                    // අසාර්ථක වූ විට
+
                     Toast.makeText(this, "Registration failed: ${task.exception?.message}", Toast.LENGTH_LONG).show()
                 }
             }
     }
 
     private fun saveUserDataToFirestore(uid: String, name: String, email: String) {
-        // Map එකක් ලෙස User Data සකස් කිරීම
+
         val userMap = hashMapOf(
             "name" to name,
             "email" to email,
             "createdAt" to Timestamp.now()
         )
 
-        // users Collection එකේ, User ID එක Document ID ලෙස භාවිතා කර දත්ත Save කිරීම
+
         db.collection("users").document(uid)
             .set(userMap)
             .addOnSuccessListener {
                 Toast.makeText(this, "Registration Successful!", Toast.LENGTH_LONG).show()
 
-                // Login Activity වෙත මාරු වී SignUp Activity වසා දමයි
+
                 val intent = Intent(this, LoginActivity::class.java)
                 startActivity(intent)
                 finish()

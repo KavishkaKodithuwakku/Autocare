@@ -30,11 +30,11 @@ class Onboard3Activity : AppCompatActivity() {
 
         getStartedButton.setOnClickListener {
 
-            // 🔴 Login තිරය වෙත යොමු කරයි.
+
             val intent = Intent(this, LoginActivity::class.java)
             startActivity(intent)
 
-            // Onboarding Activity සියල්ල වසා දමයි
+
             finishAffinity()
         }
     }

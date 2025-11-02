@@ -1,4 +1,4 @@
-package com.example.autocare // 🔴 Onboard වෙනුවට root package එක
+package com.example.autocare
 
 import android.content.Intent
 import android.os.Bundle
@@ -13,7 +13,7 @@ import com.example.autocare.Onboard.Onboard1Activity // Onboard Package එක�
 
 class SplashActivity : AppCompatActivity() {
 
-    private val SPLASH_TIME_OUT: Long = 3000 // තත්පර 3
+    private val SPLASH_TIME_OUT: Long = 3000
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,11 +29,11 @@ class SplashActivity : AppCompatActivity() {
 
         Handler(Looper.getMainLooper()).postDelayed({
 
-            // ඊළඟට යා යුතු තිරය
+
             val intent = Intent(this, Onboard1Activity::class.java)
             startActivity(intent)
 
-            finish() // Splash Activity එක වසා දමයි
+            finish()
         }, SPLASH_TIME_OUT)
     }
 }
