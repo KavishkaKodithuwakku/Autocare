@@ -9,8 +9,11 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.autocare.DashboardActivity
+import com.example.autocare.HomeFragment
 import com.example.autocare.R
 import com.example.autocare.MainActivity
+import com.example.autocare.Onboard.ForgotPasswordActivity
 import com.google.android.material.textfield.TextInputEditText
 
 // 🔴 අවශ්‍ය Firebase Import
@@ -84,7 +87,7 @@ class LoginActivity : AppCompatActivity() {
                     Toast.makeText(this, "Login Successful!", Toast.LENGTH_LONG).show()
 
                     // MainActivity වෙත යොමු කරයි
-                    val intent = Intent(this, MainActivity::class.java)
+                    val intent = Intent(this, DashboardActivity::class.java)
                     // පෙර තිබූ Activities ඉවත් කරයි.
                     intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                     startActivity(intent)
