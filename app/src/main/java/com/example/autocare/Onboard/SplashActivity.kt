@@ -1,31 +1,39 @@
-package com.example.autocare.Onboard
+package com.example.autocare
 
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-
-import com.example.autocare.HomeFragment
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import com.example.autocare.R
+import com.example.autocare.Onboard.Onboard1Activity // Onboard Package එකේ Activity එකකට යොමු කරයි
 
-class SplashActivity: AppCompatActivity() {
+class SplashActivity : AppCompatActivity() {
 
-    private val splashTimeOut: Long = 3000 // 3 seconds
+    private val SPLASH_TIME_OUT: Long = 3000
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        enableEdgeToEdge()
         setContentView(R.layout.activity_splash)
 
-        // Hide status bar for full screen
-        supportActionBar?.hide()
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
 
         Handler(Looper.getMainLooper()).postDelayed({
-            startActivity(Intent(this, HomeFragment::class.java))
-            finish()
-        }, splashTimeOut)
 
-        // Optional: Add fade animation
-        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
+
+            val intent = Intent(this, Onboard1Activity::class.java)
+            startActivity(intent)
+
+            finish()
+        }, SPLASH_TIME_OUT)
     }
 }
