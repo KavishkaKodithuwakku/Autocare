@@ -2,4 +2,9 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="statusValid">#3CB043</color>
+    <color name="statusExpiring">#E9C46A</color>
+    <color name="statusDefault">#808080</color> <!-- A default/gray color -->
+
+
 </resources>
