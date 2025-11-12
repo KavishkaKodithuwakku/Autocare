@@ -20,7 +20,7 @@ class DashboardActivity : AppCompatActivity() {
                     replaceFragment(HomeFragment())
                     true
                 }
-                R.id.nav_favourite -> {
+                R.id.nav_document -> {
                     replaceFragment(DocumentFragment())
                     true
                 }
@@ -28,7 +28,7 @@ class DashboardActivity : AppCompatActivity() {
                     replaceFragment(ProfileFragment())
                     true
                 }
-                R.id.nav_plantrip -> {
+                R.id.nav_message -> {
                     replaceFragment(MessagesFragment())
                     true
                 }

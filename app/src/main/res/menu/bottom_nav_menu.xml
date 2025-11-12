@@ -8,13 +8,13 @@
         />
 
     <item
-        android:id="@+id/nav_plantrip"
+        android:id="@+id/nav_document"
         android:title="Documents"
         android:icon="@drawable/icon_document"
         />
 
     <item
-        android:id="@+id/nav_favourite"
+        android:id="@+id/nav_message"
         android:title="Messages"
         android:icon="@drawable/icon_message"
         />

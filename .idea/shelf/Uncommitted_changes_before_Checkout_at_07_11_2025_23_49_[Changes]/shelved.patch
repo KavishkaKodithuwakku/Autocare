@@ -1,0 +1,993 @@
+Index: app/src/main/java/com/example/autocare/Onboard/Onboard1Activity.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package com.example.autocare.Onboard\r\n\r\nclass Onboard1Activity {\r\n}
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/java/com/example/autocare/Onboard/Onboard1Activity.kt b/app/src/main/java/com/example/autocare/Onboard/Onboard1Activity.kt
+--- a/app/src/main/java/com/example/autocare/Onboard/Onboard1Activity.kt	(revision fe09e1a56503ea03c5934ed7be472b3568eff0c3)
++++ b/app/src/main/java/com/example/autocare/Onboard/Onboard1Activity.kt	(date 1762536904000)
+@@ -1,4 +1,38 @@
+ package com.example.autocare.Onboard
+ 
+-class Onboard1Activity {
++import android.content.Intent
++import android.os.Bundle
++import android.widget.Button
++import androidx.activity.enableEdgeToEdge
++import androidx.appcompat.app.AppCompatActivity
++import androidx.core.view.ViewCompat
++import androidx.core.view.WindowInsetsCompat
++import com.example.autocare.R
++
++class Onboard1Activity: AppCompatActivity() {
++
++    private lateinit var nextButton: Button
++
++    override fun onCreate(savedInstanceState: Bundle?) {
++        super.onCreate(savedInstanceState)
++
++
++
++        enableEdgeToEdge()
++        setContentView(R.layout.activity_onboard_1)
++
++        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
++            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
++            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
++            insets
++        }
++
++        nextButton = findViewById(R.id.buttonNext1)
++
++
++        nextButton.setOnClickListener {
++            val intent = Intent(this, Onboard2Activity::class.java)
++            startActivity(intent)
++        }
++    }
+ }
+\ No newline at end of file
+Index: app/src/main/java/com/example/autocare/Onboard/Onboard2Activity.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package com.example.autocare.Onboard\r\n\r\nclass Onboard2Activity {\r\n}
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/java/com/example/autocare/Onboard/Onboard2Activity.kt b/app/src/main/java/com/example/autocare/Onboard/Onboard2Activity.kt
+--- a/app/src/main/java/com/example/autocare/Onboard/Onboard2Activity.kt	(revision fe09e1a56503ea03c5934ed7be472b3568eff0c3)
++++ b/app/src/main/java/com/example/autocare/Onboard/Onboard2Activity.kt	(date 1762536903952)
+@@ -1,4 +1,39 @@
+ package com.example.autocare.Onboard
+ 
+-class Onboard2Activity {
++import android.content.Intent
++import android.os.Bundle
++import android.widget.Button
++import androidx.activity.enableEdgeToEdge
++import androidx.appcompat.app.AppCompatActivity
++import androidx.core.view.ViewCompat
++import androidx.core.view.WindowInsetsCompat
++import com.example.autocare.R
++
++class Onboard2Activity : AppCompatActivity() {
++
++
++    private lateinit var getStartedButton: Button
++
++    override fun onCreate(savedInstanceState: Bundle?) {
++        super.onCreate(savedInstanceState)
++
++        enableEdgeToEdge()
++        setContentView(R.layout.activity_onboard_2)
++
++
++        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
++            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
++            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
++            insets
++        }
++
++
++        getStartedButton = findViewById(R.id.buttonGetStarted)
++
++
++        getStartedButton.setOnClickListener {
++            val intent = Intent(this, Onboard3Activity::class.java)
++            startActivity(intent)
++        }
++    }
+ }
+\ No newline at end of file
+Index: app/src/main/java/com/example/autocare/Onboard/Onboard3Activity.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package com.example.autocare.Onboard\r\n\r\nclass Onboard3Activity {\r\n}
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/java/com/example/autocare/Onboard/Onboard3Activity.kt b/app/src/main/java/com/example/autocare/Onboard/Onboard3Activity.kt
+--- a/app/src/main/java/com/example/autocare/Onboard/Onboard3Activity.kt	(revision fe09e1a56503ea03c5934ed7be472b3568eff0c3)
++++ b/app/src/main/java/com/example/autocare/Onboard/Onboard3Activity.kt	(date 1762536903973)
+@@ -1,4 +1,41 @@
+ package com.example.autocare.Onboard
+ 
+-class Onboard3Activity {
++import android.content.Intent
++import android.os.Bundle
++import android.widget.Button
++import androidx.activity.enableEdgeToEdge
++import androidx.appcompat.app.AppCompatActivity
++import androidx.core.view.ViewCompat
++import androidx.core.view.WindowInsetsCompat
++import com.example.autocare.R
++import com.example.autocare.auth.LoginActivity
++
++class Onboard3Activity : AppCompatActivity() {
++
++    private lateinit var getStartedButton: Button
++
++    override fun onCreate(savedInstanceState: Bundle?) {
++        super.onCreate(savedInstanceState)
++
++        enableEdgeToEdge()
++        setContentView(R.layout.activity_onboard_3)
++
++        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
++            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
++            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
++            insets
++        }
++
++        getStartedButton = findViewById(R.id.buttonGetStartedFinal)
++
++        getStartedButton.setOnClickListener {
++
++
++            val intent = Intent(this, LoginActivity::class.java)
++            startActivity(intent)
++
++
++            finishAffinity()
++        }
++    }
+ }
+\ No newline at end of file
+Index: app/src/main/java/com/example/autocare/Onboard/SplashActivity.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package com.example.autocare.Onboard\r\n\r\nimport android.content.Intent\r\nimport android.os.Bundle\r\nimport android.os.Handler\r\nimport android.os.Looper\r\nimport androidx.appcompat.app.AppCompatActivity\r\n\r\nimport com.example.autocare.HomeFragment\r\nimport com.example.autocare.R\r\n\r\nclass SplashActivity: AppCompatActivity() {\r\n\r\n    private val splashTimeOut: Long = 3000 // 3 seconds\r\n\r\n    override fun onCreate(savedInstanceState: Bundle?) {\r\n        super.onCreate(savedInstanceState)\r\n        setContentView(R.layout.activity_splash)\r\n\r\n        // Hide status bar for full screen\r\n        supportActionBar?.hide()\r\n\r\n        Handler(Looper.getMainLooper()).postDelayed({\r\n            startActivity(Intent(this, HomeFragment::class.java))\r\n            finish()\r\n        }, splashTimeOut)\r\n\r\n        // Optional: Add fade animation\r\n        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)\r\n    }\r\n}
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/java/com/example/autocare/Onboard/SplashActivity.kt b/app/src/main/java/com/example/autocare/Onboard/SplashActivity.kt
+--- a/app/src/main/java/com/example/autocare/Onboard/SplashActivity.kt	(revision fe09e1a56503ea03c5934ed7be472b3568eff0c3)
++++ b/app/src/main/java/com/example/autocare/Onboard/SplashActivity.kt	(date 1762537040802)
+@@ -21,7 +21,7 @@
+         supportActionBar?.hide()
+ 
+         Handler(Looper.getMainLooper()).postDelayed({
+-            startActivity(Intent(this, HomeFragment::class.java))
++            startActivity(Intent(this, Onboard1Activity::class.java))
+             finish()
+         }, splashTimeOut)
+ 
+Index: app/src/main/res/layout/activity_login.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<androidx.constraintlayout.widget.ConstraintLayout xmlns:android=\"http://schemas.android.com/apk/res/android\"\r\n    android:layout_width=\"match_parent\"\r\n    android:layout_height=\"match_parent\">\r\n\r\n</androidx.constraintlayout.widget.ConstraintLayout>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/res/layout/activity_login.xml b/app/src/main/res/layout/activity_login.xml
+--- a/app/src/main/res/layout/activity_login.xml	(revision fe09e1a56503ea03c5934ed7be472b3568eff0c3)
++++ b/app/src/main/res/layout/activity_login.xml	(date 1762535133473)
+@@ -1,6 +1,118 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
++<androidx.constraintlayout.widget.ConstraintLayout
++    xmlns:android="http://schemas.android.com/apk/res/android"
++    xmlns:app="http://schemas.android.com/apk/res-auto"
++    xmlns:tools="http://schemas.android.com/tools"
++    android:id="@+id/main"
+     android:layout_width="match_parent"
+-    android:layout_height="match_parent">
++    android:layout_height="match_parent"
++    android:background="@color/dark_background"
++    tools:context=".Auth.LoginActivity">
++
++    <TextView
++        android:id="@+id/textViewLoginTitle"
++        android:layout_width="wrap_content"
++        android:layout_height="wrap_content"
++        android:text="Welcome Back"
++        android:textSize="32sp"
++        android:textColor="@color/white"
++        android:textStyle="bold"
++        android:layout_marginTop="80dp"
++        app:layout_constraintTop_toTopOf="parent"
++        app:layout_constraintStart_toStartOf="parent"
++        app:layout_constraintEnd_toEndOf="parent" />
++
++    <com.google.android.material.textfield.TextInputLayout
++        android:id="@+id/inputLayoutEmail"
++        android:layout_width="0dp"
++        android:layout_height="wrap_content"
++        android:layout_marginStart="30dp"
++        android:layout_marginEnd="30dp"
++        android:layout_marginTop="60dp"
++        app:hintTextColor="@color/white_opacity_70"
++        app:boxStrokeColor="@color/red_primary"
++        android:textColorHint="@color/white_opacity_70"
++        app:layout_constraintTop_toBottomOf="@id/textViewLoginTitle"
++        app:layout_constraintStart_toStartOf="parent"
++        app:layout_constraintEnd_toEndOf="parent">
++
++        <com.google.android.material.textfield.TextInputEditText
++            android:id="@+id/editTextEmail"
++            android:layout_width="match_parent"
++            android:layout_height="wrap_content"
++            android:hint="Email Address"
++            android:inputType="textEmailAddress"
++            android:textColor="@color/white"
++            android:backgroundTint="@android:color/transparent"
++            android:padding="15dp" />
++    </com.google.android.material.textfield.TextInputLayout>
++
++    <com.google.android.material.textfield.TextInputLayout
++        android:id="@+id/inputLayoutPassword"
++        android:layout_width="0dp"
++        android:layout_height="wrap_content"
++        android:layout_marginStart="30dp"
++        android:layout_marginEnd="30dp"
++        android:layout_marginTop="15dp"
++        app:hintTextColor="@color/white_opacity_70"
++        app:boxStrokeColor="@color/red_primary"
++        android:textColorHint="@color/white_opacity_70"
++        app:passwordToggleEnabled="true"
++        app:passwordToggleTint="@color/white_opacity_70"
++        app:layout_constraintTop_toBottomOf="@id/inputLayoutEmail"
++        app:layout_constraintStart_toStartOf="parent"
++        app:layout_constraintEnd_toEndOf="parent">
++
++        <com.google.android.material.textfield.TextInputEditText
++            android:id="@+id/editTextPassword"
++            android:layout_width="match_parent"
++            android:layout_height="wrap_content"
++            android:hint="Password"
++            android:inputType="textPassword"
++            android:textColor="@color/white"
++            android:backgroundTint="@android:color/transparent"
++            android:padding="15dp" />
++    </com.google.android.material.textfield.TextInputLayout>
++
++    <TextView
++        android:id="@+id/textViewForgotPassword"
++        android:layout_width="wrap_content"
++        android:layout_height="wrap_content"
++        android:text="Forgot Password?"
++        android:textColor="@color/white_opacity_70"
++        android:textSize="14sp"
++        android:padding="8dp"
++        android:layout_marginTop="5dp"
++        android:layout_marginEnd="30dp"
++        app:layout_constraintTop_toBottomOf="@id/inputLayoutPassword"
++        app:layout_constraintEnd_toEndOf="parent" />
++
++    <Button
++        android:id="@+id/buttonLogin"
++        android:layout_width="0dp"
++        android:layout_height="wrap_content"
++        android:text="LOGIN"
++        android:textColor="@color/white"
++        android:backgroundTint="@color/red_primary"
++        android:layout_marginTop="30dp"
++        android:layout_marginStart="30dp"
++        android:layout_marginEnd="30dp"
++        android:paddingTop="12dp"
++        android:paddingBottom="12dp"
++        app:layout_constraintTop_toBottomOf="@id/textViewForgotPassword"
++        app:layout_constraintStart_toStartOf="parent"
++        app:layout_constraintEnd_toEndOf="parent" />
++
++    <TextView
++        android:id="@+id/textSignUpPrompt"
++        android:layout_width="wrap_content"
++        android:layout_height="wrap_content"
++        android:text="Don't have an account? Sign Up"
++        android:textColor="@color/white_opacity_70"
++        android:textSize="16sp"
++        android:layout_marginBottom="30dp"
++        app:layout_constraintBottom_toBottomOf="parent"
++        app:layout_constraintStart_toStartOf="parent"
++        app:layout_constraintEnd_toEndOf="parent" />
+ 
+ </androidx.constraintlayout.widget.ConstraintLayout>
+\ No newline at end of file
+Index: app/src/main/java/com/example/autocare/auth/LoginActivity.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package com.example.autocare.auth\r\n\r\nclass LoginActivity {\r\n}
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/java/com/example/autocare/auth/LoginActivity.kt b/app/src/main/java/com/example/autocare/auth/LoginActivity.kt
+--- a/app/src/main/java/com/example/autocare/auth/LoginActivity.kt	(revision fe09e1a56503ea03c5934ed7be472b3568eff0c3)
++++ b/app/src/main/java/com/example/autocare/auth/LoginActivity.kt	(date 1762536904005)
+@@ -1,4 +1,102 @@
+ package com.example.autocare.auth
+ 
+-class LoginActivity {
++import android.content.Intent
++import android.os.Bundle
++import android.widget.Button
++import android.widget.TextView
++import android.widget.Toast
++import androidx.activity.enableEdgeToEdge
++import androidx.appcompat.app.AppCompatActivity
++import androidx.core.view.ViewCompat
++import androidx.core.view.WindowInsetsCompat
++import com.example.autocare.R
++import com.example.autocare.MainActivity
++import com.google.android.material.textfield.TextInputEditText
++import com.example.autocare.Auth.ForgotPasswordActivity
++
++import com.google.firebase.auth.FirebaseAuth
++import kotlin.jvm.java
++import kotlin.text.isEmpty
++import kotlin.text.trim
++import kotlin.toString
++
++class LoginActivity : AppCompatActivity() {
++
++    private lateinit var emailEditText: TextInputEditText
++    private lateinit var passwordEditText: TextInputEditText
++    private lateinit var loginButton: Button
++    private lateinit var signUpPrompt: TextView
++    private lateinit var forgotPasswordPrompt: TextView
++
++    // 🔴 Firebase Instance
++    private lateinit var auth: FirebaseAuth
++
++    override fun onCreate(savedInstanceState: Bundle?) {
++        super.onCreate(savedInstanceState)
++        enableEdgeToEdge()
++        setContentView(R.layout.activity_login)
++
++        // 🔴 Firebase Auth Initialize කිරීම
++        auth = FirebaseAuth.getInstance()
++
++        // Edge-to-Edge display සදහා padding සපයයි
++        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
++            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
++            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
++            insets
++        }
++
++        // 1. UI මූලද්‍රව්‍ය සොයා ගැනීම (Initialize)
++        emailEditText = findViewById(R.id.editTextEmail)
++        passwordEditText = findViewById(R.id.editTextPassword)
++        loginButton = findViewById(R.id.buttonLogin)
++        signUpPrompt = findViewById(R.id.textSignUpPrompt)
++        forgotPasswordPrompt = findViewById(R.id.textViewForgotPassword)
++
++        // 2. Login බොත්තම Click Listener
++        loginButton.setOnClickListener {
++            performLogin()
++        }
++
++        // 3. Sign Up වෙත මාරු වීම
++        signUpPrompt.setOnClickListener {
++            val intent = Intent(this, RegisterActivity::class.java)
++            startActivity(intent)
++        }
++
++        // 4. Forgot Password වෙත මාරු වීම
++        forgotPasswordPrompt.setOnClickListener {
++            val intent = Intent(this, ForgotPasswordActivity::class.java)
++            startActivity(intent)
++        }
++    }
++
++    private fun performLogin() {
++        val email = emailEditText.text.toString().trim()
++        val password = passwordEditText.text.toString().trim()
++
++        if (email.isEmpty() || password.isEmpty()) {
++            Toast.makeText(this, "Please fill in both email and password.", Toast.LENGTH_SHORT).show()
++            return
++        }
++
++        // 🔴 Firebase Authentication හරහා Login කිරීම
++        auth.signInWithEmailAndPassword(email, password)
++            .addOnCompleteListener(this) { task ->
++                if (task.isSuccessful) {
++                    // සාර්ථකව පිවිසීම
++                    Toast.makeText(this, "Login Successful!", Toast.LENGTH_LONG).show()
++
++                    // MainActivity වෙත යොමු කරයි
++                    val intent = Intent(this, MainActivity::class.java)
++                    // පෙර තිබූ Activities ඉවත් කරයි.
++                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
++                    startActivity(intent)
++                    finish()
++                } else {
++                    // අසාර්ථක වූ විට (වැරදි Email හෝ Password)
++                    Toast.makeText(this, "Login Failed. Check your email or password.", Toast.LENGTH_LONG).show()
++                }
++            }
++    }
+ }
+\ No newline at end of file
+Index: app/src/main/java/com/example/autocare/auth/RegisterActivity.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package com.example.autocare.auth\r\n\r\nclass RegisterActivity {\r\n}
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/java/com/example/autocare/auth/RegisterActivity.kt b/app/src/main/java/com/example/autocare/auth/RegisterActivity.kt
+--- a/app/src/main/java/com/example/autocare/auth/RegisterActivity.kt	(revision fe09e1a56503ea03c5934ed7be472b3568eff0c3)
++++ b/app/src/main/java/com/example/autocare/auth/RegisterActivity.kt	(date 1762538360700)
+@@ -1,4 +1,121 @@
+ package com.example.autocare.auth
+ 
+-class RegisterActivity {
++import android.content.Intent
++import android.os.Bundle
++import android.widget.Button
++import android.widget.TextView
++import android.widget.Toast
++import androidx.activity.enableEdgeToEdge
++import androidx.appcompat.app.AppCompatActivity
++import androidx.core.view.ViewCompat
++import androidx.core.view.WindowInsetsCompat
++import com.example.autocare.R
++import com.google.android.material.textfield.TextInputEditText
++import com.google.firebase.auth.FirebaseAuth
++import com.google.firebase.firestore.FirebaseFirestore
++import com.google.firebase.Timestamp
++
++
++
++
++class RegisterActivity : AppCompatActivity() {
++    private lateinit var nameEditText: TextInputEditText
++    private lateinit var emailEditText: TextInputEditText
++    private lateinit var passwordEditText: TextInputEditText
++    private lateinit var signUpButton: Button
++    private lateinit var loginPrompt: TextView
++
++    //  Firebase Instances
++    private lateinit var auth: FirebaseAuth
++    private lateinit var db: FirebaseFirestore
++
++    override fun onCreate(savedInstanceState: Bundle?) {
++        super.onCreate(savedInstanceState)
++        enableEdgeToEdge()
++        setContentView(R.layout.activity_register)
++
++        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
++            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
++            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
++            insets
++        }
++
++
++        auth = FirebaseAuth.getInstance()
++        db = FirebaseFirestore.getInstance()
++
++
++        nameEditText = findViewById(R.id.editTextName)
++        emailEditText = findViewById(R.id.editTextEmail)
++        passwordEditText = findViewById(R.id.editTextPassword)
++        signUpButton = findViewById(R.id.buttonSignUp)
++        loginPrompt = findViewById(R.id.textLoginPrompt)
++
++
++        signUpButton.setOnClickListener {
++            performSignUp()
++        }
++
++
++        loginPrompt.setOnClickListener {
++            val intent = Intent(this, LoginActivity::class.java)
++            startActivity(intent)
++            finish()
++        }
++    }
++
++    private fun performSignUp() {
++        val name = nameEditText.text.toString().trim()
++        val email = emailEditText.text.toString().trim()
++        val password = passwordEditText.text.toString().trim()
++
++        if (name.isEmpty() || email.isEmpty() || password.isEmpty()) {
++            Toast.makeText(this, "Please fill in all fields.", Toast.LENGTH_SHORT).show()
++            return
++        }
++
++        if (password.length < 6) {
++            Toast.makeText(this, "Password must be at least 6 characters.", Toast.LENGTH_SHORT).show()
++            return
++        }
++
++        auth.createUserWithEmailAndPassword(email, password)
++            .addOnCompleteListener(this) { task ->
++                if (task.isSuccessful) {
++                    val user = auth.currentUser
++                    if (user != null) {
++
++                        saveUserDataToFirestore(user.uid, name, email)
++                    }
++
++                } else {
++
++                    Toast.makeText(this, "Registration failed: ${task.exception?.message}", Toast.LENGTH_LONG).show()
++                }
++            }
++    }
++
++    private fun saveUserDataToFirestore(uid: String, name: String, email: String) {
++
++        val userMap = hashMapOf(
++            "name" to name,
++            "email" to email,
++            "createdAt" to Timestamp.now()
++        )
++
++
++        db.collection("users").document(uid)
++            .set(userMap)
++            .addOnSuccessListener {
++                Toast.makeText(this, "Registration Successful!", Toast.LENGTH_LONG).show()
++
++
++                val intent = Intent(this, LoginActivity::class.java)
++                startActivity(intent)
++                finish()
++            }
++            .addOnFailureListener {
++                Toast.makeText(this, "Database error: Failed to save user data.", Toast.LENGTH_LONG).show()
++            }
++    }
+ }
+\ No newline at end of file
+Index: app/src/main/res/layout/activity_register.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<androidx.constraintlayout.widget.ConstraintLayout xmlns:android=\"http://schemas.android.com/apk/res/android\"\r\n    android:layout_width=\"match_parent\"\r\n    android:layout_height=\"match_parent\">\r\n\r\n</androidx.constraintlayout.widget.ConstraintLayout>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/res/layout/activity_register.xml b/app/src/main/res/layout/activity_register.xml
+--- a/app/src/main/res/layout/activity_register.xml	(revision fe09e1a56503ea03c5934ed7be472b3568eff0c3)
++++ b/app/src/main/res/layout/activity_register.xml	(date 1762536903958)
+@@ -1,6 +1,130 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
++<androidx.constraintlayout.widget.ConstraintLayout
++    xmlns:android="http://schemas.android.com/apk/res/android"
++    xmlns:app="http://schemas.android.com/apk/res-auto"
++    xmlns:tools="http://schemas.android.com/tools"
++    android:id="@+id/main"
+     android:layout_width="match_parent"
+-    android:layout_height="match_parent">
++    android:layout_height="match_parent"
++    android:background="@color/dark_background"
++    tools:context=".auth.RegisterActivity">
++
++    <TextView
++        android:id="@+id/textViewSignUpTitle"
++        android:layout_width="wrap_content"
++        android:layout_height="wrap_content"
++        android:text="Create Account"
++        android:textSize="32sp"
++        android:textColor="@color/white"
++        android:textStyle="bold"
++        android:layout_marginTop="80dp"
++        app:layout_constraintTop_toTopOf="parent"
++        app:layout_constraintStart_toStartOf="parent"
++        app:layout_constraintEnd_toEndOf="parent" />
++
++    <com.google.android.material.textfield.TextInputLayout
++        android:id="@+id/inputLayoutName"
++        android:layout_width="0dp"
++        android:layout_height="wrap_content"
++        android:layout_marginStart="30dp"
++        android:layout_marginEnd="30dp"
++        android:layout_marginTop="50dp"
++        app:hintTextColor="@color/white_opacity_70"
++        app:boxStrokeColor="@color/red_primary"
++        android:textColorHint="@color/white_opacity_70"
++        app:layout_constraintTop_toBottomOf="@id/textViewSignUpTitle"
++        app:layout_constraintStart_toStartOf="parent"
++        app:layout_constraintEnd_toEndOf="parent">
++
++        <com.google.android.material.textfield.TextInputEditText
++            android:id="@+id/editTextName"
++            android:layout_width="match_parent"
++            android:layout_height="wrap_content"
++            android:hint="Full Name"
++            android:inputType="textPersonName"
++            android:textColor="@color/white"
++            android:backgroundTint="@android:color/transparent"
++            android:padding="15dp" />
++    </com.google.android.material.textfield.TextInputLayout>
++
++    <com.google.android.material.textfield.TextInputLayout
++        android:id="@+id/inputLayoutEmail"
++        android:layout_width="0dp"
++        android:layout_height="wrap_content"
++        android:layout_marginStart="30dp"
++        android:layout_marginEnd="30dp"
++        android:layout_marginTop="15dp"
++        app:hintTextColor="@color/white_opacity_70"
++        app:boxStrokeColor="@color/red_primary"
++        android:textColorHint="@color/white_opacity_70"
++        app:layout_constraintTop_toBottomOf="@id/inputLayoutName"
++        app:layout_constraintStart_toStartOf="parent"
++        app:layout_constraintEnd_toEndOf="parent">
++
++        <com.google.android.material.textfield.TextInputEditText
++            android:id="@+id/editTextEmail"
++            android:layout_width="match_parent"
++            android:layout_height="wrap_content"
++            android:hint="Email Address"
++            android:inputType="textEmailAddress"
++            android:textColor="@color/white"
++            android:backgroundTint="@android:color/transparent"
++            android:padding="15dp" />
++    </com.google.android.material.textfield.TextInputLayout>
++
++    <com.google.android.material.textfield.TextInputLayout
++        android:id="@+id/inputLayoutPassword"
++        android:layout_width="0dp"
++        android:layout_height="wrap_content"
++        android:layout_marginStart="30dp"
++        android:layout_marginEnd="30dp"
++        android:layout_marginTop="15dp"
++        app:hintTextColor="@color/white_opacity_70"
++        app:boxStrokeColor="@color/red_primary"
++        android:textColorHint="@color/white_opacity_70"
++        app:passwordToggleEnabled="true"
++        app:passwordToggleTint="@color/white_opacity_70"
++        app:layout_constraintTop_toBottomOf="@id/inputLayoutEmail"
++        app:layout_constraintStart_toStartOf="parent"
++        app:layout_constraintEnd_toEndOf="parent">
++
++        <com.google.android.material.textfield.TextInputEditText
++            android:id="@+id/editTextPassword"
++            android:layout_width="match_parent"
++            android:layout_height="wrap_content"
++            android:hint="Password (Min 6 Characters)"
++            android:inputType="textPassword"
++            android:textColor="@color/white"
++            android:backgroundTint="@android:color/transparent"
++            android:padding="15dp" />
++    </com.google.android.material.textfield.TextInputLayout>
++
++    <Button
++        android:id="@+id/buttonSignUp"
++        android:layout_width="0dp"
++        android:layout_height="wrap_content"
++        android:text="REGISTER"
++        android:textColor="@color/white"
++        android:backgroundTint="@color/red_primary"
++        android:layout_marginTop="40dp"
++        android:layout_marginStart="30dp"
++        android:layout_marginEnd="30dp"
++        android:paddingTop="12dp"
++        android:paddingBottom="12dp"
++        app:layout_constraintTop_toBottomOf="@id/inputLayoutPassword"
++        app:layout_constraintStart_toStartOf="parent"
++        app:layout_constraintEnd_toEndOf="parent" />
++
++    <TextView
++        android:id="@+id/textLoginPrompt"
++        android:layout_width="wrap_content"
++        android:layout_height="wrap_content"
++        android:text="Already have an account? Log In"
++        android:textColor="@color/white_opacity_70"
++        android:textSize="16sp"
++        android:layout_marginBottom="30dp"
++        app:layout_constraintBottom_toBottomOf="parent"
++        app:layout_constraintStart_toStartOf="parent"
++        app:layout_constraintEnd_toEndOf="parent" />
+ 
+ </androidx.constraintlayout.widget.ConstraintLayout>
+\ No newline at end of file
+Index: app/src/main/res/layout/activity_onboard_1.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<androidx.constraintlayout.widget.ConstraintLayout\r\n    xmlns:android=\"http://schemas.android.com/apk/res/android\"\r\n    xmlns:app=\"http://schemas.android.com/apk/res-auto\"\r\n    xmlns:tools=\"http://schemas.android.com/tools\"\r\n    android:layout_width=\"match_parent\"\r\n    android:layout_height=\"match_parent\"\r\n    android:background=\"#0F0F23\">\r\n\r\n\r\n\r\n    <!-- Car Image -->\r\n    <!-- Replace with your car image drawable -->\r\n    android:contentDescription=\"Car illustration\"\r\n    app:layout_constraintTop_toBottomOf=\"@+id/backArrow\"\r\n    app:layout_constraintStart_toStartOf=\"parent\"\r\n    app:layout_constraintEnd_toEndOf=\"parent\" />\r\n\r\n    <!-- Title -->\r\n    <ImageView\r\n        android:id=\"@+id/carImage\"\r\n        android:layout_width=\"356dp\"\r\n        android:layout_height=\"304dp\"\r\n        android:src=\"@drawable/onboardin1\"\r\n        tools:layout_editor_absoluteX=\"27dp\"\r\n        tools:layout_editor_absoluteY=\"43dp\" />\r\n\r\n    <TextView\r\n        android:id=\"@+id/titleText\"\r\n        android:layout_width=\"237dp\"\r\n        android:layout_height=\"94dp\"\r\n        android:layout_marginTop=\"32dp\"\r\n        android:gravity=\"center\"\r\n        android:text=\"Smart Vehicle Care\"\r\n        android:textColor=\"#FFFFFF\"\r\n        android:textSize=\"35dp\"\r\n        android:textStyle=\"bold\"\r\n        app:layout_constraintEnd_toEndOf=\"parent\"\r\n        app:layout_constraintStart_toStartOf=\"parent\"\r\n        app:layout_constraintTop_toBottomOf=\"@id/carImage\" />\r\n\r\n    <!-- Description -->\r\n\r\n    <!-- Next Button -->\r\n    <TextView\r\n        android:id=\"@+id/descText\"\r\n        android:layout_width=\"332dp\"\r\n        android:layout_height=\"96dp\"\r\n        android:layout_marginTop=\"16dp\"\r\n        android:gravity=\"center\"\r\n        android:text=\"Manage your vehicles in one place with reminders and service history.\"\r\n        android:textColor=\"#B0B0B0\"\r\n        android:textSize=\"20sp\"\r\n        app:layout_constraintEnd_toEndOf=\"parent\"\r\n        app:layout_constraintHorizontal_bias=\"0.493\"\r\n        app:layout_constraintStart_toStartOf=\"parent\"\r\n        app:layout_constraintTop_toBottomOf=\"@id/titleText\" />\r\n\r\n    <Button\r\n        android:id=\"@+id/btnLogout\"\r\n        android:layout_width=\"208dp\"\r\n        android:layout_height=\"47dp\"\r\n        android:layout_marginTop=\"28dp\"\r\n        android:backgroundTint=\"#FF5252\"\r\n        android:text=\"Log Out\"\r\n        android:textAllCaps=\"false\"\r\n        android:textColor=\"#FFFFFF\"\r\n        app:layout_constraintEnd_toEndOf=\"parent\"\r\n        app:layout_constraintHorizontal_bias=\"0.497\"\r\n        app:layout_constraintStart_toStartOf=\"parent\"\r\n        app:layout_constraintTop_toBottomOf=\"@id/descText\" />\r\n\r\n</androidx.constraintlayout.widget.ConstraintLayout>\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/res/layout/activity_onboard_1.xml b/app/src/main/res/layout/activity_onboard_1.xml
+--- a/app/src/main/res/layout/activity_onboard_1.xml	(revision fe09e1a56503ea03c5934ed7be472b3568eff0c3)
++++ b/app/src/main/res/layout/activity_onboard_1.xml	(date 1762536903980)
+@@ -8,14 +8,6 @@
+     android:background="#0F0F23">
+ 
+ 
+-
+-    <!-- Car Image -->
+-    <!-- Replace with your car image drawable -->
+-    android:contentDescription="Car illustration"
+-    app:layout_constraintTop_toBottomOf="@+id/backArrow"
+-    app:layout_constraintStart_toStartOf="parent"
+-    app:layout_constraintEnd_toEndOf="parent" />
+-
+     <!-- Title -->
+     <ImageView
+         android:id="@+id/carImage"
+@@ -57,12 +49,12 @@
+         app:layout_constraintTop_toBottomOf="@id/titleText" />
+ 
+     <Button
+-        android:id="@+id/btnLogout"
++        android:id="@+id/buttonNext1"
+         android:layout_width="208dp"
+         android:layout_height="47dp"
+         android:layout_marginTop="28dp"
+         android:backgroundTint="#FF5252"
+-        android:text="Log Out"
++        android:text="Next"
+         android:textAllCaps="false"
+         android:textColor="#FFFFFF"
+         app:layout_constraintEnd_toEndOf="parent"
+Index: app/src/main/res/layout/activity_onboard_3.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<androidx.constraintlayout.widget.ConstraintLayout xmlns:android=\"http://schemas.android.com/apk/res/android\"\r\n    android:layout_width=\"match_parent\"\r\n    android:layout_height=\"match_parent\">\r\n\r\n</androidx.constraintlayout.widget.ConstraintLayout>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/res/layout/activity_onboard_3.xml b/app/src/main/res/layout/activity_onboard_3.xml
+--- a/app/src/main/res/layout/activity_onboard_3.xml	(revision fe09e1a56503ea03c5934ed7be472b3568eff0c3)
++++ b/app/src/main/res/layout/activity_onboard_3.xml	(date 1762536903993)
+@@ -1,6 +1,74 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
++<androidx.constraintlayout.widget.ConstraintLayout
++    xmlns:android="http://schemas.android.com/apk/res/android"
++    xmlns:app="http://schemas.android.com/apk/res-auto"
++    xmlns:tools="http://schemas.android.com/tools"
++    android:id="@+id/main"
+     android:layout_width="match_parent"
+-    android:layout_height="match_parent">
++    android:layout_height="match_parent"
++    android:background="#0F0F23"
++    tools:context=".Onboard.Onboard3Activity">
++
++    <ImageView
++        android:id="@+id/onboardImage3"
++        android:layout_width="0dp"
++        android:layout_height="300dp"
++        android:layout_marginStart="30dp"
++        android:layout_marginTop="60dp"
++        android:layout_marginEnd="30dp"
++        android:contentDescription="Onboarding Feature 3"
++        android:scaleType="centerCrop"
++        android:src="@drawable/onboarding3"
++        app:layout_constraintEnd_toEndOf="parent"
++        app:layout_constraintHorizontal_bias="1.0"
++        app:layout_constraintStart_toStartOf="parent"
++        app:layout_constraintTop_toTopOf="parent" />
++
++    <TextView
++        android:id="@+id/onboardTitle3"
++        android:layout_width="0dp"
++        android:layout_height="wrap_content"
++        android:text="Enjoy Personalized Service Offers"
++        android:textSize="26sp"
++        android:textColor="@color/white"
++        android:textStyle="bold"
++        android:gravity="center"
++        android:layout_marginTop="40dp"
++        android:layout_marginStart="30dp"
++        android:layout_marginEnd="30dp"
++        app:layout_constraintTop_toBottomOf="@id/onboardImage3"
++        app:layout_constraintStart_toStartOf="parent"
++        app:layout_constraintEnd_toEndOf="parent" />
++
++    <TextView
++        android:id="@+id/onboardDesc3"
++        android:layout_width="0dp"
++        android:layout_height="wrap_content"
++        android:text="Receive customized deals and discounts on parts and service from certified AutoCare partners near you."
++        android:textSize="16sp"
++        android:textColor="@color/white_opacity_70"
++        android:gravity="center"
++        android:layout_marginTop="15dp"
++        android:layout_marginStart="40dp"
++        android:layout_marginEnd="40dp"
++        app:layout_constraintTop_toBottomOf="@id/onboardTitle3"
++        app:layout_constraintStart_toStartOf="parent"
++        app:layout_constraintEnd_toEndOf="parent" />
++
++    <Button
++        android:id="@+id/buttonGetStartedFinal"
++        android:layout_width="0dp"
++        android:layout_height="wrap_content"
++        android:text="GET STARTED"
++        android:textColor="@color/white"
++        android:backgroundTint="@color/red_primary"
++        android:layout_marginBottom="50dp"
++        android:layout_marginStart="30dp"
++        android:layout_marginEnd="30dp"
++        android:paddingTop="12dp"
++        android:paddingBottom="12dp"
++        app:layout_constraintBottom_toBottomOf="parent"
++        app:layout_constraintStart_toStartOf="parent"
++        app:layout_constraintEnd_toEndOf="parent" />
+ 
+ </androidx.constraintlayout.widget.ConstraintLayout>
+\ No newline at end of file
+Index: app/src/main/res/values/color.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<resources>\r\n    <color name=\"black\">#FF000000</color>\r\n    <color name=\"white\">#FFFFFFFF</color>\r\n    <color name=\"transparent_color\">#00000000</color>\r\n    <color name=\"bg_main\">#0F172A</color>\r\n    <color name=\"text_grey\">#94A3B8</color>\r\n    <color name=\"accent_red\">#FF5252</color>\r\n    <color name=\"card_bg\">#1E293B</color> <!-- dark card -->\r\n    <color name=\"ripple_light\">#22FFFFFF</color> <!-- transparent ripple -->\r\n\r\n\r\n\r\n</resources>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/res/values/color.xml b/app/src/main/res/values/color.xml
+--- a/app/src/main/res/values/color.xml	(revision fe09e1a56503ea03c5934ed7be472b3568eff0c3)
++++ b/app/src/main/res/values/color.xml	(date 1762535133506)
+@@ -8,7 +8,13 @@
+     <color name="accent_red">#FF5252</color>
+     <color name="card_bg">#1E293B</color> <!-- dark card -->
+     <color name="ripple_light">#22FFFFFF</color> <!-- transparent ripple -->
++    <color name="red_primary">#E6203D</color>
++    <color name="dark_background">#1A1A1A</color>
++    <color name="light_text">#CCCCCC</color>
++    <color name="grey_hint">#808080</color>
++    <color name="input_field_bg">#333333</color>
+ 
++    <color name="white_opacity_70">#B3FFFFFF</color>
+ 
+ 
+ </resources>
+\ No newline at end of file
+Index: app/src/main/res/layout/activity_onboard_2.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<androidx.constraintlayout.widget.ConstraintLayout xmlns:android=\"http://schemas.android.com/apk/res/android\"\r\n    android:layout_width=\"match_parent\"\r\n    android:layout_height=\"match_parent\">\r\n\r\n</androidx.constraintlayout.widget.ConstraintLayout>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/res/layout/activity_onboard_2.xml b/app/src/main/res/layout/activity_onboard_2.xml
+--- a/app/src/main/res/layout/activity_onboard_2.xml	(revision fe09e1a56503ea03c5934ed7be472b3568eff0c3)
++++ b/app/src/main/res/layout/activity_onboard_2.xml	(date 1762536903966)
+@@ -1,6 +1,73 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
++<androidx.constraintlayout.widget.ConstraintLayout
++    xmlns:android="http://schemas.android.com/apk/res/android"
++    xmlns:app="http://schemas.android.com/apk/res-auto"
++    xmlns:tools="http://schemas.android.com/tools"
++    android:id="@+id/main"
+     android:layout_width="match_parent"
+-    android:layout_height="match_parent">
++    android:layout_height="match_parent"
++    android:background="#0F0F23"
++    tools:context=".Onboard.Onboard2Activity">
++
++    <ImageView
++        android:id="@+id/onboardImage2"
++        android:layout_width="0dp"
++        android:layout_height="300dp"
++        android:layout_marginTop="60dp"
++        android:layout_marginStart="30dp"
++        android:layout_marginEnd="30dp"
++        android:src="@drawable/onboarding2"
++        android:scaleType="centerCrop"
++        android:contentDescription="Onboarding Feature 2"
++        app:layout_constraintTop_toTopOf="parent"
++        app:layout_constraintStart_toStartOf="parent"
++        app:layout_constraintEnd_toEndOf="parent" />
++
++    <TextView
++        android:id="@+id/onboardTitle2"
++        android:layout_width="0dp"
++        android:layout_height="wrap_content"
++        android:text="Track Service History and Reminders"
++        android:textSize="26sp"
++        android:textColor="@color/white"
++        android:textStyle="bold"
++        android:gravity="center"
++        android:layout_marginTop="40dp"
++        android:layout_marginStart="30dp"
++        android:layout_marginEnd="30dp"
++        app:layout_constraintTop_toBottomOf="@id/onboardImage2"
++        app:layout_constraintStart_toStartOf="parent"
++        app:layout_constraintEnd_toEndOf="parent" />
++
++    <TextView
++        android:id="@+id/onboardDesc2"
++        android:layout_width="0dp"
++        android:layout_height="wrap_content"
++        android:text="Never miss an oil change or tire rotation again. Get smart reminders based on your driving data."
++        android:textSize="16sp"
++        android:textColor="@color/white_opacity_70"
++        android:gravity="center"
++        android:layout_marginTop="15dp"
++        android:layout_marginStart="40dp"
++        android:layout_marginEnd="40dp"
++        app:layout_constraintTop_toBottomOf="@id/onboardTitle2"
++        app:layout_constraintStart_toStartOf="parent"
++        app:layout_constraintEnd_toEndOf="parent" />
++
++    <Button
++        android:id="@+id/buttonGetStarted"
++        android:layout_width="0dp"
++        android:layout_height="wrap_content"
++        android:text="NEXT"
++        android:textColor="@color/white"
++        android:backgroundTint="@color/red_primary"
++        android:layout_marginBottom="50dp"
++        android:layout_marginStart="30dp"
++        android:layout_marginEnd="30dp"
++        android:paddingTop="12dp"
++        android:paddingBottom="12dp"
++        app:layout_constraintBottom_toBottomOf="parent"
++        app:layout_constraintStart_toStartOf="parent"
++        app:layout_constraintEnd_toEndOf="parent" />
+ 
+ </androidx.constraintlayout.widget.ConstraintLayout>
+\ No newline at end of file
+Index: app/build.gradle.kts
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>plugins {\r\n    alias(libs.plugins.android.application)\r\n    alias(libs.plugins.kotlin.android)\r\n    alias(libs.plugins.google.gms.google.services)\r\n}\r\n\r\nandroid {\r\n    namespace = \"com.example.autocare\"\r\n    compileSdk = 36\r\n\r\n    defaultConfig {\r\n        applicationId = \"com.example.autocare\"\r\n        minSdk = 24\r\n        targetSdk = 35\r\n        versionCode = 1\r\n        versionName = \"1.0\"\r\n\r\n        testInstrumentationRunner = \"androidx.test.runner.AndroidJUnitRunner\"\r\n    }\r\n\r\n    buildTypes {\r\n        release {\r\n            isMinifyEnabled = false\r\n            proguardFiles(\r\n                getDefaultProguardFile(\"proguard-android-optimize.txt\"),\r\n                \"proguard-rules.pro\"\r\n            )\r\n        }\r\n    }\r\n    compileOptions {\r\n        sourceCompatibility = JavaVersion.VERSION_11\r\n        targetCompatibility = JavaVersion.VERSION_11\r\n    }\r\n    kotlinOptions {\r\n        jvmTarget = \"11\"\r\n    }\r\n}\r\n\r\ndependencies {\r\n\r\n    implementation(libs.androidx.core.ktx)\r\n    implementation(libs.androidx.appcompat)\r\n    implementation(libs.material)\r\n    implementation(libs.androidx.activity)\r\n    implementation(libs.androidx.constraintlayout)\r\n    implementation(libs.firebase.database)\r\n    implementation(libs.firebase.auth)\r\n    implementation(libs.androidx.credentials)\r\n    implementation(libs.androidx.credentials.play.services.auth)\r\n    implementation(libs.googleid)\r\n    testImplementation(libs.junit)\r\n    androidTestImplementation(libs.androidx.junit)\r\n    androidTestImplementation(libs.androidx.espresso.core)\r\n}
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+--- a/app/build.gradle.kts	(revision fe09e1a56503ea03c5934ed7be472b3568eff0c3)
++++ b/app/build.gradle.kts	(date 1762539444117)
+@@ -48,7 +48,12 @@
+     implementation(libs.androidx.credentials)
+     implementation(libs.androidx.credentials.play.services.auth)
+     implementation(libs.googleid)
++    implementation(libs.firebase.firestore.ktx)
++    implementation(libs.firebase.firestore)
+     testImplementation(libs.junit)
+     androidTestImplementation(libs.androidx.junit)
+     androidTestImplementation(libs.androidx.espresso.core)
++
++    implementation("com.google.firebase:firebase-firestore-ktx:25.1.1")
++
+ }
+\ No newline at end of file
+Index: gradle/libs.versions.toml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>[versions]\r\nagp = \"8.13.0\"\r\nkotlin = \"1.9.24\"\r\ncoreKtx = \"1.17.0\"\r\njunit = \"4.13.2\"\r\njunitVersion = \"1.3.0\"\r\nespressoCore = \"3.7.0\"\r\nappcompat = \"1.7.1\"\r\nmaterial = \"1.13.0\"\r\nactivity = \"1.11.0\"\r\nconstraintlayout = \"2.2.1\"\r\ngoogleGmsGoogleServices = \"4.4.4\"\r\nfirebaseDatabase = \"22.0.1\"\r\nfirebaseAuth = \"24.0.1\"\r\ncredentials = \"1.5.0\"\r\ncredentialsPlayServicesAuth = \"1.5.0\"\r\ngoogleid = \"1.1.1\"\r\n\r\n[libraries]\r\nandroidx-core-ktx = { group = \"androidx.core\", name = \"core-ktx\", version.ref = \"coreKtx\" }\r\njunit = { group = \"junit\", name = \"junit\", version.ref = \"junit\" }\r\nandroidx-junit = { group = \"androidx.test.ext\", name = \"junit\", version.ref = \"junitVersion\" }\r\nandroidx-espresso-core = { group = \"androidx.test.espresso\", name = \"espresso-core\", version.ref = \"espressoCore\" }\r\nandroidx-appcompat = { group = \"androidx.appcompat\", name = \"appcompat\", version.ref = \"appcompat\" }\r\nmaterial = { group = \"com.google.android.material\", name = \"material\", version.ref = \"material\" }\r\nandroidx-activity = { group = \"androidx.activity\", name = \"activity\", version.ref = \"activity\" }\r\nandroidx-constraintlayout = { group = \"androidx.constraintlayout\", name = \"constraintlayout\", version.ref = \"constraintlayout\" }\r\nfirebase-database = { group = \"com.google.firebase\", name = \"firebase-database\", version.ref = \"firebaseDatabase\" }\r\nfirebase-auth = { group = \"com.google.firebase\", name = \"firebase-auth\", version.ref = \"firebaseAuth\" }\r\nandroidx-credentials = { group = \"androidx.credentials\", name = \"credentials\", version.ref = \"credentials\" }\r\nandroidx-credentials-play-services-auth = { group = \"androidx.credentials\", name = \"credentials-play-services-auth\", version.ref = \"credentialsPlayServicesAuth\" }\r\ngoogleid = { group = \"com.google.android.libraries.identity.googleid\", name = \"googleid\", version.ref = \"googleid\" }\r\n\r\n[plugins]\r\nandroid-application = { id = \"com.android.application\", version.ref = \"agp\" }\r\nkotlin-android = { id = \"org.jetbrains.kotlin.android\", version.ref = \"kotlin\" }\r\ngoogle-gms-google-services = { id = \"com.google.gms.google-services\", version.ref = \"googleGmsGoogleServices\" }\r\n\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/gradle/libs.versions.toml b/gradle/libs.versions.toml
+--- a/gradle/libs.versions.toml	(revision fe09e1a56503ea03c5934ed7be472b3568eff0c3)
++++ b/gradle/libs.versions.toml	(date 1762539183957)
+@@ -15,6 +15,8 @@
+ credentials = "1.5.0"
+ credentialsPlayServicesAuth = "1.5.0"
+ googleid = "1.1.1"
++firebaseFirestoreKtx = "26.0.2"
++firebaseFirestore = "26.0.2"
+ 
+ [libraries]
+ androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+@@ -30,6 +32,8 @@
+ androidx-credentials = { group = "androidx.credentials", name = "credentials", version.ref = "credentials" }
+ androidx-credentials-play-services-auth = { group = "androidx.credentials", name = "credentials-play-services-auth", version.ref = "credentialsPlayServicesAuth" }
+ googleid = { group = "com.google.android.libraries.identity.googleid", name = "googleid", version.ref = "googleid" }
++firebase-firestore-ktx = { group = "com.google.firebase", name = "firebase-firestore-ktx", version.ref = "firebaseFirestoreKtx" }
++firebase-firestore = { group = "com.google.firebase", name = "firebase-firestore", version.ref = "firebaseFirestore" }
+ 
+ [plugins]
+ android-application = { id = "com.android.application", version.ref = "agp" }

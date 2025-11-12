@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:background="#0A0F1E"
+    android:padding="24dp">
+
+    <!-- Profile Image Section -->
+    <FrameLayout
+        android:layout_width="170dp"
+        android:layout_height="170dp"
+        android:layout_marginTop="50dp"
+        android:elevation="8dp"
+        android:background="@drawable/profile_highlight_bg"
+        android:clipToOutline="true">
+
+        <ImageView
+            android:id="@+id/imageEditProfile"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_user_avatar"
+            android:contentDescription="Profile Image"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <!-- Edit Icon Overlay -->
+        <ImageView
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="8dp"
+            android:background="@drawable/round_red_bg"
+            android:contentDescription="Edit Icon"
+            android:padding="10dp"
+            android:src="@drawable/ic_edit_white" />
+    </FrameLayout>
+
+    <!-- EditText -->
+    <EditText
+        android:id="@+id/editProfileName"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:layout_marginTop="40dp"
+        android:background="@drawable/bg_bottom_nav"
+        android:hint="Enter your name"
+
+        android:textColor="#FFFFFF"
+        android:textColorHint="#747778"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:textSize="16sp" />
+
+
+    <!-- Save Button -->
+    <Button
+        android:id="@+id/btnSaveProfile"
+
+        android:layout_width="178dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="30dp"
+        android:layout_marginTop="30dp"
+        android:layout_marginEnd="30dp"
+        android:layout_marginBottom="40dp"
+        android:backgroundTint="#D90022"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp"
+        android:text="Save Profile"
+        android:textColor="@color/white"
+
+        />
+
+</LinearLayout>
