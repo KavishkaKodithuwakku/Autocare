@@ -1,0 +1,468 @@
+Index: app/src/main/java/com/example/autocare/ChatBoxActivity.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package com.example.autocare\r\n\r\nclass ChatBoxActivity {\r\n}
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/java/com/example/autocare/ChatBoxActivity.kt b/app/src/main/java/com/example/autocare/ChatBoxActivity.kt
+--- a/app/src/main/java/com/example/autocare/ChatBoxActivity.kt	(revision f05e06053c5673753f3934709342f13453c1ab6c)
++++ b/app/src/main/java/com/example/autocare/ChatBoxActivity.kt	(date 1762600497489)
+@@ -1,4 +1,76 @@
+ package com.example.autocare
+ 
+-class ChatBoxActivity {
++import android.os.Bundle
++import android.view.Gravity
++import android.view.View
++import android.widget.EditText
++import android.widget.ImageButton
++import android.widget.ImageView
++import android.widget.LinearLayout
++import android.widget.ScrollView
++import android.widget.TextView
++import androidx.appcompat.app.AppCompatActivity
++
++class ChatBoxActivity : AppCompatActivity() {
++
++    private lateinit var chatLayout: LinearLayout
++    private lateinit var messageInput: EditText
++    private lateinit var scrollView: ScrollView
++
++    override fun onCreate(savedInstanceState: Bundle?) {
++        super.onCreate(savedInstanceState)
++        setContentView(R.layout.activity_chatbox)
++
++        chatLayout = findViewById(R.id.chatLayout)
++        messageInput = findViewById(R.id.messageInput)
++        scrollView = findViewById(R.id.scrollView)
++
++        val sendButton = findViewById<ImageButton>(R.id.sendButton)
++        val btnBack = findViewById<ImageView>(R.id.btnBack)
++
++        btnBack.setOnClickListener { finish() }
++
++        // Example messages
++        addMessage("Hello!", false)
++        addMessage("Hello! How can I assist you today?", true)
++        addMessage("I need help with my car", false)
++        addMessage("What seems to be the issue?", true)
++        addMessage("The check engine light is on", false)
++
++        sendButton.setOnClickListener {
++            val text = messageInput.text.toString().trim()
++            if (text.isNotEmpty()) {
++                addMessage(text, false)
++                messageInput.text.clear()
++            }
++        }
++    }
++
++    private fun addMessage(text: String, isReceived: Boolean) {
++        val messageView = TextView(this)
++        messageView.text = text
++        messageView.setPadding(20, 14, 20, 14)
++        messageView.textSize = 15f
++
++        val params = LinearLayout.LayoutParams(
++            LinearLayout.LayoutParams.WRAP_CONTENT,
++            LinearLayout.LayoutParams.WRAP_CONTENT
++        )
++
++        if (isReceived) {
++            params.gravity = Gravity.START
++            messageView.setBackgroundResource(R.drawable.received_message_bg)
++            messageView.setTextColor(resources.getColor(android.R.color.white))
++        } else {
++            params.gravity = Gravity.END
++            messageView.setBackgroundResource(R.drawable.sent_message_bg)
++            messageView.setTextColor(resources.getColor(android.R.color.white))
++        }
++
++        params.setMargins(0, 10, 0, 10)
++        messageView.layoutParams = params
++
++        chatLayout.addView(messageView)
++        scrollView.post { scrollView.fullScroll(View.FOCUS_DOWN) }
++    }
+ }
+\ No newline at end of file
+Index: app/src/main/res/layout/activity_chatbox.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<androidx.constraintlayout.widget.ConstraintLayout xmlns:android=\"http://schemas.android.com/apk/res/android\"\r\n    android:layout_width=\"match_parent\"\r\n    android:layout_height=\"match_parent\">\r\n\r\n</androidx.constraintlayout.widget.ConstraintLayout>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/res/layout/activity_chatbox.xml b/app/src/main/res/layout/activity_chatbox.xml
+--- a/app/src/main/res/layout/activity_chatbox.xml	(revision f05e06053c5673753f3934709342f13453c1ab6c)
++++ b/app/src/main/res/layout/activity_chatbox.xml	(date 1762600497493)
+@@ -1,6 +1,101 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
++<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+     android:layout_width="match_parent"
+-    android:layout_height="match_parent">
++    android:layout_height="match_parent"
++    android:orientation="vertical"
++    android:background="#0F172A">
++
++    <!-- Top Bar -->
++    <LinearLayout
++        android:layout_width="match_parent"
++        android:layout_height="wrap_content"
++        android:padding="16dp"
++        android:gravity="center_vertical"
++        android:background="#1E293B">
++
++        <ImageView
++            android:id="@+id/btnBack"
++            android:layout_width="24dp"
++            android:layout_height="24dp"
++            android:src="@drawable/icback"
++            android:tint="@android:color/white" />
++
++        <ImageView
++            android:layout_width="40dp"
++            android:layout_height="40dp"
++            android:layout_marginStart="12dp"
++            android:src="@drawable/icon_profile"
++            android:background="#334155"
++            android:scaleType="centerCrop" />
++
++        <LinearLayout
++            android:layout_width="wrap_content"
++            android:layout_height="wrap_content"
++            android:orientation="vertical"
++            android:layout_marginStart="10dp">
++
++            <TextView
++                android:id="@+id/chatName"
++                android:layout_width="wrap_content"
++                android:layout_height="wrap_content"
++                android:text="Sujith Auto"
++                android:textColor="@android:color/white"
++                android:textSize="16sp"
++                android:textStyle="bold" />
++
++            <TextView
++                android:layout_width="wrap_content"
++                android:layout_height="wrap_content"
++                android:text="Online"
++                android:textColor="#00FF99"
++                android:textSize="12sp" />
++        </LinearLayout>
++    </LinearLayout>
++
++    <!-- Chat Messages -->
++    <ScrollView
++        android:id="@+id/scrollView"
++        android:layout_width="match_parent"
++        android:layout_height="0dp"
++        android:layout_weight="1"
++        android:padding="12dp">
++
++        <LinearLayout
++            android:id="@+id/chatLayout"
++            android:layout_width="match_parent"
++            android:layout_height="wrap_content"
++            android:orientation="vertical" />
++    </ScrollView>
++
++    <!-- Message Input -->
++    <LinearLayout
++        android:layout_width="match_parent"
++        android:layout_height="wrap_content"
++        android:orientation="horizontal"
++        android:padding="10dp"
++        android:gravity="center_vertical">
+ 
+-</androidx.constraintlayout.widget.ConstraintLayout>
+\ No newline at end of file
++        <EditText
++            android:id="@+id/messageInput"
++            android:layout_width="0dp"
++            android:layout_height="48dp"
++            android:layout_weight="1"
++            android:background="@drawable/message_input_bg"
++            android:hint="Type a message..."
++            android:textColor="@android:color/white"
++            android:textColorHint="#AAAAAA"
++            android:paddingHorizontal="16dp" />
++
++        <ImageButton
++            android:id="@+id/sendButton"
++            android:layout_width="48dp"
++            android:layout_height="48dp"
++            android:layout_marginStart="8dp"
++            android:background="@drawable/rounded_red_bg"
++            android:src="@drawable/sendbtn"
++            android:scaleType="centerInside"
++            android:adjustViewBounds="true"
++            android:contentDescription="Send"
++            android:backgroundTint="@null" />
++    </LinearLayout>
++</LinearLayout>
+\ No newline at end of file
+Index: app/src/main/res/layout/fragment_messages.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<FrameLayout xmlns:android=\"http://schemas.android.com/apk/res/android\"\r\n    xmlns:tools=\"http://schemas.android.com/tools\"\r\n    android:layout_width=\"match_parent\"\r\n    android:layout_height=\"match_parent\"\r\n    tools:context=\".MessagesFragment\">\r\n\r\n    <!-- TODO: Update blank fragment layout -->\r\n    <TextView\r\n        android:layout_width=\"match_parent\"\r\n        android:layout_height=\"match_parent\"\r\n        android:text=\"@string/hello_blank_fragment\" />\r\n\r\n</FrameLayout>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/res/layout/fragment_messages.xml b/app/src/main/res/layout/fragment_messages.xml
+--- a/app/src/main/res/layout/fragment_messages.xml	(revision f05e06053c5673753f3934709342f13453c1ab6c)
++++ b/app/src/main/res/layout/fragment_messages.xml	(date 1762600497497)
+@@ -1,14 +1,46 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+-    xmlns:tools="http://schemas.android.com/tools"
++<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
++    xmlns:app="http://schemas.android.com/apk/res-auto"
+     android:layout_width="match_parent"
+     android:layout_height="match_parent"
+-    tools:context=".MessagesFragment">
++    android:background="#0F172A"
++    android:orientation="vertical"
++    android:padding="16dp">
++
++    <!-- Header -->
++    <!-- Header -->
++    <LinearLayout
++        android:layout_width="match_parent"
++        android:layout_height="wrap_content"
++        android:layout_marginTop="20dp"
++        android:gravity="center_vertical"
++        android:orientation="horizontal">
+ 
+-    <!-- TODO: Update blank fragment layout -->
+-    <TextView
++        <ImageView
++            android:id="@+id/btnBack"
++            android:layout_width="24dp"
++            android:layout_height="24dp"
++            android:src="@drawable/icback"
++            app:tint="@android:color/white" />
++
++        <TextView
++            android:layout_width="0dp"
++            android:layout_height="wrap_content"
++            android:layout_weight="1"
++            android:gravity="center"
++            android:text="Messages"
++            android:textColor="@android:color/white"
++            android:textSize="22sp"
++            android:textStyle="bold" />
++
++    </LinearLayout>
++
++
++    <!-- RecyclerView for messages -->
++    <androidx.recyclerview.widget.RecyclerView
++        android:id="@+id/recyclerMessages"
+         android:layout_width="match_parent"
+         android:layout_height="match_parent"
+-        android:text="@string/hello_blank_fragment" />
++        android:layout_marginTop="16dp" />
+ 
+-</FrameLayout>
+\ No newline at end of file
++</LinearLayout>
+\ No newline at end of file
+Index: app/src/main/java/com/example/autocare/MessagesFragment.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package com.example.autocare\r\n\r\nimport android.os.Bundle\r\nimport androidx.fragment.app.Fragment\r\nimport android.view.LayoutInflater\r\nimport android.view.View\r\nimport android.view.ViewGroup\r\n\r\n// TODO: Rename parameter arguments, choose names that match\r\n// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER\r\nprivate const val ARG_PARAM1 = \"param1\"\r\nprivate const val ARG_PARAM2 = \"param2\"\r\n\r\n/**\r\n * A simple [Fragment] subclass.\r\n * Use the [MessagesFragment.newInstance] factory method to\r\n * create an instance of this fragment.\r\n */\r\nclass MessagesFragment : Fragment() {\r\n    // TODO: Rename and change types of parameters\r\n    private var param1: String? = null\r\n    private var param2: String? = null\r\n\r\n    override fun onCreate(savedInstanceState: Bundle?) {\r\n        super.onCreate(savedInstanceState)\r\n        arguments?.let {\r\n            param1 = it.getString(ARG_PARAM1)\r\n            param2 = it.getString(ARG_PARAM2)\r\n        }\r\n    }\r\n\r\n    override fun onCreateView(\r\n        inflater: LayoutInflater, container: ViewGroup?,\r\n        savedInstanceState: Bundle?\r\n    ): View? {\r\n        // Inflate the layout for this fragment\r\n        return inflater.inflate(R.layout.fragment_messages, container, false)\r\n    }\r\n\r\n    companion object {\r\n        /**\r\n         * Use this factory method to create a new instance of\r\n         * this fragment using the provided parameters.\r\n         *\r\n         * @param param1 Parameter 1.\r\n         * @param param2 Parameter 2.\r\n         * @return A new instance of fragment MessagesFragment.\r\n         */\r\n        // TODO: Rename and change types and number of parameters\r\n        @JvmStatic\r\n        fun newInstance(param1: String, param2: String) =\r\n            MessagesFragment().apply {\r\n                arguments = Bundle().apply {\r\n                    putString(ARG_PARAM1, param1)\r\n                    putString(ARG_PARAM2, param2)\r\n                }\r\n            }\r\n    }\r\n}
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/java/com/example/autocare/MessagesFragment.kt b/app/src/main/java/com/example/autocare/MessagesFragment.kt
+--- a/app/src/main/java/com/example/autocare/MessagesFragment.kt	(revision f05e06053c5673753f3934709342f13453c1ab6c)
++++ b/app/src/main/java/com/example/autocare/MessagesFragment.kt	(date 1762600497491)
+@@ -1,59 +1,44 @@
+ package com.example.autocare
+ 
+ import android.os.Bundle
+-import androidx.fragment.app.Fragment
+ import android.view.LayoutInflater
+ import android.view.View
+ import android.view.ViewGroup
++import androidx.fragment.app.Fragment
++import androidx.recyclerview.widget.LinearLayoutManager
++import androidx.recyclerview.widget.RecyclerView
++import com.example.autocare.R
++import com.example.autocare.MessageAdapter
++import com.example.autocare.Message
+ 
+-// TODO: Rename parameter arguments, choose names that match
+-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
+-private const val ARG_PARAM1 = "param1"
+-private const val ARG_PARAM2 = "param2"
+-
+-/**
+- * A simple [Fragment] subclass.
+- * Use the [MessagesFragment.newInstance] factory method to
+- * create an instance of this fragment.
+- */
+ class MessagesFragment : Fragment() {
+-    // TODO: Rename and change types of parameters
+-    private var param1: String? = null
+-    private var param2: String? = null
+ 
+-    override fun onCreate(savedInstanceState: Bundle?) {
+-        super.onCreate(savedInstanceState)
+-        arguments?.let {
+-            param1 = it.getString(ARG_PARAM1)
+-            param2 = it.getString(ARG_PARAM2)
+-        }
+-    }
++    private lateinit var recyclerMessages: RecyclerView
+ 
+     override fun onCreateView(
+         inflater: LayoutInflater, container: ViewGroup?,
+         savedInstanceState: Bundle?
+     ): View? {
+-        // Inflate the layout for this fragment
+-        return inflater.inflate(R.layout.fragment_messages, container, false)
+-    }
++        val view = inflater.inflate(R.layout.fragment_messages, container, false)
++        recyclerMessages = view.findViewById(R.id.recyclerMessages)
++
++        val messages = listOf(
++            Message("Sujith Auto", "The check engine light is on", "08:43", R.drawable.logo),
++            Message("Royal Auto Distributors", "hello", "Tue", R.drawable.logo),
++            Message("Unique Auto", "How much", "Sun", R.drawable.logo),
++            Message("Auto Miraj", "Okay no problem", "23 Mar", R.drawable.logo),
++            Message("P&D Mechanics", "😄", "18 Mar", R.drawable.logo)
++        )
+ 
+-    companion object {
+-        /**
+-         * Use this factory method to create a new instance of
+-         * this fragment using the provided parameters.
+-         *
+-         * @param param1 Parameter 1.
+-         * @param param2 Parameter 2.
+-         * @return A new instance of fragment MessagesFragment.
+-         */
+-        // TODO: Rename and change types and number of parameters
+-        @JvmStatic
+-        fun newInstance(param1: String, param2: String) =
+-            MessagesFragment().apply {
+-                arguments = Bundle().apply {
+-                    putString(ARG_PARAM1, param1)
+-                    putString(ARG_PARAM2, param2)
+-                }
+-            }
++        recyclerMessages.layoutManager = LinearLayoutManager(requireContext())
++        recyclerMessages.adapter = MessageAdapter(messages) { message ->
++            // Handle message click → e.g. open ChatActivity
++        }
++
++        view.findViewById<View>(R.id.btnBack).setOnClickListener {
++            requireActivity().onBackPressed()
++        }
++
++        return view
+     }
+ }
+\ No newline at end of file
+Index: app/src/main/java/com/example/autocare/DashboardActivity.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package com.example.autocare\r\n\r\nimport android.os.Bundle\r\nimport androidx.appcompat.app.AppCompatActivity\r\nimport androidx.fragment.app.Fragment\r\nimport com.google.android.material.bottomnavigation.BottomNavigationView\r\n\r\nclass DashboardActivity : AppCompatActivity() {\r\n\r\n    override fun onCreate(savedInstanceState: Bundle?) {\r\n        super.onCreate(savedInstanceState)\r\n        setContentView(R.layout.activity_dashboard)\r\n\r\n        val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNav)\r\n        replaceFragment(HomeFragment()) // Load default fragment\r\n\r\n        bottomNav.setOnItemSelectedListener {\r\n            when (it.itemId) {\r\n                R.id.nav_home -> {\r\n                    replaceFragment(HomeFragment())\r\n                    true\r\n                }\r\n                R.id.nav_favourite -> {\r\n                    replaceFragment(DocumentFragment())\r\n                    true\r\n                }\r\n                R.id.nav_profile -> {\r\n                    replaceFragment(ProfileFragment())\r\n                    true\r\n                }\r\n                R.id.nav_plantrip -> {\r\n                    replaceFragment(MessagesFragment())\r\n                    true\r\n                }\r\n                else -> false\r\n            }\r\n        }\r\n    }\r\n\r\n    private fun replaceFragment(fragment: Fragment) {\r\n        supportFragmentManager.beginTransaction()\r\n            .replace(R.id.nav_host_fragment, fragment)\r\n            .commit()\r\n    }\r\n}
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/java/com/example/autocare/DashboardActivity.kt b/app/src/main/java/com/example/autocare/DashboardActivity.kt
+--- a/app/src/main/java/com/example/autocare/DashboardActivity.kt	(revision f05e06053c5673753f3934709342f13453c1ab6c)
++++ b/app/src/main/java/com/example/autocare/DashboardActivity.kt	(date 1762600497490)
+@@ -20,7 +20,7 @@
+                     replaceFragment(HomeFragment())
+                     true
+                 }
+-                R.id.nav_favourite -> {
++                R.id.nav_document -> {
+                     replaceFragment(DocumentFragment())
+                     true
+                 }
+@@ -28,7 +28,7 @@
+                     replaceFragment(ProfileFragment())
+                     true
+                 }
+-                R.id.nav_plantrip -> {
++                R.id.nav_message -> {
+                     replaceFragment(MessagesFragment())
+                     true
+                 }
+Index: app/src/main/res/menu/bottom_nav_menu.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<menu xmlns:android=\"http://schemas.android.com/apk/res/android\">\r\n\r\n    <item\r\n        android:id=\"@+id/nav_home\"\r\n        android:title=\"Home\"\r\n        android:icon=\"@drawable/icon_home\"\r\n        />\r\n\r\n    <item\r\n        android:id=\"@+id/nav_plantrip\"\r\n        android:title=\"Documents\"\r\n        android:icon=\"@drawable/icon_document\"\r\n        />\r\n\r\n    <item\r\n        android:id=\"@+id/nav_favourite\"\r\n        android:title=\"Messages\"\r\n        android:icon=\"@drawable/icon_message\"\r\n        />\r\n\r\n    <item\r\n        android:id=\"@+id/nav_profile\"\r\n        android:title=\"Profile\"\r\n        android:icon=\"@drawable/icon_profile\"\r\n        />\r\n</menu>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/res/menu/bottom_nav_menu.xml b/app/src/main/res/menu/bottom_nav_menu.xml
+--- a/app/src/main/res/menu/bottom_nav_menu.xml	(revision f05e06053c5673753f3934709342f13453c1ab6c)
++++ b/app/src/main/res/menu/bottom_nav_menu.xml	(date 1762600497499)
+@@ -8,13 +8,13 @@
+         />
+ 
+     <item
+-        android:id="@+id/nav_plantrip"
++        android:id="@+id/nav_document"
+         android:title="Documents"
+         android:icon="@drawable/icon_document"
+         />
+ 
+     <item
+-        android:id="@+id/nav_favourite"
++        android:id="@+id/nav_message"
+         android:title="Messages"
+         android:icon="@drawable/icon_message"
+         />
+Index: app/build.gradle.kts
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>plugins {\r\n    alias(libs.plugins.android.application)\r\n    alias(libs.plugins.kotlin.android)\r\n\r\n    // \uD83D\uDD34 Google Services Plugin එක මෙහිදී Apply කරයි\r\n    id(\"com.google.gms.google-services\")\r\n}\r\n\r\nandroid {\r\n    namespace = \"com.example.autocare\"\r\n    compileSdk = 36\r\n\r\n    defaultConfig {\r\n        applicationId = \"com.example.autocare\"\r\n        minSdk = 24\r\n        targetSdk = 36\r\n        versionCode = 1\r\n        versionName = \"1.0\"\r\n\r\n        testInstrumentationRunner = \"androidx.test.runner.AndroidJUnitRunner\"\r\n    }\r\n\r\n    buildTypes {\r\n        release {\r\n            isMinifyEnabled = false\r\n            proguardFiles(\r\n                getDefaultProguardFile(\"proguard-android-optimize.txt\"),\r\n                \"proguard-rules.pro\"\r\n            )\r\n        }\r\n    }\r\n    compileOptions {\r\n        sourceCompatibility = JavaVersion.VERSION_11\r\n        targetCompatibility = JavaVersion.VERSION_11\r\n    }\r\n    kotlinOptions {\r\n        jvmTarget = \"11\"\r\n    }\r\n}\r\n\r\ndependencies {\r\n\r\n    // Core Dependencies\r\n    implementation(libs.androidx.core.ktx)\r\n    implementation(libs.androidx.appcompat)\r\n    implementation(libs.material)\r\n    implementation(libs.androidx.activity)\r\n    implementation(libs.androidx.constraintlayout)\r\n\r\n    // Test Dependencies\r\n    testImplementation(libs.junit)\r\n    androidTestImplementation(libs.androidx.junit)\r\n    androidTestImplementation(libs.androidx.espresso.core)\r\n\r\n    // \uD83D\uDD34 FIREBASE DEPENDENCIES START\r\n\r\n    // Firebase BOM (Bill of Materials) - මෙය භාවිතා කිරීමෙන් versions එකම තබා ගැනීමට උපකාරී වේ\r\n    implementation(platform(\"com.google.firebase:firebase-bom:33.1.0\"))\r\n\r\n    // Firebase Authentication Kotlin Extensions (Auth)\r\n    implementation(\"com.google.firebase:firebase-auth-ktx\")\r\n\r\n    // Cloud Firestore Kotlin Extensions (Database)\r\n    implementation(\"com.google.firebase:firebase-firestore-ktx\")\r\n\r\n    // \uD83D\uDD34 FIREBASE DEPENDENCIES END\r\n}
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+--- a/app/build.gradle.kts	(revision f05e06053c5673753f3934709342f13453c1ab6c)
++++ b/app/build.gradle.kts	(date 1762600497488)
+@@ -46,6 +46,7 @@
+     implementation(libs.material)
+     implementation(libs.androidx.activity)
+     implementation(libs.androidx.constraintlayout)
++    implementation(libs.play.services.maps)
+ 
+     // Test Dependencies
+     testImplementation(libs.junit)
+Index: gradle/libs.versions.toml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>[versions]\r\nagp = \"8.11.2\"\r\nkotlin = \"1.9.24\"\r\ncoreKtx = \"1.17.0\"\r\njunit = \"4.13.2\"\r\njunitVersion = \"1.3.0\"\r\nespressoCore = \"3.7.0\"\r\nappcompat = \"1.7.1\"\r\nmaterial = \"1.13.0\"\r\nactivity = \"1.11.0\"\r\nconstraintlayout = \"2.2.1\"\r\n\r\n[libraries]\r\nandroidx-core-ktx = { group = \"androidx.core\", name = \"core-ktx\", version.ref = \"coreKtx\" }\r\njunit = { group = \"junit\", name = \"junit\", version.ref = \"junit\" }\r\nandroidx-junit = { group = \"androidx.test.ext\", name = \"junit\", version.ref = \"junitVersion\" }\r\nandroidx-espresso-core = { group = \"androidx.test.espresso\", name = \"espresso-core\", version.ref = \"espressoCore\" }\r\nandroidx-appcompat = { group = \"androidx.appcompat\", name = \"appcompat\", version.ref = \"appcompat\" }\r\nmaterial = { group = \"com.google.android.material\", name = \"material\", version.ref = \"material\" }\r\nandroidx-activity = { group = \"androidx.activity\", name = \"activity\", version.ref = \"activity\" }\r\nandroidx-constraintlayout = { group = \"androidx.constraintlayout\", name = \"constraintlayout\", version.ref = \"constraintlayout\" }\r\n\r\n[plugins]\r\nandroid-application = { id = \"com.android.application\", version.ref = \"agp\" }\r\nkotlin-android = { id = \"org.jetbrains.kotlin.android\", version.ref = \"kotlin\" }\r\n\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/gradle/libs.versions.toml b/gradle/libs.versions.toml
+--- a/gradle/libs.versions.toml	(revision f05e06053c5673753f3934709342f13453c1ab6c)
++++ b/gradle/libs.versions.toml	(date 1762600497502)
+@@ -9,6 +9,7 @@
+ material = "1.13.0"
+ activity = "1.11.0"
+ constraintlayout = "2.2.1"
++playServicesMaps = "19.2.0"
+ 
+ [libraries]
+ androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+@@ -19,6 +20,7 @@
+ material = { group = "com.google.android.material", name = "material", version.ref = "material" }
+ androidx-activity = { group = "androidx.activity", name = "activity", version.ref = "activity" }
+ androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
++play-services-maps = { group = "com.google.android.gms", name = "play-services-maps", version.ref = "playServicesMaps" }
+ 
+ [plugins]
+ android-application = { id = "com.android.application", version.ref = "agp" }

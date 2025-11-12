@@ -8,4 +8,5 @@ plugins {
 
     // Kotlin plugin එක අර්ථ දැක්වීම
     alias(libs.plugins.kotlin.android) apply false
+
 }

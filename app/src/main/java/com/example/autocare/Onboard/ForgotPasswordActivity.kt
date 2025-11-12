@@ -1,4 +1,4 @@
-package com.example.autocare.Auth
+package com.example.autocare.Onboard
 
 import android.os.Bundle
 import android.widget.Button

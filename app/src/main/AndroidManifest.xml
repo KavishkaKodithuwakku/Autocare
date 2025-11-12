@@ -25,6 +25,11 @@
         </activity>
 
         <activity
+            android:name=".DashboardActivity"
+            android:exported="false" />
+
+
+        <activity
             android:name=".MainActivity"
             android:exported="false" />
 
@@ -45,8 +50,13 @@
             android:name=".Auth.SignUpActivity"
             android:exported="false" />
         <activity
-            android:name=".Auth.ForgotPasswordActivity"
+            android:name=".Onboard.ForgotPasswordActivity"
             android:exported="false" />
+        <activity
+            android:name=".EditProfileActivity"
+            android:exported="false" />
+
+
 
     </application>
 </manifest>
