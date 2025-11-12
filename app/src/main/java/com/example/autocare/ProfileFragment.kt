@@ -1,59 +1,97 @@
 package com.example.autocare
 
+import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
+import android.view.*
+import android.widget.*
 import androidx.fragment.app.Fragment
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
+import coil.load
+import coil.transform.CircleCropTransformation
+import com.example.autocare.Auth.LoginActivity
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.database.*
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
-
-/**
- * A simple [Fragment] subclass.
- * Use the [ProfileFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
 class ProfileFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
-        }
-    }
+    private lateinit var imageAvatar: ImageView
+    private lateinit var tvUserName: TextView
+    private lateinit var databaseRef: DatabaseReference
+    private lateinit var auth: FirebaseAuth
+
+    private val EDIT_PROFILE_REQUEST = 1001
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_profile, container, false)
-    }
+        val view = inflater.inflate(R.layout.fragment_profile, container, false)
 
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment ProfileFragment.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            ProfileFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
+        imageAvatar = view.findViewById(R.id.imgAvatar)
+        tvUserName = view.findViewById(R.id.tvUserName)
+        auth = FirebaseAuth.getInstance()
+        databaseRef = FirebaseDatabase.getInstance().getReference("users")
+
+        // Get current user ID
+        val uid = auth.currentUser?.uid ?: return view
+
+        // Real-time update listener
+        databaseRef.child(uid).addValueEventListener(object : ValueEventListener {
+            override fun onDataChange(snapshot: DataSnapshot) {
+                val name = snapshot.child("name").getValue(String::class.java)
+                val imageUrl = snapshot.child("profileImageUrl").getValue(String::class.java)
+
+                // Update UI
+                tvUserName.text = name ?: "User"
+
+                if (!imageUrl.isNullOrEmpty()) {
+                    imageAvatar.load(imageUrl) {
+                        transformations(CircleCropTransformation()) // Make image circular
+                        placeholder(R.drawable.ic_user_avatar) // Optional placeholder
+                        error(R.drawable.ic_user_avatar)       // Optional error image
+                    }
+                } else {
+                    imageAvatar.setImageResource(R.drawable.ic_user_avatar)
                 }
             }
+
+            override fun onCancelled(error: DatabaseError) {
+                // Optional: show a toast or log error
+            }
+        })
+
+        // Edit Profile button click
+        view.findViewById<View>(R.id.btnEditProfile)?.setOnClickListener {
+            val intent = Intent(requireContext(), EditProfileActivity::class.java)
+            intent.putExtra("currentName", tvUserName.text.toString())
+            startActivityForResult(intent, EDIT_PROFILE_REQUEST)
+        }
+
+        // Logout button click
+        view.findViewById<View>(R.id.btnLogout)?.setOnClickListener {
+            auth.signOut()
+            val intent = Intent(requireContext(), LoginActivity::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            startActivity(intent)
+        }
+
+        return view
+    }
+
+    // Update UI immediately after returning from EditProfileActivity
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == EDIT_PROFILE_REQUEST && resultCode == Activity.RESULT_OK && data != null) {
+            data.getStringExtra("updatedName")?.let { tvUserName.text = it }
+            data.getStringExtra("updatedImageUrl")?.let { url ->
+                if (url.isNotEmpty()) {
+                    imageAvatar.load(url) {
+                        transformations(CircleCropTransformation())
+                        placeholder(R.drawable.ic_user_avatar)
+                        error(R.drawable.ic_user_avatar)
+                    }
+                }
+            }
+        }
     }
 }

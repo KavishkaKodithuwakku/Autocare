@@ -27,7 +27,7 @@ class LoginActivity : AppCompatActivity() {
     private lateinit var signUpPrompt: TextView
     private lateinit var forgotPasswordPrompt: TextView
 
-    // 🔴 Firebase Instance
+
     private lateinit var auth: FirebaseAuth
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -35,17 +35,17 @@ class LoginActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_login)
 
-        // 🔴 Firebase Auth Initialize කිරීම
+
         auth = FirebaseAuth.getInstance()
 
-        // Edge-to-Edge display සදහා padding සපයයි
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
 
-        // 1. UI මූලද්‍රව්‍ය සොයා ගැනීම (Initialize)
+
         emailEditText = findViewById(R.id.editTextEmail)
         passwordEditText = findViewById(R.id.editTextPassword)
         loginButton = findViewById(R.id.buttonLogin)
@@ -57,13 +57,13 @@ class LoginActivity : AppCompatActivity() {
             performLogin()
         }
 
-        // 3. Sign Up වෙත මාරු වීම
+
         signUpPrompt.setOnClickListener {
             val intent = Intent(this, SignUpActivity::class.java)
             startActivity(intent)
         }
 
-        // 4. Forgot Password වෙත මාරු වීම
+
         forgotPasswordPrompt.setOnClickListener {
             val intent = Intent(this, ForgotPasswordActivity::class.java)
             startActivity(intent)
@@ -79,21 +79,21 @@ class LoginActivity : AppCompatActivity() {
             return
         }
 
-        // 🔴 Firebase Authentication හරහා Login කිරීම
+
         auth.signInWithEmailAndPassword(email, password)
             .addOnCompleteListener(this) { task ->
                 if (task.isSuccessful) {
-                    // සාර්ථකව පිවිසීම
+
                     Toast.makeText(this, "Login Successful!", Toast.LENGTH_LONG).show()
 
-                    // MainActivity වෙත යොමු කරයි
+
                     val intent = Intent(this, DashboardActivity::class.java)
-                    // පෙර තිබූ Activities ඉවත් කරයි.
+
                     intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                     startActivity(intent)
                     finish()
                 } else {
-                    // අසාර්ථක වූ විට (වැරදි Email හෝ Password)
+
                     Toast.makeText(this, "Login Failed. Check your email or password.", Toast.LENGTH_LONG).show()
                 }
             }

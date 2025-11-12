@@ -10,7 +10,7 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:gravity="space-between"
+        android:gravity="center_vertical"
         android:layout_height="wrap_content">
 
         <TextView
@@ -28,7 +28,8 @@
             android:padding="6dp"
             android:textSize="12sp"
             android:textColor="#FFFFFF"
-            android:background="@drawable/status_bg"
+            android:gravity="right"
+            android:background="@drawable/status_background"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"/>
     </LinearLayout>
