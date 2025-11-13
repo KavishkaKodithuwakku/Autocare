@@ -3,6 +3,10 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+
+
 
     <application
         android:allowBackup="true"
@@ -55,6 +59,19 @@
         <activity
             android:name=".EditProfileActivity"
             android:exported="false" />
+        <activity
+            android:name=".MyVehicleActivity"
+            android:exported="false" />
+        <activity android:name=".AboutAutoCareActivity" />
+        <activity android:name=".ContactSupportActivity" />
+        <activity android:name=".RemindersActivity" />
+        <activity android:name=".AddReminderActivity" />
+        <receiver android:name=".ReminderReceiver" />
+        <receiver android:name=".TestReceiver" />
+
+
+
+
 
 
 

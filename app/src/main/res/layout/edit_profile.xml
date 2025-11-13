@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:gravity="center_horizontal"
-    android:background="#0A0F1E"
+    android:background="#0F172A"
     android:padding="24dp">
 
     <!-- Profile Image Section -->

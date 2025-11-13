@@ -1,130 +1,83 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0D1117"
-    android:padding="18dp">
+    android:background="#0B0E1A"
+    android:padding="24dp">
 
     <LinearLayout
-        android:orientation="vertical"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
         <TextView
-            android:id="@+id/tvHeader"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Maintains Reminders"
-            android:gravity="center"
-            android:textColor="@android:color/white"
-            android:textStyle="bold"
             android:textSize="20sp"
-            android:layout_marginBottom="26dp"/>
+            android:textStyle="bold"
+            android:textColor="@android:color/white"
+            android:layout_marginBottom="24dp"/>
 
-        <!-- Vehicle -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Vehical"
-            android:textColor="#B0B3B8"
-            android:textSize="14sp"/>
-
-        <EditText
-            android:id="@+id/etVehicle"
+        <Spinner
+            android:id="@+id/spinnerVehicle"
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:background="@drawable/input_bg"
-            android:padding="12dp"
-            android:textColor="@android:color/white"
-            android:text="2020 Honda Civic"
-            android:textSize="14sp"
-            android:layout_marginBottom="18dp"/>
+            android:layout_marginTop="16dp"
+            android:backgroundTint="#2E364D" />
 
-        <!-- Type -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Type"
-            android:textColor="#B0B3B8"
-            android:textSize="14sp"/>
 
         <Spinner
             android:id="@+id/spinnerType"
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:background="@drawable/input_bg"
-            android:paddingLeft="12dp"
-            android:paddingRight="12dp"
-            android:textAlignment="textStart"
-            android:layout_marginBottom="18dp"/>
-
-        <!-- Title -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Title"
-            android:textColor="#B0B3B8"
-            android:textSize="14sp"/>
+            android:layout_marginTop="16dp"
+            android:backgroundTint="#2E364D"/>
 
         <EditText
             android:id="@+id/etTitle"
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:background="@drawable/input_bg"
-            android:padding="12dp"
+            android:hint="Title"
             android:textColor="@android:color/white"
-            android:textSize="14sp"
-            android:layout_marginBottom="18dp"/>
-
-        <!-- Due Date -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Due Date"
-            android:textColor="#B0B3B8"
-            android:textSize="14sp"/>
+            android:layout_marginTop="16dp"
+            android:backgroundTint="#2E364D"
+            android:padding="10dp"/>
 
         <EditText
             android:id="@+id/etDueDate"
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:background="@drawable/input_bg"
-            android:hint="dd/mm/yy"
-            android:padding="12dp"
+            android:hint="Due Date (dd/mm/yyyy)"
             android:textColor="@android:color/white"
-            android:textSize="14sp"
-            android:layout_marginBottom="18dp"/>
-
-        <!-- Description -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Description (Optional)"
-            android:textColor="#B0B3B8"
-            android:textSize="14sp"/>
+            android:layout_marginTop="16dp"
+            android:backgroundTint="#2E364D"
+            android:inputType="date"
+            android:padding="10dp"/>
 
         <EditText
             android:id="@+id/etDescription"
             android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:background="@drawable/input_bg"
-            android:padding="12dp"
+            android:layout_height="wrap_content"
+            android:hint="Description (Optional)"
             android:textColor="@android:color/white"
-            android:textSize="14sp"
-            android:layout_marginBottom="30dp"/>
+            android:layout_marginTop="16dp"
+            android:backgroundTint="#2E364D"
+            android:inputType="textMultiLine"
+            android:minLines="2"
+            android:padding="10dp"/>
 
-        <!-- Submit Button -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnSubmit"
+        <Button
+            android:id="@+id/btnAddReminder"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
+            android:layout_height="48dp"
             android:text="Add Reminder"
             android:textAllCaps="false"
-            android:textStyle="bold"
-            android:backgroundTint="#FF4B4B"
             android:textColor="@android:color/white"
-            />
+            android:backgroundTint="#FF3B3B"
+            android:layout_marginTop="24dp"
+            app:cornerRadius="12dp"/>
 
     </LinearLayout>
-
 </ScrollView>

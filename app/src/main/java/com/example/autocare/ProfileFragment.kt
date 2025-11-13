@@ -9,6 +9,7 @@ import androidx.fragment.app.Fragment
 import coil.load
 import coil.transform.CircleCropTransformation
 import com.example.autocare.Auth.LoginActivity
+import com.example.autocare.Onboard.ForgotPasswordActivity
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.*
 
@@ -16,6 +17,8 @@ class ProfileFragment : Fragment() {
 
     private lateinit var imageAvatar: ImageView
     private lateinit var tvUserName: TextView
+    private lateinit var layoutVehicles: LinearLayout
+    private lateinit var btnAddVehicle: LinearLayout
     private lateinit var databaseRef: DatabaseReference
     private lateinit var auth: FirebaseAuth
 
@@ -27,58 +30,129 @@ class ProfileFragment : Fragment() {
     ): View? {
         val view = inflater.inflate(R.layout.fragment_profile, container, false)
 
+        // Initialize views
         imageAvatar = view.findViewById(R.id.imgAvatar)
         tvUserName = view.findViewById(R.id.tvUserName)
+        layoutVehicles = view.findViewById(R.id.layoutVehicles)
+        btnAddVehicle = view.findViewById(R.id.btnAddVehicle)
+
+        val btnEditProfile = view.findViewById<LinearLayout>(R.id.btnEditProfile)
+        val btnLogout = view.findViewById<View>(R.id.btnLogout)
+        val btnChangePassword = view.findViewById<LinearLayout>(R.id.btnChangePassword)
+        val btnContactSupport = view.findViewById<LinearLayout>(R.id.btnsurport)
+        val btnAbout = view.findViewById<LinearLayout>(R.id.btnabout)
+
         auth = FirebaseAuth.getInstance()
         databaseRef = FirebaseDatabase.getInstance().getReference("users")
+        val vehicleRef = FirebaseDatabase.getInstance().getReference("vehicles")
 
-        // Get current user ID
         val uid = auth.currentUser?.uid ?: return view
 
-        // Real-time update listener
+        // Load user profile info
         databaseRef.child(uid).addValueEventListener(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
                 val name = snapshot.child("name").getValue(String::class.java)
                 val imageUrl = snapshot.child("profileImageUrl").getValue(String::class.java)
 
-                // Update UI
                 tvUserName.text = name ?: "User"
 
                 if (!imageUrl.isNullOrEmpty()) {
                     imageAvatar.load(imageUrl) {
-                        transformations(CircleCropTransformation()) // Make image circular
-                        placeholder(R.drawable.ic_user_avatar) // Optional placeholder
-                        error(R.drawable.ic_user_avatar)       // Optional error image
+                        transformations(CircleCropTransformation())
+                        placeholder(R.drawable.ic_user_avatar)
+                        error(R.drawable.ic_user_avatar)
                     }
                 } else {
                     imageAvatar.setImageResource(R.drawable.ic_user_avatar)
                 }
             }
 
-            override fun onCancelled(error: DatabaseError) {
-                // Optional: show a toast or log error
-            }
+            override fun onCancelled(error: DatabaseError) {}
         })
 
-        // Edit Profile button click
-        view.findViewById<View>(R.id.btnEditProfile)?.setOnClickListener {
+        // Load all vehicles dynamically
+        vehicleRef.child(uid).addValueEventListener(object : ValueEventListener {
+            override fun onDataChange(snapshot: DataSnapshot) {
+                layoutVehicles.removeAllViews()
+
+                if (!snapshot.exists()) {
+                    val noVehicleText = TextView(requireContext()).apply {
+                        text = "No vehicles added yet"
+                        textSize = 16f
+                        setTextColor(resources.getColor(android.R.color.white))
+                    }
+                    layoutVehicles.addView(noVehicleText)
+                    return
+                }
+
+                for (vehicleSnap in snapshot.children) {
+                    val vehicle = vehicleSnap.getValue(Vehicle::class.java)
+                    vehicle?.let {
+                        val cardView = layoutInflater.inflate(
+                            R.layout.item_vehicle_card, layoutVehicles, false
+                        )
+
+                        val tvName = cardView.findViewById<TextView>(R.id.tvVehicleName)
+                        val tvPlate = cardView.findViewById<TextView>(R.id.tvVehiclePlate)
+
+                        tvName.text = "${it.make} ${it.model}"
+                        tvPlate.text = it.licensePlate
+
+                        // Add margin between cards
+                        val params = cardView.layoutParams as LinearLayout.LayoutParams
+                        params.marginEnd = 12
+                        cardView.layoutParams = params
+
+                        layoutVehicles.addView(cardView)
+                    }
+                }
+            }
+
+            override fun onCancelled(error: DatabaseError) {}
+        })
+
+        // Edit Profile
+        btnEditProfile.setOnClickListener {
             val intent = Intent(requireContext(), EditProfileActivity::class.java)
             intent.putExtra("currentName", tvUserName.text.toString())
             startActivityForResult(intent, EDIT_PROFILE_REQUEST)
         }
 
-        // Logout button click
-        view.findViewById<View>(R.id.btnLogout)?.setOnClickListener {
+        // Logout
+        btnLogout.setOnClickListener {
             auth.signOut()
             val intent = Intent(requireContext(), LoginActivity::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(intent)
         }
 
+        // Add Vehicle button click
+        btnAddVehicle.setOnClickListener {
+            val intent = Intent(requireContext(), MyVehicleActivity::class.java)
+            startActivity(intent)
+        }
+        // Change Password click
+        btnChangePassword.setOnClickListener {
+            val intent = Intent(requireContext(), ForgotPasswordActivity::class.java)
+            startActivity(intent)
+        }
+
+        // Contact Support click
+        btnContactSupport.setOnClickListener {
+            val intent = Intent(requireContext(), ContactSupportActivity::class.java)
+            startActivity(intent)
+        }
+
+        // About AutoCare click
+        btnAbout.setOnClickListener {
+            val intent = Intent(requireContext(), AboutAutoCareActivity::class.java)
+            startActivity(intent)
+        }
+
         return view
     }
 
-    // Update UI immediately after returning from EditProfileActivity
+    // Update profile after returning from EditProfileActivity
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == EDIT_PROFILE_REQUEST && resultCode == Activity.RESULT_OK && data != null) {
