@@ -37,9 +37,11 @@ class DashboardActivity : AppCompatActivity() {
         }
     }
 
-    private fun replaceFragment(fragment: Fragment) {
+    fun replaceFragment(fragment: Fragment) {
         supportFragmentManager.beginTransaction()
             .replace(R.id.nav_host_fragment, fragment)
+            .addToBackStack(null) // Optional: back button works
             .commit()
     }
+
 }

@@ -55,6 +55,12 @@
         <activity
             android:name=".EditProfileActivity"
             android:exported="false" />
+        <activity
+            android:name=".DocumentFragment"
+            android:exported="false" />
+        <activity
+            android:name=".GenerateReportActivity"
+            android:exported="false" />
 
 
 
