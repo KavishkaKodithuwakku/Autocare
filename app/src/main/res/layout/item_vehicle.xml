@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:padding="10dp"
+    android:background="@drawable/rounded_bg"
+    android:layout_marginHorizontal="8dp"
+    android:layout_marginBottom="8dp"
+    android:elevation="2dp">
+
+    <!-- Vehicle icon -->
+    <ImageView
+        android:id="@+id/imgVehicle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginEnd="10dp"
+        android:background="#1F2937"
+        android:contentDescription="Vehicle Icon"
+        android:padding="10dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_car" />
+
+    <!-- Vehicle details -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_weight="1"
+        android:layout_gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/tvVehicleName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="2020 Honda Civic"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:textColor="#FFFFFF" />
+
+        <TextView
+            android:id="@+id/tvVehicleDetails"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Silver - ABC-123"
+            android:textSize="14sp"
+            android:textColor="#B9BAC7" />
+
+        <TextView
+            android:id="@+id/tvVehicleMileage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="45,000 miles"
+            android:textSize="13sp"
+            android:textColor="#B9BAC7" />
+
+        <TextView
+            android:id="@+id/tvServiceDate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Service: 15/01/2024"
+            android:textSize="13sp"
+            android:textColor="#B9BAC7" />
+    </LinearLayout>
+
+</LinearLayout>

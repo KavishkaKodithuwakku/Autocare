@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="horizontal"
+    android:padding="14dp"
+    android:background="#13202e"
+    android:layout_marginBottom="10dp"
+    android:gravity="center_vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:radius="12dp">
+
+    <ImageView
+        android:src="@android:drawable/ic_menu_agenda"
+        android:layout_marginRight="12dp"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        app:tint="#C0C0C0" />
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_weight="1"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:id="@+id/tvRptTitle"
+            android:text="Maintenance Report - Honda Civic"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:id="@+id/tvRptDate"
+            android:text="Generated on Jan 10, 2024"
+            android:textColor="#9AA1A9"
+            android:textSize="12sp"
+            android:layout_marginTop="3dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/btnDownload"
+        android:src="@android:drawable/ic_menu_save"
+        android:layout_marginRight="14dp"
+        android:layout_width="25dp"
+        android:layout_height="25dp"
+        app:tint="#C0C0C0" />
+
+    <ImageView
+        android:id="@+id/btnShare"
+        android:src="@android:drawable/ic_menu_share"
+        android:layout_width="25dp"
+        android:layout_height="25dp"
+        app:tint="#C0C0C0" />
+
+</LinearLayout>

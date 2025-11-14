@@ -18,7 +18,7 @@
             android:id="@+id/btnBack"
             android:layout_width="24dp"
             android:layout_height="24dp"
-            android:src="@drawable/ic_arrow_back"
+            android:src="@drawable/icback"
             android:tint="@android:color/white"
             android:contentDescription="Back" />
 
@@ -43,7 +43,6 @@
         android:textColorHint="#CCCCCC"
         android:padding="12dp"
         android:textColor="@android:color/white"
-        android:drawableStart="@drawable/"
         android:drawablePadding="8dp" />
 
     <!-- Map Fragment -->

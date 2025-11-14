@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+
+    <color name="red_primary">#E6203D</color>
+    <color name="dark_background">#1A1A1A</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="light_text">#CCCCCC</color>
+    <color name="grey_hint">#808080</color>
+    <color name="input_field_bg">#333333</color>
+    <color name="statusValid">#3CB043</color>
+    <color name="statusExpiring">#E9C46A</color>
+    <color name="statusDefault">#808080</color>
+
+    <color name="white_opacity_70">#B3FFFFFF</color>
+
 </resources>
