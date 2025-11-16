@@ -1,6 +1,140 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/scrollRoot"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#0F172A"
+    android:padding="16dp">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <LinearLayout
+        android:id="@+id/rootLinear"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:paddingBottom="12dp">
+
+            <ImageView
+                android:id="@+id/btnBack"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/icback"
+                app:tint="@android:color/white" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Customer Feedback"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_marginStart="12dp" />
+        </LinearLayout>
+
+        <!-- Select mechanic -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Select Mechanic"
+            android:textColor="#9CA3AF"
+            android:textSize="14sp" />
+
+        <Spinner
+            android:id="@+id/spinnerMechanic"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:prompt="@string/choose_mechanic"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/selector_bg" />
+
+        <!-- Service Type -->
+        <TextView
+            android:layout_marginTop="12dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Service Type (Optional)"
+            android:textColor="#9CA3AF"
+            android:textSize="14sp"/>
+
+        <EditText
+            android:id="@+id/etServiceType"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:hint="eg : Oil Change, Break Repair"
+            android:background="@drawable/field_bg"
+            android:layout_marginTop="8dp"
+            android:padding="12dp"
+            android:textColor="@android:color/white"/>
+
+        <!-- Ratings -->
+        <TextView
+            android:layout_marginTop="12dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Ratings"
+            android:textColor="#9CA3AF"
+            android:textSize="14sp"/>
+
+        <RatingBar
+            android:id="@+id/ratingBar"
+            style="?android:attr/ratingBarStyleSmall"
+            android:numStars="5"
+            android:stepSize="1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"/>
+
+        <!-- Feedback text -->
+        <TextView
+            android:layout_marginTop="12dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Share Your experience"
+            android:textColor="#9CA3AF"
+            android:textSize="14sp"/>
+        <EditText
+            android:id="@+id/etFeedback"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:hint="Share Your experience....."
+            android:background="@drawable/field_bg"
+            android:layout_marginTop="8dp"
+            android:padding="12dp"
+            android:textColor="@android:color/white"
+            android:gravity="top"/>
+
+        <!-- Submit -->
+        <Button
+            android:id="@+id/btnSubmit"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="16dp"
+            android:text="Submit"
+            android:backgroundTint="#EF4444"
+            android:textColor="@android:color/white"
+            android:gravity="center"/>
+
+        <!-- Reviews Section Title -->
+        <TextView
+            android:layout_marginTop="24dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Your Reviews"
+            android:textColor="@android:color/white"
+            android:textSize="16sp" />
+
+        <!-- Container where review cards will be added programmatically -->
+        <LinearLayout
+            android:id="@+id/reviewsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="12dp"/>
+
+    </LinearLayout>
+</ScrollView>
