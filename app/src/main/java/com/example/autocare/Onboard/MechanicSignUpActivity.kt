@@ -28,20 +28,20 @@ class MechanicSignUpActivity : AppCompatActivity() {
     private var selectedLatitude: Double? = null
     private var selectedLongitude: Double? = null
 
-    // ස්ථානය තේරීමේ ක්‍රියාකාරකමෙන් ප්‍රතිඵල ලබා ගැනීමට Launcher එක
+
     private val locationPickerLauncher = registerForActivityResult(
         androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()
     ) { result ->
         if (result.resultCode == RESULT_OK) {
             val data: Intent? = result.data
-            // MapPickerActivity වෙතින් යවන ලද ඛණ්ඩාංක ලබා ගැනීම
+
             val lat = data?.getDoubleExtra("latitude", 0.0)
             val lon = data?.getDoubleExtra("longitude", 0.0)
 
             if (lat != null && lon != null && lat != 0.0 && lon != 0.0) {
                 selectedLatitude = lat
                 selectedLongitude = lon
-                // Locale.US භාවිතා කරමින් ඛණ්ඩාංක පෙන්වීම
+
                 val locationText = String.format(Locale.US, "%.4f, %.4f", lat, lon)
                 locationEditText.setText(locationText)
             } else {
@@ -74,13 +74,13 @@ class MechanicSignUpActivity : AppCompatActivity() {
             registerMechanic()
         }
 
-        // 'Select Location on Map' බොත්තම ක්ලික් කිරීම
+
         selectLocationButton.setOnClickListener {
             val intent = Intent(this, MapPickerActivity::class.java)
             locationPickerLauncher.launch(intent)
         }
 
-        // locationEditText එක අතින් වෙනස් කිරීම වැළැක්වීමට
+
         locationEditText.keyListener = null
         locationEditText.isFocusable = false
 
