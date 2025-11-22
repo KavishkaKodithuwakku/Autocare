@@ -136,9 +136,9 @@ class FindMechanicActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.
 
 
     private fun fetchMechanicsFromFirestore(userLocation: Location? = null) {
-        googleMap.clear() // කලින් Markers අයින් කරන්න
+        googleMap.clear()
 
-        val maxDistanceMeters = 10000.0 // කි.මී. 10 ක සීමාව
+        val maxDistanceMeters = 10000.0
 
         db.collection("mechanics")
             .get()
@@ -181,7 +181,7 @@ class FindMechanicActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.
                                     MarkerOptions()
                                         .position(mechanicLatLng)
                                         .title(mechanic.name)
-                                        // Snippet එකේ Contact අංකය පහසුවෙන් extract කිරීමට "Contact:" ලෙස භාවිතා කර ඇත
+
                                         .snippet("${distanceText}Rating: ${mechanic.rating} / 5.0 | Contact: ${mechanic.contact}")
                                 )
                                 foundCount++
@@ -203,16 +203,16 @@ class FindMechanicActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.
 
     // --- 4. Handle Marker Click (Call Mechanic) ---
     override fun onMarkerClick(marker: Marker): Boolean {
-        // Snippet එකෙන් Contact අංකය ලබා ගන්න
+
         val snippet = marker.snippet
-        // "Contact: +94xxxxxxxxxx" වැනි format එකකින් අංකය extract කිරීමට
+
         val contactRegex = "Contact: (\\+?\\d+)".toRegex()
         val match = contactRegex.find(snippet ?: "")
         val contactNumber = match?.groups?.get(1)?.value
 
         if (contactNumber.isNullOrEmpty()) {
             Toast.makeText(this, "Contact details not available.", Toast.LENGTH_SHORT).show()
-            return false // Info Window පෙන්වීමට ඉඩ දෙන්න
+            return false
         }
 
 
@@ -221,6 +221,6 @@ class FindMechanicActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.
         }
         startActivity(intent)
 
-        return true // Event එක handle කළ බව දැක්වීම (Info Window පෙන්වන්නේ නැත)
+        return true
     }
 }
