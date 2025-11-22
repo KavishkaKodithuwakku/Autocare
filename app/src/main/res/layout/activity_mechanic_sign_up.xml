@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#0A0F1E"
-    tools:context=".Auth.MechanicSignUpActivity">
+    tools:context=".Onboard.MechanicSignUpActivity">
 
     <TextView
         android:id="@+id/textViewSignUpTitleMech"
@@ -131,12 +131,34 @@
             android:id="@+id/editTextLocation"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Location (e.g., Lat, Lon: 6.0463, 80.2173)"
-            android:inputType="text"
+            android:hint="Selected Location (Lat, Lon)"
+            android:inputType="none"
+            android:focusable="false"
+            android:clickable="true"
+            android:cursorVisible="false"
+            android:text=""
             android:backgroundTint="@android:color/transparent"
             android:textColor="@color/white"
             android:padding="15dp" />
     </com.google.android.material.textfield.TextInputLayout>
+
+    <Button
+        android:id="@+id/buttonSelectLocation"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="30dp"
+        android:layout_marginTop="15dp"
+        android:layout_marginEnd="30dp"
+        android:backgroundTint="#2E4057"
+        android:paddingTop="15dp"
+        android:paddingBottom="15dp"
+        android:text="SELECT LOCATION ON MAP"
+        android:textColor="@color/white"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/inputLayoutLocation" />
 
     <Button
         android:id="@+id/buttonMechanicSignUp"
@@ -154,7 +176,7 @@
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/inputLayoutLocation" />
+        app:layout_constraintTop_toBottomOf="@id/buttonSelectLocation" />
 
     <TextView
         android:id="@+id/textViewLoginLinkMech"
