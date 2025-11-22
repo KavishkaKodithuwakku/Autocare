@@ -10,7 +10,7 @@ import com.example.autocare.R
 import com.google.android.material.textfield.TextInputEditText
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
-import kotlin.jvm.java
+import java.util.Locale
 
 
 class MechanicSignUpActivity : AppCompatActivity() {
@@ -23,6 +23,36 @@ class MechanicSignUpActivity : AppCompatActivity() {
     private lateinit var locationEditText: TextInputEditText
     private lateinit var signUpButton: Button
     private lateinit var loginLink: TextView
+    private lateinit var selectLocationButton: Button
+
+    private var selectedLatitude: Double? = null
+    private var selectedLongitude: Double? = null
+
+    // ස්ථානය තේරීමේ ක්‍රියාකාරකමෙන් ප්‍රතිඵල ලබා ගැනීමට Launcher එක
+    private val locationPickerLauncher = registerForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == RESULT_OK) {
+            val data: Intent? = result.data
+            // MapPickerActivity වෙතින් යවන ලද ඛණ්ඩාංක ලබා ගැනීම
+            val lat = data?.getDoubleExtra("latitude", 0.0)
+            val lon = data?.getDoubleExtra("longitude", 0.0)
+
+            if (lat != null && lon != null && lat != 0.0 && lon != 0.0) {
+                selectedLatitude = lat
+                selectedLongitude = lon
+                // Locale.US භාවිතා කරමින් ඛණ්ඩාංක පෙන්වීම
+                val locationText = String.format(Locale.US, "%.4f, %.4f", lat, lon)
+                locationEditText.setText(locationText)
+            } else {
+                Toast.makeText(this, "Location selection failed. Please try again.", Toast.LENGTH_SHORT).show()
+                selectedLatitude = null
+                selectedLongitude = null
+                locationEditText.setText("")
+            }
+        }
+    }
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,10 +68,21 @@ class MechanicSignUpActivity : AppCompatActivity() {
         locationEditText = findViewById(R.id.editTextLocation)
         signUpButton = findViewById(R.id.buttonMechanicSignUp)
         loginLink = findViewById(R.id.textViewLoginLinkMech)
+        selectLocationButton = findViewById(R.id.buttonSelectLocation)
 
         signUpButton.setOnClickListener {
             registerMechanic()
         }
+
+        // 'Select Location on Map' බොත්තම ක්ලික් කිරීම
+        selectLocationButton.setOnClickListener {
+            val intent = Intent(this, MapPickerActivity::class.java)
+            locationPickerLauncher.launch(intent)
+        }
+
+        // locationEditText එක අතින් වෙනස් කිරීම වැළැක්වීමට
+        locationEditText.keyListener = null
+        locationEditText.isFocusable = false
 
         // Login Link
         loginLink.setOnClickListener {
@@ -55,10 +96,14 @@ class MechanicSignUpActivity : AppCompatActivity() {
         val email = emailEditText.text.toString().trim()
         val password = passwordEditText.text.toString().trim()
         val garageName = garageNameEditText.text.toString().trim()
-        val locationText = locationEditText.text.toString().trim()
 
-        if (email.isEmpty() || password.isEmpty() || garageName.isEmpty() || locationText.isEmpty()) {
+        if (email.isEmpty() || password.isEmpty() || garageName.isEmpty()) {
             Toast.makeText(this, "Please fill all fields.", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        if (selectedLatitude == null || selectedLongitude == null) {
+            Toast.makeText(this, "Please select your garage location on the map.", Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -72,7 +117,7 @@ class MechanicSignUpActivity : AppCompatActivity() {
                 if (task.isSuccessful) {
                     val user = auth.currentUser
                     user?.let {
-                        saveMechanicDetailsToFirestore(it.uid, email, garageName, locationText)
+                        saveMechanicDetailsToFirestore(it.uid, email, garageName, selectedLatitude!!, selectedLongitude!!)
                     }
                 } else {
                     Toast.makeText(this, "Registration failed: ${task.exception?.message}", Toast.LENGTH_LONG).show()
@@ -80,19 +125,7 @@ class MechanicSignUpActivity : AppCompatActivity() {
             }
     }
 
-    private fun saveMechanicDetailsToFirestore(uid: String, email: String, name: String, locationText: String) {
-
-
-        val parts = locationText.split(",")
-        val latitude = if (parts.size == 2) parts[0].trim().toDoubleOrNull() else null
-        val longitude = if (parts.size == 2) parts[1].trim().toDoubleOrNull() else null
-
-        if (latitude == null || longitude == null) {
-            Toast.makeText(this, "Invalid location format. Use: Lat, Lon", Toast.LENGTH_LONG).show()
-
-            auth.currentUser?.delete()
-            return
-        }
+    private fun saveMechanicDetailsToFirestore(uid: String, email: String, name: String, latitude: Double, longitude: Double) {
 
         val mechanic = hashMapOf(
             "email" to email,
@@ -108,14 +141,12 @@ class MechanicSignUpActivity : AppCompatActivity() {
             .addOnSuccessListener {
                 Toast.makeText(this, "Garage registration successful. Please log in.", Toast.LENGTH_SHORT).show()
 
-
                 val intent = Intent(this, MechanicLoginActivity::class.java)
                 startActivity(intent)
                 finish()
             }
             .addOnFailureListener { e ->
                 Toast.makeText(this, "Database error: ${e.message}", Toast.LENGTH_LONG).show()
-
                 auth.currentUser?.delete()
             }
     }
