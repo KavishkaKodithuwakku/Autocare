@@ -1,13 +1,12 @@
 package com.example.autocare
 
-
 import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import android.widget.Button
-import com.example.autocare.R
+import android.widget.ImageView
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.*
 
@@ -15,6 +14,7 @@ class RemindersActivity : AppCompatActivity() {
 
     private lateinit var recyclerView: RecyclerView
     private lateinit var btnAdd: Button
+    private lateinit var btnBack: ImageView
     private lateinit var adapter: ReminderAdapter
     private val reminderList = mutableListOf<Reminder>()
 
@@ -24,10 +24,16 @@ class RemindersActivity : AppCompatActivity() {
 
         recyclerView = findViewById(R.id.recyclerReminders)
         btnAdd = findViewById(R.id.btnAddReminder)
+        btnBack = findViewById(R.id.btnBack)
 
         recyclerView.layoutManager = LinearLayoutManager(this)
         adapter = ReminderAdapter(reminderList)
         recyclerView.adapter = adapter
+
+        // ➤ Back Button Click
+        btnBack.setOnClickListener {
+            finish()
+        }
 
         btnAdd.setOnClickListener {
             startActivity(Intent(this, AddReminderActivity::class.java))

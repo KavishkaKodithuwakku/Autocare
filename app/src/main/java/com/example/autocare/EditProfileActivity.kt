@@ -61,6 +61,11 @@ class EditProfileActivity : AppCompatActivity() {
                 updateNameOnly(name, null)
             }
         }
+        val btnBack = findViewById<ImageView>(R.id.btnBack)
+        btnBack.setOnClickListener {
+            onBackPressedDispatcher.onBackPressed()
+        }
+
     }
 
     private fun pickImageFromGallery() {

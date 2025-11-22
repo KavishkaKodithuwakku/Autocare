@@ -12,7 +12,9 @@ class DashboardActivity : AppCompatActivity() {
         setContentView(R.layout.activity_dashboard)
 
         val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNav)
-        replaceFragment(HomeFragment()) // Load default fragment
+
+
+        replaceFragment(HomeFragment())
 
         bottomNav.setOnItemSelectedListener {
             when (it.itemId) {
@@ -37,11 +39,10 @@ class DashboardActivity : AppCompatActivity() {
         }
     }
 
-    fun replaceFragment(fragment: Fragment) {
+    private fun replaceFragment(fragment: Fragment) {
         supportFragmentManager.beginTransaction()
             .replace(R.id.nav_host_fragment, fragment)
-            .addToBackStack(null) // Optional: back button works
+            .addToBackStack(null)
             .commit()
     }
-
 }

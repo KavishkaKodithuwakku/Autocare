@@ -25,11 +25,11 @@ class GenerateReportActivity : AppCompatActivity() {
 
         backBtn.setOnClickListener { finish() }
 
-        // Date picker
+
         startDate.setOnClickListener { pickDate(startDate) }
         endDate.setOnClickListener { pickDate(endDate) }
 
-        // Only one radio at a time
+
         val radios = listOf(radioMaintenance, radioService, radioExpense, radioOverview)
         radios.forEach { rb ->
             rb.setOnClickListener {

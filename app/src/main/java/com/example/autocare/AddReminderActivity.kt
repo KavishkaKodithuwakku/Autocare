@@ -35,14 +35,14 @@ class AddReminderActivity : AppCompatActivity() {
         etDescription = findViewById(R.id.etDescription)
         btnAddReminder = findViewById(R.id.btnAddReminder)
 
-        // Spinner for reminder type
+
         val types = arrayOf("Service", "Insurance", "License", "Emission Test")
         spinnerType.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, types)
 
         // Load vehicles from Firebase
         loadUserVehicles()
 
-        // Date picker
+
         etDueDate.setOnClickListener {
             val c = Calendar.getInstance()
             val dpd = DatePickerDialog(this, { _, year, month, day ->
@@ -54,6 +54,12 @@ class AddReminderActivity : AppCompatActivity() {
         btnAddReminder.setOnClickListener {
             saveReminder()
         }
+        val backBtn = findViewById<ImageView>(R.id.btnBack)
+
+        backBtn.setOnClickListener {
+            finish()
+        }
+
     }
 
     private fun loadUserVehicles() {
@@ -118,15 +124,15 @@ class AddReminderActivity : AppCompatActivity() {
         val calendar = Calendar.getInstance().apply {
             time = dueDate
             add(Calendar.DAY_OF_MONTH, -1) // 1 day before reminder
-            set(Calendar.HOUR_OF_DAY, 2)    // 9 AM
-            set(Calendar.MINUTE, 25)
+            set(Calendar.HOUR_OF_DAY, 1)
+            set(Calendar.MINUTE, 19)
             set(Calendar.SECOND, 0)
         }
 
         val intent = Intent(this, ReminderReceiver::class.java).apply {
             putExtra("title", reminder.title)
             putExtra("vehicle", reminder.vehicle)
-            putExtra("description", reminder.description)
+            putExtra("dueDate", reminder.dueDate)
         }
 
         val pendingIntent = PendingIntent.getBroadcast(

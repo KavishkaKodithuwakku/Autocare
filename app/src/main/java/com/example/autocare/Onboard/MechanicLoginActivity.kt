@@ -82,7 +82,7 @@ class MechanicLoginActivity : AppCompatActivity() {
                 if (document.exists()) {
 
                     Toast.makeText(this, "Mechanic Login Successful.", Toast.LENGTH_SHORT).show()
-                    val intent = Intent(this, MechanicDashboardActivity::class.java) // ⬅️ Dashboard වෙත
+                    val intent = Intent(this, com.example.autocare.mechanic.MechanicDashboardActivity::class.java) // ⬅️ Dashboard වෙත
                     intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                     startActivity(intent)
                     finish()

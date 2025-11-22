@@ -21,39 +21,20 @@ class DocumentFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // 🔙 BACK BUTTON
-        val backBtn: ImageView = view.findViewById(R.id.backBtn)
-        backBtn.setOnClickListener {
-            // Go back to previous screen
+        view.findViewById<ImageView>(R.id.backBtn).setOnClickListener {
             activity?.supportFragmentManager?.popBackStack()
         }
 
-        // 📤 UPLOAD DOCUMENT BUTTON
-        val btnUpload: Button = view.findViewById(R.id.btnUpload)
-        btnUpload.setOnClickListener {
-            Toast.makeText(requireContext(), "Document Uploading..!", Toast.LENGTH_SHORT).show()
+        view.findViewById<Button>(R.id.btnUpload).setOnClickListener {
+            Toast.makeText(requireContext(), "Upload Document...", Toast.LENGTH_SHORT).show()
         }
-
-        // ===== Card Button Listeners =====
 
         val btnView: Button = view.findViewById(R.id.btnView)
         val btnDownload: Button = view.findViewById(R.id.btnDownload)
         val btnDelete: Button = view.findViewById(R.id.btnDelete)
 
-        btnView.setOnClickListener {
-            Toast.makeText(requireContext(), "Viewing document...", Toast.LENGTH_SHORT).show()
-        }
-
-        btnDownload.setOnClickListener {
-            Toast.makeText(requireContext(), "Downloading document...", Toast.LENGTH_SHORT).show()
-        }
-
-        btnDelete.setOnClickListener {
-            Toast.makeText(requireContext(), "Document deleted!", Toast.LENGTH_SHORT).show()
-        }
-    }
-
-    companion object {
-        fun newInstance() = DocumentFragment()
+        btnView.setOnClickListener { Toast.makeText(requireContext(), "View Document", Toast.LENGTH_SHORT).show() }
+        btnDownload.setOnClickListener { Toast.makeText(requireContext(), "Download Document", Toast.LENGTH_SHORT).show() }
+        btnDelete.setOnClickListener { Toast.makeText(requireContext(), "Document Deleted", Toast.LENGTH_SHORT).show() }
     }
 }

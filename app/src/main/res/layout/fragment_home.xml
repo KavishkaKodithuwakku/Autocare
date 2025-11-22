@@ -14,7 +14,7 @@
     tools:context=".HomeFragment"
     android:id="@+id/main">
 
-    <!-- Greeting Section -->
+
     <LinearLayout
         android:id="@+id/headerSection"
         android:layout_width="0dp"
@@ -74,7 +74,8 @@
             android:src="@drawable/ic_user_avatar" />
     </LinearLayout>
 
-    <!-- Banner Carousel -->
+
+
     <androidx.cardview.widget.CardView
         android:id="@+id/bannerCard"
         android:layout_width="0dp"
@@ -93,7 +94,8 @@
             android:src="@drawable/home_img" />
     </androidx.cardview.widget.CardView>
 
-    <!-- My Vehicles Card -->
+
+
     <androidx.cardview.widget.CardView
         android:id="@+id/myVehicleCard"
         android:layout_width="0dp"
@@ -129,7 +131,7 @@
                     android:id="@+id/tvVehicleModel"
                     android:layout_width="99dp"
                     android:layout_height="match_parent"
-                    android:text="Toyota Axio"
+                    android:text="Vehicle"
                     android:textColor="@android:color/white"
                     android:textSize="16sp"
                     android:textStyle="bold" />
@@ -138,7 +140,7 @@
                     android:id="@+id/tvLicensePlate"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="KJ - 1128"
+                    android:text="License Plate"
                     android:textColor="#A9A9A9"
                     android:textSize="14sp" />
             </LinearLayout>
@@ -153,7 +155,8 @@
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 
-    <!-- Feature Grid -->
+
+
     <GridLayout
         android:id="@+id/featureGrid"
         android:layout_width="0dp"
@@ -169,9 +172,8 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/myVehicleCard">
 
-        <!-- Find Mechanic -->
 
-        <!-- Messages -->
+
         <LinearLayout
             android:id="@+id/findMechanicCard"
             style="@style/FeatureCardStyle"
@@ -206,7 +208,8 @@
                 android:text="Messages" />
         </LinearLayout>
 
-        <!-- Maintenance Reminders -->
+
+
         <LinearLayout
             android:id="@+id/reminderCard"
             style="@style/FeatureCardStyle">
@@ -223,7 +226,8 @@
                 android:text="Reminders" />
         </LinearLayout>
 
-        <!-- Documents -->
+
+
         <LinearLayout
             android:id="@+id/documentsCard"
             style="@style/FeatureCardStyle">
@@ -241,7 +245,8 @@
                 android:text="Documents" />
         </LinearLayout>
 
-        <!-- Generate Report -->
+
+
         <LinearLayout
             android:id="@+id/reportCard"
             style="@style/FeatureCardStyle">
@@ -258,7 +263,8 @@
                 android:text="Generate Report" />
         </LinearLayout>
 
-        <!-- Feedback -->
+
+
         <LinearLayout
             android:id="@+id/feedbackCard"
             style="@style/FeatureCardStyle">

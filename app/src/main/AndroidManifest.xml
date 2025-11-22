@@ -5,8 +5,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
-
-
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
     <application
         android:allowBackup="true"
@@ -19,6 +19,12 @@
         android:theme="@style/Theme.AutoCare"
         tools:targetApi="31">
 
+
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyCfa1teyDsBj9Vk9GfI--sXXXx64ueZ1oE" />
+
+
         <activity
             android:name=".SplashActivity"
             android:exported="true">
@@ -28,52 +34,32 @@
             </intent-filter>
         </activity>
 
-        <activity
-            android:name=".DashboardActivity"
-            android:exported="false" />
-
-
-        <activity
-            android:name=".MainActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".Onboard.Onboard1Activity"
-            android:exported="false" />
-        <activity
-            android:name=".Onboard.Onboard2Activity"
-            android:exported="false" />
-        <activity
-            android:name=".Onboard.Onboard3Activity"
-            android:exported="false" />
-
-        <activity
-            android:name=".Auth.LoginActivity"
-            android:exported="false" />
-        <activity
-            android:name=".Auth.SignUpActivity"
-            android:exported="false" />
-        <activity
-            android:name=".Onboard.ForgotPasswordActivity"
-            android:exported="false" />
-        <activity
-            android:name=".EditProfileActivity"
-            android:exported="false" />
-        <activity
-            android:name=".MyVehicleActivity"
-            android:exported="false" />
+        <activity android:name=".DashboardActivity" android:exported="false"/>
+        <activity android:name=".MainActivity" android:exported="true" />
+        <activity android:name=".Onboard.Onboard1Activity" android:exported="false"/>
+        <activity android:name=".Onboard.Onboard2Activity" android:exported="false"/>
+        <activity android:name=".Onboard.Onboard3Activity" android:exported="false"/>
+        <activity android:name=".LoginActivity" android:exported="false"/>
+        <activity android:name=".Onboard.SignUpActivity" android:exported="false"/>
+        <activity android:name=".Onboard.ForgotPasswordActivity" android:exported="false"/>
+        <activity android:name=".Onboard.UserSelectionActivity" android:exported="false"/>
+        <activity android:name=".EditProfileActivity" android:exported="false"/>
+        <activity android:name=".MyVehicleActivity" android:exported="false"/>
         <activity android:name=".AboutAutoCareActivity" />
         <activity android:name=".ContactSupportActivity" />
         <activity android:name=".RemindersActivity" />
         <activity android:name=".AddReminderActivity" />
+        <activity android:name=".GenerateReportActivity" />
+        <activity android:name=".FindMechanicActivity" />
+        <activity android:name=".MapViewActivity" />
+        <activity android:name=".Onboard.MechanicSignUpActivity"/>
+        <activity android:name=".Onboard.MechanicLoginActivity"/>
+        <activity android:name=".mechanic.MechanicDashboardActivity"/>
+        <activity android:name=".Onboard.MapPickerActivity"/>
+
+
         <receiver android:name=".ReminderReceiver" />
         <receiver android:name=".TestReceiver" />
-
-
-
-
-
-
 
     </application>
 </manifest>

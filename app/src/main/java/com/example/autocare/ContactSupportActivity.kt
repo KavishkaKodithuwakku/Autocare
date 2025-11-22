@@ -23,7 +23,7 @@ class ContactSupportActivity : AppCompatActivity() {
 
         btnBack.setOnClickListener { finish() }
 
-        // Open email client
+
         emailCard.setOnClickListener {
             val intent = Intent(Intent.ACTION_SENDTO).apply {
                 data = Uri.parse("mailto:support@autocare.com")
@@ -33,7 +33,7 @@ class ContactSupportActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
-        // Dial phone number
+
         phoneCard.setOnClickListener {
             val intent = Intent(Intent.ACTION_DIAL).apply {
                 data = Uri.parse("tel:+94771234567")
