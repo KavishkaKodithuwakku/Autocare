@@ -3,6 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
     <application
         android:allowBackup="true"
@@ -16,6 +18,22 @@
         tools:targetApi="31">
 
         <activity
+            android:name=".Onboard.UserSelectionActivity"
+            android:exported="false">
+        </activity>
+
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyCfa1teyDsBj9Vk9GfI--sXXXx64ueZ1oE" />
+
+        <activity
+            android:name=".FindMechanicActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ChatBoxActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".SplashActivity"
             android:exported="true">
             <intent-filter>
@@ -27,12 +45,9 @@
         <activity
             android:name=".DashboardActivity"
             android:exported="false" />
-
-
         <activity
             android:name=".MainActivity"
             android:exported="false" />
-
         <activity
             android:name=".Onboard.Onboard1Activity"
             android:exported="false" />
@@ -42,7 +57,6 @@
         <activity
             android:name=".Onboard.Onboard3Activity"
             android:exported="false" />
-
         <activity
             android:name=".Auth.LoginActivity"
             android:exported="false" />
@@ -55,8 +69,6 @@
         <activity
             android:name=".EditProfileActivity"
             android:exported="false" />
-
-
-
     </application>
+
 </manifest>

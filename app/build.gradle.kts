@@ -39,6 +39,7 @@ android {
 }
 
 dependencies {
+    implementation("com.google.android.gms:play-services-location:21.0.1")
 
     // --- Core Android dependencies ---
     implementation(libs.androidx.core.ktx)
@@ -46,7 +47,13 @@ dependencies {
     implementation(libs.material)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
+
+    // Maps Dependency (දැනටමත් තිබේ)
     implementation(libs.play.services.maps)
+
+    // 🔴 1. MISSING: Location Services (GPS භාවිතය සඳහා අත්‍යවශ්‍යයි)
+    implementation("com.google.android.gms:play-services-location:21.0.1")
+    implementation("com.google.firebase:firebase-firestore-ktx")
 
     // --- Firebase dependencies (using BoM for version control) ---
     implementation(platform("com.google.firebase:firebase-bom:33.4.0"))
@@ -54,6 +61,7 @@ dependencies {
     // Firebase services
     implementation("com.google.firebase:firebase-auth-ktx")
     implementation("com.google.firebase:firebase-database-ktx")
+    // Firestore KTX (දැනටමත් තිබේ)
     implementation("com.google.firebase:firebase-firestore-ktx")
 
     // --- Supabase dependencies ---
@@ -72,6 +80,8 @@ dependencies {
     implementation(libs.androidx.credentials)
     implementation(libs.androidx.credentials.play.services.auth)
     implementation(libs.googleid)
+
+    // ⚠️ Note: libs.firebase.firestore is redundant as firebase-firestore-ktx is present with BOM
     implementation(libs.firebase.firestore)
 
     // --- Testing dependencies ---
