@@ -2,4 +2,5 @@
     <string name="app_name">AutoCare</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="vehicle_registration_management_n_maintenance_reminders_predictions_n_nearby_mechanics_search_n_in_app_chat_with_mechanics_n_service_history_tracking_n_pdf_reports_in_app_notifications"><![CDATA[• Vehicle registration & management\n• Maintenance reminders & predictions\n• Nearby mechanics search\n• In-app chat with mechanics\n• Service history tracking\n• PDF reports & in-app notifications]]></string>
 </resources>

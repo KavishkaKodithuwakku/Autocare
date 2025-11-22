@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:card_view="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     xmlns:app="http://schemas.android.com/tools"
     android:layout_marginBottom="12dp"
-    card_view:cardBackgroundColor="#161B22"
+    card_view:cardBackgroundColor="#1F2937"
     card_view:cardCornerRadius="12dp"
     card_view:cardElevation="2dp">
 
@@ -32,7 +31,6 @@
                 android:textStyle="bold"
                 android:textSize="16sp" />
 
-            <!-- Status Badge -->
             <TextView
                 android:id="@+id/tvStatus"
                 android:layout_width="wrap_content"
@@ -77,19 +75,38 @@
             android:textSize="13sp"
             android:layout_marginTop="2dp" />
 
-        <!-- Mark Done Button -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnMarkDone"
+        <!-- Buttons Row -->
+        <LinearLayout
             android:layout_width="wrap_content"
-            android:layout_height="36dp"
-            android:text="Mark Done"
-            android:textAllCaps="false"
-            android:textSize="13sp"
-            android:layout_gravity="end"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="end"
             android:layout_marginTop="10dp"
-            app:cornerRadius="8dp"
-            android:backgroundTint="#2E7D32"
-            android:textColor="@android:color/white" />
-    </LinearLayout>
+            android:layout_marginEnd="4dp">
 
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDelete"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:backgroundTint="#B71C1C"
+                android:text="Delete"
+                android:textAllCaps="false"
+                android:textColor="@android:color/white"
+                android:textSize="13sp"
+                app:cornerRadius="8dp"
+                android:layout_marginEnd="8dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnMarkDone"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:backgroundTint="#2E7D32"
+                android:text="Mark Done"
+                android:textAllCaps="false"
+                android:textColor="@android:color/white"
+                android:textSize="13sp"
+                app:cornerRadius="8dp" />
+        </LinearLayout>
+
+    </LinearLayout>
 </androidx.cardview.widget.CardView>

@@ -8,13 +8,13 @@
     android:background="#0A0F1E"
     tools:context=".HomeFragment">
 <androidx.constraintlayout.widget.ConstraintLayout
-    android:background="#0A0F1E"
+    android:background="#0F172A"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".HomeFragment"
     android:id="@+id/main">
 
-    <!-- Greeting Section -->
+
     <LinearLayout
         android:id="@+id/headerSection"
         android:layout_width="0dp"
@@ -27,37 +27,55 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_width="309dp"
+            android:layout_height="43dp"
             android:layout_weight="1"
             android:orientation="vertical">
 
-            <TextView
-                android:layout_width="262dp"
-                android:layout_height="wrap_content"
-                android:text="Hello Thisara"
-                android:textColor="@android:color/white"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+            <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+                xmlns:app="http://schemas.android.com/apk/res-auto"
+                android:layout_width="wrap_content"
+                android:layout_marginTop="10dp"
+                android:layout_height="wrap_content">
 
-            <TextView
-                android:layout_width="137dp"
-                android:layout_height="wrap_content"
-                android:text="Ytiyana, Matara"
-                android:textColor="#A9A9A9"
-                android:textSize="14sp" />
+                <TextView
+                    android:id="@+id/hello"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Hello "
+                    android:textColor="@android:color/white"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/homeUserNameText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="User Name"
+                    android:textColor="@android:color/white"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    app:layout_constraintStart_toEndOf="@id/hello"
+                    app:layout_constraintTop_toTopOf="@id/hello" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
         </LinearLayout>
 
         <ImageView
+            android:id="@+id/proimg"
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:layout_marginStart="8dp"
             android:scaleType="centerCrop"
-
             android:src="@drawable/ic_user_avatar" />
     </LinearLayout>
 
-    <!-- Banner Carousel -->
+
+
     <androidx.cardview.widget.CardView
         android:id="@+id/bannerCard"
         android:layout_width="0dp"
@@ -76,7 +94,8 @@
             android:src="@drawable/home_img" />
     </androidx.cardview.widget.CardView>
 
-    <!-- My Vehicles Card -->
+
+
     <androidx.cardview.widget.CardView
         android:id="@+id/myVehicleCard"
         android:layout_width="0dp"
@@ -109,17 +128,19 @@
                 android:orientation="vertical">
 
                 <TextView
+                    android:id="@+id/tvVehicleModel"
                     android:layout_width="99dp"
                     android:layout_height="match_parent"
-                    android:text="Toyota Axio"
+                    android:text="Vehicle"
                     android:textColor="@android:color/white"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tvLicensePlate"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="KJ - 1128"
+                    android:text="License Plate"
                     android:textColor="#A9A9A9"
                     android:textSize="14sp" />
             </LinearLayout>
@@ -134,7 +155,8 @@
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 
-    <!-- Feature Grid -->
+
+
     <GridLayout
         android:id="@+id/featureGrid"
         android:layout_width="0dp"
@@ -150,9 +172,8 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/myVehicleCard">
 
-        <!-- Find Mechanic -->
 
-        <!-- Messages -->
+
         <LinearLayout
             android:id="@+id/findMechanicCard"
             style="@style/FeatureCardStyle"
@@ -187,7 +208,8 @@
                 android:text="Messages" />
         </LinearLayout>
 
-        <!-- Maintenance Reminders -->
+
+
         <LinearLayout
             android:id="@+id/reminderCard"
             style="@style/FeatureCardStyle">
@@ -204,7 +226,8 @@
                 android:text="Reminders" />
         </LinearLayout>
 
-        <!-- Documents -->
+
+
         <LinearLayout
             android:id="@+id/documentsCard"
             style="@style/FeatureCardStyle">
@@ -222,7 +245,8 @@
                 android:text="Documents" />
         </LinearLayout>
 
-        <!-- Generate Report -->
+
+
         <LinearLayout
             android:id="@+id/reportCard"
             style="@style/FeatureCardStyle">
@@ -239,7 +263,8 @@
                 android:text="Generate Report" />
         </LinearLayout>
 
-        <!-- Feedback -->
+
+
         <LinearLayout
             android:id="@+id/feedbackCard"
             style="@style/FeatureCardStyle">

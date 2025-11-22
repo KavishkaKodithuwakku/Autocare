@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="#0B0E1A">
+
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Add Vehicle"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="@android:color/white"
+        android:gravity="center"
+        android:layout_marginBottom="20dp" />
+
+
+    <EditText
+        android:id="@+id/etMake"
+        android:hint="Make"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:padding="14dp"
+        android:textColor="@android:color/white"
+        android:textColorHint="#9EA7B8"
+        android:background="@drawable/input_bg_vehicle"
+        android:inputType="textCapWords" />
+
+
+    <EditText
+        android:id="@+id/etModel"
+        android:hint="Model"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:padding="14dp"
+        android:textColor="@android:color/white"
+        android:textColorHint="#9EA7B8"
+        android:background="@drawable/input_bg_vehicle"
+        android:layout_marginTop="12dp" />
+
+
+    <EditText
+        android:id="@+id/etYear"
+        android:hint="Year"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:padding="14dp"
+        android:inputType="number"
+        android:textColor="@android:color/white"
+        android:textColorHint="#9EA7B8"
+        android:background="@drawable/input_bg_vehicle"
+        android:layout_marginTop="12dp" />
+
+
+    <EditText
+        android:id="@+id/etColor"
+        android:hint="Color"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:padding="14dp"
+        android:textColor="@android:color/white"
+        android:textColorHint="#9EA7B8"
+        android:background="@drawable/input_bg_vehicle"
+        android:layout_marginTop="12dp" />
+
+
+    <EditText
+        android:id="@+id/etLicensePlate"
+        android:hint="License Plate"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:padding="14dp"
+        android:textColor="@android:color/white"
+        android:textColorHint="#9EA7B8"
+        android:background="@drawable/input_bg_vehicle"
+        android:layout_marginTop="12dp" />
+
+
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="end"
+        android:layout_marginTop="20dp">
+
+        <Button
+            android:id="@+id/btnCancel"
+            android:text="Cancel"
+            android:textColor="@android:color/white"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:backgroundTint="#374151"
+            android:paddingLeft="20dp"
+            android:paddingRight="20dp"
+            android:layout_marginEnd="10dp"
+            app:cornerRadius="12dp" />
+
+        <Button
+            android:id="@+id/btnAddVehicle"
+            android:text="Add Vehicle"
+            android:textColor="@android:color/white"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:backgroundTint="#EF4444"
+            android:paddingLeft="20dp"
+            android:paddingRight="20dp"
+            app:cornerRadius="12dp" />
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,47 +1,57 @@
 package com.example.autocare
 
+import android.app.DatePickerDialog
 import android.os.Bundle
-import android.widget.LinearLayout
+import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
+import java.util.*
 
 class GenerateReportActivity : AppCompatActivity() {
 
-    private var selectedCard: LinearLayout? = null
-    private var selectedReportType: String = ""
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.report_screen)
+        setContentView(R.layout.generate_report)
 
-        val cardMaintenance = findViewById<LinearLayout>(R.id.cardMaintenance)
-        val cardServiceSummary = findViewById<LinearLayout>(R.id.cardServiceSummary)
-        val cardExpenseReport = findViewById<LinearLayout>(R.id.cardExpenseReport)
-        val cardVehicleOverview = findViewById<LinearLayout>(R.id.cardVehicleOverview)
-        val btnGenerate = findViewById<android.widget.Button>(R.id.btnGenerate)
+        val backBtn = findViewById<ImageView>(R.id.backBtn)
+        val btnGenerate = findViewById<Button>(R.id.btnGeneratePdf)
 
-        cardMaintenance.setOnClickListener { selectCard(cardMaintenance, "maintenance") }
-        cardServiceSummary.setOnClickListener { selectCard(cardServiceSummary, "service_summary") }
-        cardExpenseReport.setOnClickListener { selectCard(cardExpenseReport, "expense") }
-        cardVehicleOverview.setOnClickListener { selectCard(cardVehicleOverview, "overview") }
+        val radioMaintenance = findViewById<RadioButton>(R.id.radioMaintenance)
+        val radioService = findViewById<RadioButton>(R.id.radioServiceSummary)
+        val radioExpense = findViewById<RadioButton>(R.id.radioExpense)
+        val radioOverview = findViewById<RadioButton>(R.id.radioOverview)
+
+        val startDate = findViewById<TextView>(R.id.startDate)
+        val endDate = findViewById<TextView>(R.id.endDate)
+
+        backBtn.setOnClickListener { finish() }
+
+
+        startDate.setOnClickListener { pickDate(startDate) }
+        endDate.setOnClickListener { pickDate(endDate) }
+
+
+        val radios = listOf(radioMaintenance, radioService, radioExpense, radioOverview)
+        radios.forEach { rb ->
+            rb.setOnClickListener {
+                radios.forEach { it.isChecked = false }
+                rb.isChecked = true
+            }
+        }
 
         btnGenerate.setOnClickListener {
-            if (selectedReportType.isEmpty()) {
-                showToast("Please select a report type")
-            } else {
-                showToast("Selected Report: $selectedReportType")
-                // TODO → Generate PDF Logic
-            }
+            Toast.makeText(this, "Generating PDF...", Toast.LENGTH_SHORT).show()
         }
     }
 
-    private fun selectCard(card: LinearLayout, type: String) {
-        selectedCard?.setBackgroundResource(R.drawable.option_bg)
-        card.setBackgroundResource(R.drawable.option_bg_selected)
-        selectedCard = card
-        selectedReportType = type
-    }
-
-    private fun showToast(msg: String) {
-        android.widget.Toast.makeText(this, msg, android.widget.Toast.LENGTH_SHORT).show()
+    private fun pickDate(view: TextView) {
+        val c = Calendar.getInstance()
+        val dp = DatePickerDialog(
+            this,
+            { _, y, m, d -> view.text = "${m+1}/$d/$y" },
+            c.get(Calendar.YEAR),
+            c.get(Calendar.MONTH),
+            c.get(Calendar.DAY_OF_MONTH)
+        )
+        dp.show()
     }
 }
