@@ -5,12 +5,15 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import com.example.autocare.R
 import com.google.android.material.textfield.TextInputEditText
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import java.util.Locale
+
 
 
 class MechanicSignUpActivity : AppCompatActivity() {
@@ -20,6 +23,7 @@ class MechanicSignUpActivity : AppCompatActivity() {
     private lateinit var emailEditText: TextInputEditText
     private lateinit var passwordEditText: TextInputEditText
     private lateinit var garageNameEditText: TextInputEditText
+    private lateinit var contactEditText: TextInputEditText
     private lateinit var locationEditText: TextInputEditText
     private lateinit var signUpButton: Button
     private lateinit var loginLink: TextView
@@ -28,20 +32,20 @@ class MechanicSignUpActivity : AppCompatActivity() {
     private var selectedLatitude: Double? = null
     private var selectedLongitude: Double? = null
 
-    // ස්ථානය තේරීමේ ක්‍රියාකාරකමෙන් ප්‍රතිඵල ලබා ගැනීමට Launcher එක
-    private val locationPickerLauncher = registerForActivityResult(
-        androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()
+
+    private val locationPickerLauncher: ActivityResultLauncher<Intent> = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
     ) { result ->
         if (result.resultCode == RESULT_OK) {
             val data: Intent? = result.data
-            // MapPickerActivity වෙතින් යවන ලද ඛණ්ඩාංක ලබා ගැනීම
+
             val lat = data?.getDoubleExtra("latitude", 0.0)
             val lon = data?.getDoubleExtra("longitude", 0.0)
 
             if (lat != null && lon != null && lat != 0.0 && lon != 0.0) {
                 selectedLatitude = lat
                 selectedLongitude = lon
-                // Locale.US භාවිතා කරමින් ඛණ්ඩාංක පෙන්වීම
+
                 val locationText = String.format(Locale.US, "%.4f, %.4f", lat, lon)
                 locationEditText.setText(locationText)
             } else {
@@ -65,6 +69,7 @@ class MechanicSignUpActivity : AppCompatActivity() {
         emailEditText = findViewById(R.id.editTextEmailMech)
         passwordEditText = findViewById(R.id.editTextPasswordMech)
         garageNameEditText = findViewById(R.id.editTextGarageName)
+        contactEditText = findViewById(R.id.editTextContact)
         locationEditText = findViewById(R.id.editTextLocation)
         signUpButton = findViewById(R.id.buttonMechanicSignUp)
         loginLink = findViewById(R.id.textViewLoginLinkMech)
@@ -74,18 +79,19 @@ class MechanicSignUpActivity : AppCompatActivity() {
             registerMechanic()
         }
 
-        // 'Select Location on Map' බොත්තම ක්ලික් කිරීම
+
         selectLocationButton.setOnClickListener {
             val intent = Intent(this, MapPickerActivity::class.java)
-            locationPickerLauncher.launch(intent)
+            locationPickerLauncher.launch(intent) // ✅ MapPickerActivity එක launch කිරීම
         }
 
-        // locationEditText එක අතින් වෙනස් කිරීම වැළැක්වීමට
+
         locationEditText.keyListener = null
         locationEditText.isFocusable = false
 
         // Login Link
         loginLink.setOnClickListener {
+            // Replace with your actual Login Activity if different
             val intent = Intent(this, MechanicLoginActivity::class.java)
             startActivity(intent)
             finish()
@@ -96,8 +102,9 @@ class MechanicSignUpActivity : AppCompatActivity() {
         val email = emailEditText.text.toString().trim()
         val password = passwordEditText.text.toString().trim()
         val garageName = garageNameEditText.text.toString().trim()
+        val contactNumber = contactEditText.text.toString().trim()
 
-        if (email.isEmpty() || password.isEmpty() || garageName.isEmpty()) {
+        if (email.isEmpty() || password.isEmpty() || garageName.isEmpty() || contactNumber.isEmpty()) {
             Toast.makeText(this, "Please fill all fields.", Toast.LENGTH_SHORT).show()
             return
         }
@@ -117,7 +124,7 @@ class MechanicSignUpActivity : AppCompatActivity() {
                 if (task.isSuccessful) {
                     val user = auth.currentUser
                     user?.let {
-                        saveMechanicDetailsToFirestore(it.uid, email, garageName, selectedLatitude!!, selectedLongitude!!)
+                        saveMechanicDetailsToFirestore(it.uid, email, garageName, selectedLatitude!!, selectedLongitude!!, contactNumber)
                     }
                 } else {
                     Toast.makeText(this, "Registration failed: ${task.exception?.message}", Toast.LENGTH_LONG).show()
@@ -125,7 +132,7 @@ class MechanicSignUpActivity : AppCompatActivity() {
             }
     }
 
-    private fun saveMechanicDetailsToFirestore(uid: String, email: String, name: String, latitude: Double, longitude: Double) {
+    private fun saveMechanicDetailsToFirestore(uid: String, email: String, name: String, latitude: Double, longitude: Double, contact: String) {
 
         val mechanic = hashMapOf(
             "email" to email,
@@ -133,7 +140,7 @@ class MechanicSignUpActivity : AppCompatActivity() {
             "latitude" to latitude,
             "longitude" to longitude,
             "rating" to 0.0,
-            "contact" to ""
+            "contact" to contact
         )
 
         db.collection("mechanics").document(uid)
@@ -141,6 +148,7 @@ class MechanicSignUpActivity : AppCompatActivity() {
             .addOnSuccessListener {
                 Toast.makeText(this, "Garage registration successful. Please log in.", Toast.LENGTH_SHORT).show()
 
+                // Replace with your actual Login Activity if different
                 val intent = Intent(this, MechanicLoginActivity::class.java)
                 startActivity(intent)
                 finish()

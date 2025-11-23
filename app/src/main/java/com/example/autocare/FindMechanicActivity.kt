@@ -4,7 +4,6 @@ import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.location.Location
-import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import android.widget.Button
@@ -23,40 +22,34 @@ import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.Marker
 import com.google.android.gms.maps.model.MarkerOptions
 import com.google.firebase.firestore.FirebaseFirestore
+import com.example.autocare.BookingActivity
 
-// GoogleMap.OnMarkerClickListener
+
 class FindMechanicActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarkerClickListener {
 
-    // Properties Initialization
     private lateinit var googleMap: GoogleMap
     private lateinit var fusedLocationClient: FusedLocationProviderClient
     private lateinit var db: FirebaseFirestore
     private lateinit var searchButton: Button
 
-    // Constants
     private val LOCATION_PERMISSION_REQUEST_CODE = 1
     private val DEFAULT_ZOOM = 14f
-    // ඔබගේ Default Location එක Colombo
     private val DEFAULT_LOCATION = LatLng(6.9271, 79.8612)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_find_mechanic)
 
-        // Firebase සහ Location Clients Initialization
         db = FirebaseFirestore.getInstance()
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
 
-        // Map Fragment  initialize
         val mapFragment = supportFragmentManager
             .findFragmentById(R.id.map_fragment) as SupportMapFragment?
         mapFragment?.getMapAsync(this)
 
         searchButton = findViewById(R.id.searchButton)
 
-        // Button eka click  Location  Mechanics  search
         searchButton.setOnClickListener {
-            // true: Map Current Location
             getDeviceLocation(true)
         }
     }
@@ -64,7 +57,31 @@ class FindMechanicActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.
     override fun onMapReady(map: GoogleMap) {
         googleMap = map
         googleMap.uiSettings.isZoomControlsEnabled = true
-        googleMap.setOnMarkerClickListener(this) // Marker Click Listener එක set කිරීම
+
+
+        googleMap.setInfoWindowAdapter(CustomInfoWindowAdapter(this))
+
+
+        googleMap.setOnInfoWindowClickListener { infoWindowMarker ->
+
+            val mechanicName = infoWindowMarker.title
+            val snippet = infoWindowMarker.snippet
+
+            // Contact Number එක Snippet එකෙන් extract කිරීම
+            val contactRegex = "Contact: (\\+?\\d+)".toRegex()
+            val match = contactRegex.find(snippet ?: "")
+            val contactNumber = match?.groups?.get(1)?.value
+
+            // Booking Activity
+            val intent = Intent(this, BookingActivity::class.java).apply {
+                putExtra("MECHANIC_NAME", mechanicName)
+                putExtra("MECHANIC_CONTACT", contactNumber)
+            }
+            startActivity(intent)
+        }
+
+        // Marker Click Listener
+        googleMap.setOnMarkerClickListener(this)
         checkLocationPermission()
     }
 
@@ -75,7 +92,6 @@ class FindMechanicActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.
                 Manifest.permission.ACCESS_FINE_LOCATION
             ) != PackageManager.PERMISSION_GRANTED)
         {
-            // Permissions
             ActivityCompat.requestPermissions(
                 this,
                 arrayOf(Manifest.permission.ACCESS_FINE_LOCATION),
@@ -83,10 +99,7 @@ class FindMechanicActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.
             )
             return
         }
-
-        // Permissions
         googleMap.isMyLocationEnabled = true
-        // App එක load වන විට, Location එක ගන්න (Map එක move නොකර, Initial Load එක සඳහා)
         getDeviceLocation(false)
     }
 
@@ -96,11 +109,11 @@ class FindMechanicActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.
         if (requestCode == LOCATION_PERMISSION_REQUEST_CODE) {
             if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 googleMap.isMyLocationEnabled = true
-                getDeviceLocation(true) // Permission ලැබුණා, Map එක move කර Mechanics ලා load කරන්න.
+                getDeviceLocation(true)
             } else {
                 Toast.makeText(this, "Location permission denied. Showing default area.", Toast.LENGTH_LONG).show()
                 googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(DEFAULT_LOCATION, 10f))
-                fetchMechanicsFromFirestore(null) // Default area වටා search කරන්න (Location: null)
+                fetchMechanicsFromFirestore(null)
             }
         }
     }
@@ -119,12 +132,9 @@ class FindMechanicActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.
                 DEFAULT_LOCATION
             }
 
-
             if (moveMap) {
                 googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, DEFAULT_ZOOM))
             }
-
-
             fetchMechanicsFromFirestore(location)
         }
             .addOnFailureListener {
@@ -137,7 +147,6 @@ class FindMechanicActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.
 
     private fun fetchMechanicsFromFirestore(userLocation: Location? = null) {
         googleMap.clear()
-
         val maxDistanceMeters = 10000.0
 
         db.collection("mechanics")
@@ -155,7 +164,6 @@ class FindMechanicActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.
 
                         if (mechanic.latitude != 0.0 && mechanic.longitude != 0.0) {
 
-                            // දුර ගණනය කිරීම (පරිශීලක Location තිබේ නම්)
                             val distance: Float? = if (userLocation != null) {
                                 val mechanicLocation = Location("Mechanic").apply {
                                     latitude = mechanic.latitude
@@ -166,22 +174,20 @@ class FindMechanicActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.
                                 null
                             }
 
-
                             if (distance == null || distance <= maxDistanceMeters) {
                                 val mechanicLatLng = LatLng(mechanic.latitude, mechanic.longitude)
 
-                                // Snippet එක සකස් කිරීම
                                 val distanceText = if (distance != null) {
                                     "Distance: ${"%.1f".format(distance / 1000)} km | "
                                 } else {
                                     ""
                                 }
 
+
                                 googleMap.addMarker(
                                     MarkerOptions()
                                         .position(mechanicLatLng)
                                         .title(mechanic.name)
-
                                         .snippet("${distanceText}Rating: ${mechanic.rating} / 5.0 | Contact: ${mechanic.contact}")
                                 )
                                 foundCount++
@@ -201,26 +207,11 @@ class FindMechanicActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.
             }
     }
 
-    // --- 4. Handle Marker Click (Call Mechanic) ---
+    // --- 4. Handle Marker Click (Show Info Window) ---
     override fun onMarkerClick(marker: Marker): Boolean {
-
-        val snippet = marker.snippet
-
-        val contactRegex = "Contact: (\\+?\\d+)".toRegex()
-        val match = contactRegex.find(snippet ?: "")
-        val contactNumber = match?.groups?.get(1)?.value
-
-        if (contactNumber.isNullOrEmpty()) {
-            Toast.makeText(this, "Contact details not available.", Toast.LENGTH_SHORT).show()
-            return false
-        }
-
-
-        val intent = Intent(Intent.ACTION_DIAL).apply {
-            data = Uri.parse("tel:$contactNumber")
-        }
-        startActivity(intent)
-
+        // Custom Info Window
+        // Booking  onInfoWindowClickListener
+        marker.showInfoWindow()
         return true
     }
 }

@@ -28,16 +28,16 @@ class MapPickerActivity : AppCompatActivity(), OnMapReadyCallback {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_map_picker) // Map Picker Layout එක මෙහි සකසයි
+        setContentView(R.layout.activity_map_picker)
 
         confirmButton = findViewById(R.id.buttonConfirmLocation)
         locationTextView = findViewById(R.id.textViewSelectedLocation)
 
-        // 1. Map Fragment එක ආරම්භ කිරීම
+
         val mapFragment = supportFragmentManager.findFragmentById(R.id.map) as SupportMapFragment
         mapFragment.getMapAsync(this)
 
-        // 2. තහවුරු කිරීමේ බොත්තම
+
         confirmButton.setOnClickListener {
             if (selectedLat != 0.0 && selectedLon != 0.0) {
                 val resultIntent = Intent()
@@ -54,21 +54,21 @@ class MapPickerActivity : AppCompatActivity(), OnMapReadyCallback {
     override fun onMapReady(map: GoogleMap) {
         googleMap = map
 
-        // සිතියම ලංකාවට කේන්ද්‍රගත කිරීම (ආරම්භක පිහිටීම)
+
         val sriLanka = LatLng(7.8731, 80.7718)
         googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(sriLanka, 7f))
 
-        // සිතියම මත ක්ලික් කිරීම හසුරුවන්න
+
         googleMap.setOnMapClickListener { latLng ->
             selectedLat = latLng.latitude
             selectedLon = latLng.longitude
 
-            // සලකුණ යාවත්කාලීන කරන්න
+
             marker?.remove()
             val markerOptions = MarkerOptions().position(latLng).title("Garage Location")
             marker = googleMap.addMarker(markerOptions)
 
-            // TextView එක යාවත්කාලීන කරන්න
+
             val locationText = String.format(Locale.US, "Selected: %.4f, %.4f", selectedLat, selectedLon)
             locationTextView.text = locationText
         }
