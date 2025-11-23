@@ -8,7 +8,7 @@ import android.widget.*
 import androidx.fragment.app.Fragment
 import coil.load
 import coil.transform.CircleCropTransformation
-import com.example.autocare.Auth.LoginActivity
+import com.example.autocare.LoginActivity
 import com.example.autocare.Onboard.ForgotPasswordActivity
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.*

@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.LinearLayoutManager
 import coil.load
 import com.example.autocare.databinding.FragmentHomeBinding
 import com.google.firebase.auth.FirebaseAuth
@@ -26,53 +27,59 @@ class HomeFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
-        val view = binding.root
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
 
         auth = FirebaseAuth.getInstance()
         database = FirebaseDatabase.getInstance().getReference("vehicles")
-        databaseRef = FirebaseDatabase.getInstance().getReference("users") // Assuming user profiles are stored under "users"
+        databaseRef = FirebaseDatabase.getInstance().getReference("users")
 
-        // 🔹 Load first vehicle data
         loadFirstVehicle()
-
-        // 🔹 Load user profile
         fetchUserProfile()
 
-        // =====================
-        // 🚗 Add Vehicle Button
-        // =====================
+
         binding.btnAddVehicle.setOnClickListener {
             startActivity(Intent(requireContext(), MyVehicleActivity::class.java))
         }
 
-        // =====================
-        // 🧰 Feature Buttons
-        // =====================
+
         binding.findMechanicCard.setOnClickListener {
-            startActivity(Intent(requireContext(), FindMechanicsActivity::class.java))
+            startActivity(Intent(requireContext(), FindMechanicActivity::class.java))
         }
 
+
         binding.messagesCard.setOnClickListener {
-            startActivity(Intent(requireContext(), MessagesFragment::class.java))
+            parentFragmentManager.beginTransaction()
+                .replace(R.id.nav_host_fragment, MessagesFragment())
+                .addToBackStack(null)
+                .commit()
         }
+
 
         binding.reminderCard.setOnClickListener {
             startActivity(Intent(requireContext(), RemindersActivity::class.java))
         }
 
+
         binding.documentsCard.setOnClickListener {
-            startActivity(Intent(requireContext(), DocumentsActivity::class.java))
+            parentFragmentManager.beginTransaction()
+                .replace(R.id.nav_host_fragment, DocumentFragment())
+                .addToBackStack(null)
+                .commit()
         }
 
+
         binding.reportCard.setOnClickListener {
-            startActivity(Intent(requireContext(), RemindersActivity::class.java))
+            startActivity(Intent(requireContext(), GenerateReportActivity::class.java))
         }
+
 
         binding.feedbackCard.setOnClickListener {
             startActivity(Intent(requireContext(), FeedbackActivity::class.java))
         }
-
-        return view
     }
 
     private fun loadFirstVehicle() {
@@ -86,7 +93,7 @@ class HomeFragment : Fragment() {
                         binding.tvVehicleModel.text = "${it.make} ${it.model}"
                         binding.tvLicensePlate.text = it.licensePlate
                     }
-                    break // only show the first vehicle
+                    break
                 }
             }
 
@@ -94,7 +101,6 @@ class HomeFragment : Fragment() {
         })
     }
 
-    // 🔹 Fetch User Profile (Name + Profile Image)
     private fun fetchUserProfile() {
         val uid = auth.currentUser?.uid ?: return
 

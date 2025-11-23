@@ -9,39 +9,25 @@
     android:padding="16dp"
     tools:context=".ProfileFragment">
 
-    <!-- Back Button -->
-    <ImageView
-        android:id="@+id/btnBack"
-        android:layout_width="24dp"
-        android:layout_height="24dp"
-        android:layout_marginTop="24dp"
-        android:src="@drawable/icback"
-        android:tint="#FFFFFF"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <!-- Title -->
-
-    <!-- Scrollable Content -->
     <TextView
         android:id="@+id/tvTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="33dp"
+        android:gravity="center"
         android:text="Profile"
         android:textColor="#FFFFFF"
         android:textSize="25sp"
         android:textStyle="bold"
-        app:layout_constraintTop_toTopOf="@id/btnBack"
-        app:layout_constraintBottom_toBottomOf="@id/btnBack"
-        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:gravity="center"/>
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <ScrollView
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:fillViewport="true"
-        app:layout_constraintTop_toBottomOf="@id/btnBack"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -51,7 +37,6 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Avatar -->
             <ImageView
                 android:id="@+id/imgAvatar"
                 android:layout_width="100dp"
@@ -60,7 +45,6 @@
                 android:layout_marginTop="16dp"
                 android:src="@drawable/ic_user_avatar" />
 
-            <!-- User Name -->
             <TextView
                 android:id="@+id/tvUserName"
                 android:layout_width="wrap_content"
@@ -72,7 +56,6 @@
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
-            <!-- My Vehicles -->
             <TextView
                 android:id="@+id/tvMyVehicles"
                 android:layout_width="wrap_content"
@@ -83,9 +66,6 @@
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
-            <!-- Horizontal Scroll Vehicles -->
-
-            <!-- Add Vehicle Button -->
             <HorizontalScrollView
                 android:id="@+id/scrollVehicles"
                 android:layout_width="match_parent"
@@ -105,7 +85,7 @@
                 android:id="@+id/btnAddVehicle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="8dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:clickable="true">
@@ -118,13 +98,12 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
+                    android:layout_marginStart="5dp"
                     android:text="Add New Vehicle"
                     android:textColor="#FF5252"
                     android:textSize="14sp" />
             </LinearLayout>
 
-            <!-- Account Settings Section -->
             <TextView
                 android:id="@+id/tvAccountSettings"
                 android:layout_width="wrap_content"
@@ -135,7 +114,6 @@
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
-            <!-- Edit Profile Button -->
             <LinearLayout
                 android:id="@+id/btnEditProfile"
                 android:layout_width="match_parent"
@@ -161,7 +139,6 @@
                     android:textSize="14sp" />
             </LinearLayout>
 
-            <!-- Change Password Button -->
             <LinearLayout
                 android:id="@+id/btnChangePassword"
                 android:layout_width="match_parent"
@@ -185,10 +162,6 @@
                     android:textColor="#FFFFFF"
                     android:textSize="14sp" />
             </LinearLayout>
-
-            <!-- Contact Support Button -->
-
-            <!-- About AutoCare Button -->
 
             <LinearLayout
                 android:id="@+id/btnsurport"
@@ -215,7 +188,6 @@
                     android:textSize="14sp" />
             </LinearLayout>
 
-            <!-- Logout Button -->
             <LinearLayout
                 android:id="@+id/btnabout"
                 android:layout_width="match_parent"

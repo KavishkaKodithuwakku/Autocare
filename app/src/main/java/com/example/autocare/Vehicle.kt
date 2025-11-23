@@ -9,5 +9,7 @@ data class Vehicle(
     val mileage: String = "0",
     val serviceDate: String = "",
     val insuranceStatus: String = "Active",
-    val licenseStatus: String = "Active"
+    val licenseStatus: String = "Active",
+
+    var id: String = ""
 )

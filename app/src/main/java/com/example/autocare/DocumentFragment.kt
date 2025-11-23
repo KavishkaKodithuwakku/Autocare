@@ -1,20 +1,40 @@
 package com.example.autocare
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
+import android.widget.Button
+import android.widget.ImageView
+import android.widget.Toast
+import androidx.fragment.app.Fragment
 
-/**
- * A simple [Fragment] subclass.
- * Use the [DocumentFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
 class DocumentFragment : Fragment() {
 
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        return inflater.inflate(R.layout.fragment_document, container, false)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        view.findViewById<ImageView>(R.id.backBtn).setOnClickListener {
+            activity?.supportFragmentManager?.popBackStack()
+        }
+
+        view.findViewById<Button>(R.id.btnUpload).setOnClickListener {
+            Toast.makeText(requireContext(), "Upload Document...", Toast.LENGTH_SHORT).show()
+        }
+
+        val btnView: Button = view.findViewById(R.id.btnView)
+        val btnDownload: Button = view.findViewById(R.id.btnDownload)
+        val btnDelete: Button = view.findViewById(R.id.btnDelete)
+
+        btnView.setOnClickListener { Toast.makeText(requireContext(), "View Document", Toast.LENGTH_SHORT).show() }
+        btnDownload.setOnClickListener { Toast.makeText(requireContext(), "Download Document", Toast.LENGTH_SHORT).show() }
+        btnDelete.setOnClickListener { Toast.makeText(requireContext(), "Document Deleted", Toast.LENGTH_SHORT).show() }
+    }
 }

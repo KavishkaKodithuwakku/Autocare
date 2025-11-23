@@ -6,9 +6,6 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.example.autocare.R
-import com.example.autocare.VehicleAdapter
-import com.example.autocare.Vehicle
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.*
 
@@ -25,8 +22,14 @@ class MyVehicleActivity : AppCompatActivity() {
 
         recyclerView = findViewById(R.id.recyclerVehicles)
         recyclerView.layoutManager = LinearLayoutManager(this)
+
         vehicleList = ArrayList()
-        adapter = VehicleAdapter(vehicleList)
+
+        // ✅ Adapter with delete callback
+        adapter = VehicleAdapter(vehicleList) { vehicle ->
+            confirmDelete(vehicle)
+        }
+
         recyclerView.adapter = adapter
 
         findViewById<Button>(R.id.btnAddVehicle).setOnClickListener {
@@ -44,7 +47,11 @@ class MyVehicleActivity : AppCompatActivity() {
             override fun onDataChange(snapshot: DataSnapshot) {
                 vehicleList.clear()
                 for (v in snapshot.children) {
-                    v.getValue(Vehicle::class.java)?.let { vehicleList.add(it) }
+                    val vehicle = v.getValue(Vehicle::class.java)
+                    if (vehicle != null) {
+                        vehicle.id = v.key ?: ""
+                        vehicleList.add(vehicle)
+                    }
                 }
                 adapter.notifyDataSetChanged()
             }
@@ -53,6 +60,34 @@ class MyVehicleActivity : AppCompatActivity() {
                 Toast.makeText(this@MyVehicleActivity, "Failed to load vehicles", Toast.LENGTH_SHORT).show()
             }
         })
+    }
+
+    // 🔥 Show Confirm Dialog before delete
+    private fun confirmDelete(vehicle: Vehicle) {
+        AlertDialog.Builder(this)
+            .setTitle("Delete Vehicle")
+            .setMessage("Are you sure you want to delete ${vehicle.make} ${vehicle.model}?")
+            .setPositiveButton("Delete") { _, _ ->
+                deleteVehicle(vehicle)
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    // 🔥 Delete from Firebase
+    private fun deleteVehicle(vehicle: Vehicle) {
+        val userId = FirebaseAuth.getInstance().currentUser?.uid ?: return
+
+        FirebaseDatabase.getInstance().getReference("vehicles")
+            .child(userId)
+            .child(vehicle.id)
+            .removeValue()
+            .addOnSuccessListener {
+                Toast.makeText(this, "Vehicle deleted", Toast.LENGTH_SHORT).show()
+            }
+            .addOnFailureListener {
+                Toast.makeText(this, "Failed to delete", Toast.LENGTH_SHORT).show()
+            }
     }
 
     private fun showAddVehicleDialog() {
@@ -96,6 +131,8 @@ class MyVehicleActivity : AppCompatActivity() {
         val userId = FirebaseAuth.getInstance().currentUser?.uid ?: return
         val ref = FirebaseDatabase.getInstance().getReference("vehicles").child(userId)
         val key = ref.push().key ?: return
+
+        vehicle.id = key  // Save the key inside the vehicle object
 
         ref.child(key).setValue(vehicle)
             .addOnSuccessListener {

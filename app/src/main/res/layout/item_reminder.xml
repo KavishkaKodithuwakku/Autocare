@@ -4,7 +4,7 @@
     android:layout_height="wrap_content"
     xmlns:app="http://schemas.android.com/tools"
     android:layout_marginBottom="12dp"
-    card_view:cardBackgroundColor="#161B22"
+    card_view:cardBackgroundColor="#1F2937"
     card_view:cardCornerRadius="12dp"
     card_view:cardElevation="2dp">
 

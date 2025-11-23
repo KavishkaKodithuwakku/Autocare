@@ -15,7 +15,7 @@ class ReminderReceiver : BroadcastReceiver() {
         val notification = NotificationCompat.Builder(context, "reminder_channel")
             .setSmallIcon(R.drawable.logo)
             .setContentTitle(title)
-            .setContentText("$vehicle: $dueDate")
+            .setContentText("$vehicle:  $dueDate")
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setAutoCancel(true)

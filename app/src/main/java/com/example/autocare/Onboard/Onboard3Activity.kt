@@ -8,7 +8,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.autocare.R
-import com.example.autocare.Auth.LoginActivity // 🔴 Login Activity වෙත යොමු කරයි
+// 1. 🟢 නිවැරදි UserSelectionActivity එක Import කරන්න
+import com.example.autocare.Onboard.UserSelectionActivity // ඔබගේ Manifest එක අනුව .Onboard පැකේජයේ ඇති UserSelectionActivity
 
 class Onboard3Activity : AppCompatActivity() {
 
@@ -30,11 +31,11 @@ class Onboard3Activity : AppCompatActivity() {
 
         getStartedButton.setOnClickListener {
 
-
-            val intent = Intent(this, LoginActivity::class.java)
+            // 2. 🟢 UserSelectionActivity වෙත යොමු වන පරිදි Intent එක වෙනස් කිරීම
+            val intent = Intent(this, UserSelectionActivity::class.java)
             startActivity(intent)
 
-
+            // finishAffinity() මගින් සියලුම පෙර Activities (Onboarding screens) වසා දමයි
             finishAffinity()
         }
     }
