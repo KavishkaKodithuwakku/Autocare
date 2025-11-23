@@ -56,6 +56,11 @@
         <activity android:name=".Onboard.MechanicLoginActivity"/>
         <activity android:name=".mechanic.MechanicDashboardActivity"/>
         <activity android:name=".Onboard.MapPickerActivity"/>
+        <activity android:name=".mechanic.MechanicProfileActivity"/>
+        <activity android:name=".mechanic.EditMechanicProfileActivity"/>
+        <activity android:name=".mechanic.AddServiceActivity"/>
+        <activity android:name=".MechanicBookingActivity"/>
+        <activity android:name=".FeedbackActivity"/>
 
 
         <receiver android:name=".ReminderReceiver" />
