@@ -126,11 +126,7 @@ class ProfileFragment : Fragment() {
             startActivity(intent)
         }
 
-        // Add Vehicle button click
-        btnAddVehicle.setOnClickListener {
-            val intent = Intent(requireContext(), MyVehicleActivity::class.java)
-            startActivity(intent)
-        }
+
         // Change Password click
         btnChangePassword.setOnClickListener {
             val intent = Intent(requireContext(), ForgotPasswordActivity::class.java)
@@ -146,6 +142,12 @@ class ProfileFragment : Fragment() {
         // About AutoCare click
         btnAbout.setOnClickListener {
             val intent = Intent(requireContext(), AboutAutoCareActivity::class.java)
+            startActivity(intent)
+        }
+
+        // Add Vehicle button click
+        btnAddVehicle.setOnClickListener {
+            val intent = Intent(requireContext(), MyVehicleActivity::class.java)
             startActivity(intent)
         }
 

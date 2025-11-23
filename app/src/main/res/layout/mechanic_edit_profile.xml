@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:background="#0F172A"
+    android:padding="24dp">
+
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp">
+
+        <ImageView
+            android:id="@+id/btnBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_marginStart="0dp"
+            android:padding="4dp"
+            android:src="@drawable/icback"
+            android:tint="#FFFFFF" />
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Edit Profile"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/white"
+            android:layout_centerInParent="true"/>
+    </RelativeLayout>
+
+
+
+    <FrameLayout
+        android:layout_width="170dp"
+        android:layout_height="170dp"
+        android:layout_marginTop="30dp"
+        android:elevation="8dp"
+        android:background="@drawable/profile_highlight_bg"
+        android:clipToOutline="true">
+
+        <ImageView
+            android:id="@+id/imageEditMechanic"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_user_avatar"
+            android:contentDescription="Profile Image"
+            android:clickable="true"
+            android:focusable="true" />
+
+
+        <ImageView
+            android:id="@+id/iconEdit"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="10dp"
+            android:background="@drawable/round_red_bg"
+            android:padding="10dp"
+            android:src="@drawable/ic_edit_white"
+            android:tint="@android:color/white"/>
+    </FrameLayout>
+
+
+
+    <EditText
+        android:id="@+id/editMechanicName"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:layout_marginTop="40dp"
+        android:background="@drawable/bg_bottom_nav"
+        android:hint="Enter your name"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#747778"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:textSize="16sp" />
+
+
+
+    <Button
+        android:id="@+id/btnSaveMechanicProfile"
+        android:layout_width="178dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="30dp"
+        android:backgroundTint="#D90022"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp"
+        android:text="Save Profile"
+        android:textColor="@android:color/white" />
+
+</LinearLayout>

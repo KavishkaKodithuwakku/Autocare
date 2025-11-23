@@ -22,7 +22,7 @@ import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.Marker
 import com.google.android.gms.maps.model.MarkerOptions
 import com.google.firebase.firestore.FirebaseFirestore
-import com.example.autocare.BookingActivity
+import com.example.autocare.MechanicBookingActivity
 
 
 class FindMechanicActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarkerClickListener {
@@ -73,7 +73,7 @@ class FindMechanicActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.
             val contactNumber = match?.groups?.get(1)?.value
 
             // Booking Activity
-            val intent = Intent(this, BookingActivity::class.java).apply {
+            val intent = Intent(this, MechanicBookingActivity::class.java).apply {
                 putExtra("MECHANIC_NAME", mechanicName)
                 putExtra("MECHANIC_CONTACT", contactNumber)
             }
