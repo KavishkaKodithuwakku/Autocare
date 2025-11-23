@@ -10,13 +10,12 @@
 
     <TextView
         android:id="@+id/textViewSignUpTitleMech"
-        android:layout_width="0dp"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="60dp"
-        android:gravity="center"
         android:text="Mechanic Registration"
         android:textColor="@color/white"
-        android:textSize="30sp"
+        android:textSize="24sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -26,167 +25,180 @@
         android:id="@+id/textViewSignUpDescMech"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="40dp"
-        android:layout_marginTop="10dp"
-        android:layout_marginEnd="40dp"
-        android:gravity="center"
-        android:text="Create your garage account and manage services."
+        android:layout_marginStart="30dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="30dp"
+        android:text="Create your AutoCare mechanic account to be visible on the map."
+        android:textAlignment="center"
         android:textColor="@color/white_opacity_70"
-        android:textSize="16sp"
+        android:textSize="14sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/textViewSignUpTitleMech" />
 
-    <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/inputLayoutGarageName"
+    <ScrollView
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="30dp"
-        android:layout_marginTop="40dp"
-        android:layout_marginEnd="30dp"
-        android:textColorHint="@color/white_opacity_70"
-        app:boxStrokeColor="@color/red_primary"
-        app:hintTextColor="@color/white_opacity_70"
+        android:layout_height="0dp"
+        android:layout_marginTop="20dp"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/textViewSignUpDescMech">
 
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/editTextGarageName"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Garage Name"
-            android:inputType="textPersonName"
-            android:backgroundTint="@android:color/transparent"
-            android:textColor="@color/white"
-            android:padding="15dp" />
-    </com.google.android.material.textfield.TextInputLayout>
+            android:orientation="vertical"
+            android:paddingBottom="100dp">
 
-    <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/inputLayoutEmailMech"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="30dp"
-        android:layout_marginTop="15dp"
-        android:layout_marginEnd="30dp"
-        android:textColorHint="@color/white_opacity_70"
-        app:boxStrokeColor="@color/red_primary"
-        app:hintTextColor="@color/white_opacity_70"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/inputLayoutGarageName">
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/inputLayoutGarageName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="30dp"
+                android:layout_marginEnd="30dp"
+                android:textColorHint="@color/white_opacity_70"
+                app:boxStrokeColor="@color/red_primary"
+                app:hintTextColor="@color/white_opacity_70">
 
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/editTextEmailMech"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Email Address"
-            android:inputType="textEmailAddress"
-            android:backgroundTint="@android:color/transparent"
-            android:textColor="@color/white"
-            android:padding="15dp" />
-    </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/editTextGarageName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Garage Name"
+                    android:inputType="textPersonName"
+                    android:backgroundTint="@android:color/transparent"
+                    android:textColor="@color/white"
+                    android:padding="15dp" />
+            </com.google.android.material.textfield.TextInputLayout>
 
-    <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/inputLayoutPasswordMech"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="30dp"
-        android:layout_marginTop="15dp"
-        android:layout_marginEnd="30dp"
-        android:textColorHint="@color/white_opacity_70"
-        app:boxStrokeColor="@color/red_primary"
-        app:hintTextColor="@color/white_opacity_70"
-        app:passwordToggleEnabled="true"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/inputLayoutEmailMech">
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/inputLayoutContact"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="30dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="30dp"
+                android:textColorHint="@color/white_opacity_70"
+                app:boxStrokeColor="@color/red_primary"
+                app:hintTextColor="@color/white_opacity_70">
 
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/editTextPasswordMech"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Password (Min 6 characters)"
-            android:inputType="textPassword"
-            android:backgroundTint="@android:color/transparent"
-            android:textColor="@color/white"
-            android:padding="15dp" />
-    </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/editTextContact"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Contact Number (e.g., 0771234567)"
+                    android:inputType="phone"
+                    android:maxLength="10"
+                    android:backgroundTint="@android:color/transparent"
+                    android:textColor="@color/white"
+                    android:padding="15dp" />
+            </com.google.android.material.textfield.TextInputLayout>
 
-    <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/inputLayoutLocation"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="30dp"
-        android:layout_marginTop="15dp"
-        android:layout_marginEnd="30dp"
-        android:textColorHint="@color/white_opacity_70"
-        app:boxStrokeColor="@color/red_primary"
-        app:hintTextColor="@color/white_opacity_70"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/inputLayoutPasswordMech">
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/inputLayoutEmailMech"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="30dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="30dp"
+                android:textColorHint="@color/white_opacity_70"
+                app:boxStrokeColor="@color/red_primary"
+                app:hintTextColor="@color/white_opacity_70">
 
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/editTextLocation"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Selected Location (Lat, Lon)"
-            android:inputType="none"
-            android:focusable="false"
-            android:clickable="true"
-            android:cursorVisible="false"
-            android:text=""
-            android:backgroundTint="@android:color/transparent"
-            android:textColor="@color/white"
-            android:padding="15dp" />
-    </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/editTextEmailMech"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Email Address"
+                    android:inputType="textEmailAddress"
+                    android:backgroundTint="@android:color/transparent"
+                    android:textColor="@color/white"
+                    android:padding="15dp" />
+            </com.google.android.material.textfield.TextInputLayout>
 
-    <Button
-        android:id="@+id/buttonSelectLocation"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="30dp"
-        android:layout_marginTop="15dp"
-        android:layout_marginEnd="30dp"
-        android:backgroundTint="#2E4057"
-        android:paddingTop="15dp"
-        android:paddingBottom="15dp"
-        android:text="SELECT LOCATION ON MAP"
-        android:textColor="@color/white"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/inputLayoutLocation" />
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/inputLayoutPasswordMech"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="30dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="30dp"
+                android:textColorHint="@color/white_opacity_70"
+                app:boxStrokeColor="@color/red_primary"
+                app:hintTextColor="@color/white_opacity_70"
+                app:passwordToggleEnabled="true">
 
-    <Button
-        android:id="@+id/buttonMechanicSignUp"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="30dp"
-        android:layout_marginTop="40dp"
-        android:layout_marginEnd="30dp"
-        android:backgroundTint="#E6203D"
-        android:paddingTop="15dp"
-        android:paddingBottom="15dp"
-        android:text="REGISTER GARAGE"
-        android:textColor="@color/white"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/buttonSelectLocation" />
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/editTextPasswordMech"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Password (Min 6 characters)"
+                    android:inputType="textPassword"
+                    android:backgroundTint="@android:color/transparent"
+                    android:textColor="@color/white"
+                    android:padding="15dp" />
+            </com.google.android.material.textfield.TextInputLayout>
 
-    <TextView
-        android:id="@+id/textViewLoginLinkMech"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Already have an account? Login"
-        android:textColor="@color/white"
-        android:layout_marginTop="20dp"
-        app:layout_constraintTop_toBottomOf="@id/buttonMechanicSignUp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/inputLayoutLocation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="30dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="30dp"
+                android:textColorHint="@color/white_opacity_70"
+                app:boxStrokeColor="@color/red_primary"
+                app:hintTextColor="@color/white_opacity_70">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/editTextLocation"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Selected Location"
+                    android:enabled="true"
+                    android:focusable="false"
+                    android:clickable="true"
+                    android:backgroundTint="@android:color/transparent"
+                    android:textColor="@color/white"
+                    android:padding="15dp" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <Button
+                android:id="@+id/buttonSelectLocation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="30dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="30dp"
+                android:backgroundTint="@color/red_primary"
+                android:text="Select Location on Map"
+                android:textColor="@color/white" />
+
+            <Button
+                android:id="@+id/buttonMechanicSignUp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="30dp"
+                android:layout_marginTop="25dp"
+                android:layout_marginEnd="30dp"
+                android:backgroundTint="@color/red_primary"
+                android:text="Sign Up"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/textViewLoginLinkMech"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:gravity="center"
+                android:text="Already have an account? Login"
+                android:textColor="@color/white"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+    </ScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
