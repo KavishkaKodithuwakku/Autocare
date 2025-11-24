@@ -9,12 +9,13 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import com.example.autocare.R
+import com.example.autocare.models.Mechanic // 🛑 Mechanic Model එකේ නිවැරදි import එක
 import com.google.android.material.textfield.TextInputEditText
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import java.util.Locale
 
-
+// ⚠️ MapPickerActivity සහ MechanicLoginActivity class වල path එක නිවැරදිදැයි පරීක්ෂා කරන්න.
 
 class MechanicSignUpActivity : AppCompatActivity() {
 
@@ -46,7 +47,8 @@ class MechanicSignUpActivity : AppCompatActivity() {
                 selectedLatitude = lat
                 selectedLongitude = lon
 
-                val locationText = String.format(Locale.US, "%.4f, %.4f", lat, lon)
+
+                val locationText = String.format(Locale.US, "Lat: %.4f, Lon: %.4f", lat, lon)
                 locationEditText.setText(locationText)
             } else {
                 Toast.makeText(this, "Location selection failed. Please try again.", Toast.LENGTH_SHORT).show()
@@ -65,7 +67,6 @@ class MechanicSignUpActivity : AppCompatActivity() {
         auth = FirebaseAuth.getInstance()
         db = FirebaseFirestore.getInstance()
 
-        // Initialize Views
         emailEditText = findViewById(R.id.editTextEmailMech)
         passwordEditText = findViewById(R.id.editTextPasswordMech)
         garageNameEditText = findViewById(R.id.editTextGarageName)
@@ -79,19 +80,16 @@ class MechanicSignUpActivity : AppCompatActivity() {
             registerMechanic()
         }
 
-
         selectLocationButton.setOnClickListener {
+            // 🛑 MapPickerActivity  Path
             val intent = Intent(this, MapPickerActivity::class.java)
-            locationPickerLauncher.launch(intent) // ✅ MapPickerActivity එක launch කිරීම
+            locationPickerLauncher.launch(intent)
         }
-
 
         locationEditText.keyListener = null
         locationEditText.isFocusable = false
 
-        // Login Link
         loginLink.setOnClickListener {
-            // Replace with your actual Login Activity if different
             val intent = Intent(this, MechanicLoginActivity::class.java)
             startActivity(intent)
             finish()
@@ -140,7 +138,8 @@ class MechanicSignUpActivity : AppCompatActivity() {
             "latitude" to latitude,
             "longitude" to longitude,
             "rating" to 0.0,
-            "contact" to contact
+            "contact" to contact,
+            "isListed" to false
         )
 
         db.collection("mechanics").document(uid)
@@ -148,7 +147,6 @@ class MechanicSignUpActivity : AppCompatActivity() {
             .addOnSuccessListener {
                 Toast.makeText(this, "Garage registration successful. Please log in.", Toast.LENGTH_SHORT).show()
 
-                // Replace with your actual Login Activity if different
                 val intent = Intent(this, MechanicLoginActivity::class.java)
                 startActivity(intent)
                 finish()
