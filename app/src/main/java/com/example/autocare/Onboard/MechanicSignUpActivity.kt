@@ -8,14 +8,13 @@ import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import com.example.autocare.R
-import com.example.autocare.models.Mechanic // 🛑 Mechanic Model එකේ නිවැරදි import එක
+import com.example.autocare.R // R.layout.activity_mechanic_sign_up
+ import com.example.autocare.Onboard.MechanicSignUpActivity
+ import com.example.autocare.Onboard.MapPickerActivity
 import com.google.android.material.textfield.TextInputEditText
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import java.util.Locale
-
-// ⚠️ MapPickerActivity සහ MechanicLoginActivity class වල path එක නිවැරදිදැයි පරීක්ෂා කරන්න.
 
 class MechanicSignUpActivity : AppCompatActivity() {
 
@@ -34,6 +33,7 @@ class MechanicSignUpActivity : AppCompatActivity() {
     private var selectedLongitude: Double? = null
 
 
+    // Location Picker Activity Result Launcher
     private val locationPickerLauncher: ActivityResultLauncher<Intent> = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
@@ -47,7 +47,7 @@ class MechanicSignUpActivity : AppCompatActivity() {
                 selectedLatitude = lat
                 selectedLongitude = lon
 
-
+                // Location text field එක update කිරීම
                 val locationText = String.format(Locale.US, "Lat: %.4f, Lon: %.4f", lat, lon)
                 locationEditText.setText(locationText)
             } else {
@@ -81,8 +81,7 @@ class MechanicSignUpActivity : AppCompatActivity() {
         }
 
         selectLocationButton.setOnClickListener {
-            // 🛑 MapPickerActivity සඳහා නිවැරදි Path
-            val intent = Intent(this, MapPickerActivity::class.java)
+            val intent = Intent(this, MapPickerActivity::class.java) // 🛑 MapPickerActivity
             locationPickerLauncher.launch(intent)
         }
 
@@ -90,7 +89,7 @@ class MechanicSignUpActivity : AppCompatActivity() {
         locationEditText.isFocusable = false
 
         loginLink.setOnClickListener {
-            val intent = Intent(this, MechanicLoginActivity::class.java)
+            val intent = Intent(this, MechanicLoginActivity::class.java) // 🛑 MechanicLoginActivity
             startActivity(intent)
             finish()
         }
@@ -117,11 +116,13 @@ class MechanicSignUpActivity : AppCompatActivity() {
             return
         }
 
+        // Firebase Authentication හරහා user create කිරීම
         auth.createUserWithEmailAndPassword(email, password)
             .addOnCompleteListener(this) { task ->
                 if (task.isSuccessful) {
                     val user = auth.currentUser
                     user?.let {
+                        // Auth සාර්ථක වූ පසු, Firestore වෙත දත්ත save කරන්න
                         saveMechanicDetailsToFirestore(it.uid, email, garageName, selectedLatitude!!, selectedLongitude!!, contactNumber)
                     }
                 } else {
@@ -139,12 +140,14 @@ class MechanicSignUpActivity : AppCompatActivity() {
             "longitude" to longitude,
             "rating" to 0.0,
             "contact" to contact,
-            "isListed" to false
+            "isListed" to false // Sign Up වන අය Map එකේ නොපෙන්වයි
         )
 
+        // Firestore හි mechanics collection එකේ document එකක් ලෙස save කිරීම
         db.collection("mechanics").document(uid)
             .set(mechanic)
             .addOnSuccessListener {
+
                 Toast.makeText(this, "Garage registration successful. Please log in.", Toast.LENGTH_SHORT).show()
 
                 val intent = Intent(this, MechanicLoginActivity::class.java)
@@ -152,8 +155,9 @@ class MechanicSignUpActivity : AppCompatActivity() {
                 finish()
             }
             .addOnFailureListener { e ->
+
                 Toast.makeText(this, "Database error: ${e.message}", Toast.LENGTH_LONG).show()
-                auth.currentUser?.delete()
+
             }
     }
 }
