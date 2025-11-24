@@ -1,13 +1,11 @@
 package com.example.autocare.models
 
-import com.google.firebase.firestore.DocumentId
-
 data class Mechanic(
-
-     @DocumentId val id: String = "",
+    val email: String = "",
     val name: String = "",
     val latitude: Double = 0.0,
     val longitude: Double = 0.0,
     val rating: Double = 0.0,
     val contact: String = "",
+    val isListed: Boolean = false // පෙරනිමි අගය False (Sign-up වන අය නොපෙන්වයි)
 )

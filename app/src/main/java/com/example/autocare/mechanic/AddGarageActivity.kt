@@ -91,11 +91,12 @@ class AddGarageActivity : AppCompatActivity() {
             "latitude" to selectedLatitude,
             "longitude" to selectedLongitude,
             "rating" to 0.0,
-            "availability" to true
+            "availability" to true,
+            "isListed" to true // 🛑 Manual Add කරන අය සිතියමේ පෙන්වයි
         )
 
         db.collection("mechanics")
-            .add(garageData)
+            .add(garageData as Map<String, Any>)
             .addOnSuccessListener {
                 Toast.makeText(this, "Garage added successfully", Toast.LENGTH_SHORT).show()
                 finish()
