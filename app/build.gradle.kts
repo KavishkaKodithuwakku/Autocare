@@ -58,6 +58,8 @@ dependencies {
     implementation("com.google.firebase:firebase-auth-ktx")
     implementation("com.google.firebase:firebase-database-ktx")
     implementation("com.google.firebase:firebase-firestore-ktx")
+    implementation("com.google.firebase:firebase-storage:21.0.0")
+
 
     // --- Supabase dependencies ---
     implementation("io.github.jan-tennert.supabase:storage-kt:2.0.0")
@@ -80,6 +82,8 @@ dependencies {
     // Glide for image loading
     implementation("com.github.bumptech.glide:glide:4.16.0")
     kapt("com.github.bumptech.glide:compiler:4.16.0")
+    annotationProcessor ("com.github.bumptech.glide:compiler:4.16.0")
+
 
 
     // --- Testing dependencies ---

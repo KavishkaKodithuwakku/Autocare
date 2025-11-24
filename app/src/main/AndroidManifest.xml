@@ -61,6 +61,8 @@
         <activity android:name=".mechanic.AddServiceActivity"/>
         <activity android:name=".MechanicBookingActivity"/>
         <activity android:name=".FeedbackActivity"/>
+        <activity android:name=".ChatBoxActivity"/>
+
 
 
         <receiver android:name=".ReminderReceiver" />
