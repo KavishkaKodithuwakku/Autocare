@@ -1,6 +1,5 @@
 package com.example.autocare
 
-// 🛑 නිවැරදි කළ Imports 🛑
 import com.example.autocare.models.Mechanic
 import com.example.autocare.BookingActivity
 import android.Manifest
@@ -24,7 +23,7 @@ import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.Marker
 import com.google.android.gms.maps.model.MarkerOptions
 import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.firestore.QuerySnapshot // Type inference
+import com.google.firebase.firestore.QuerySnapshot
 
 class FindMechanicActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarkerClickListener {
 
@@ -59,20 +58,15 @@ class FindMechanicActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.
         googleMap = map
         googleMap.uiSettings.isZoomControlsEnabled = true
 
-
-
-
         googleMap.setOnInfoWindowClickListener { infoWindowMarker ->
 
             val mechanicName = infoWindowMarker.title
             val snippet = infoWindowMarker.snippet
 
-
             val contactRegex = "Contact: (\\+?\\d+)".toRegex()
             val match = contactRegex.find(snippet ?: "")
             val contactNumber = match?.groups?.get(1)?.value
 
-            // Booking Activity
             val intent = Intent(this, BookingActivity::class.java).apply {
                 putExtra("MECHANIC_NAME", mechanicName)
                 putExtra("MECHANIC_CONTACT", contactNumber)
@@ -138,11 +132,11 @@ class FindMechanicActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.
     // --- Data Fetch and Filtering Logic ---
     private fun fetchMechanicsFromFirestore(userLocation: Location? = null) {
         googleMap.clear()
-        val maxDistanceMeters = 10000.0
+        val maxDistanceMeters = 10000.0 // 10 km
 
         db.collection("mechanics")
             .get()
-            .addOnSuccessListener { result: QuerySnapshot -> // 🛑 QuerySnapshot type  explicit ලෙස දීම
+            .addOnSuccessListener { result: QuerySnapshot ->
                 if (result.isEmpty) {
                     Toast.makeText(this, "No verified mechanics found in the database.", Toast.LENGTH_LONG).show()
                     return@addOnSuccessListener
@@ -151,10 +145,9 @@ class FindMechanicActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.
                 var foundCount = 0
                 for (document in result) {
                     try {
-                        // 🛑 Mechanic Model  Path
                         val mechanic = document.toObject(Mechanic::class.java)
 
-                        // පෙරීම: isListed = true add map
+                        // 🛑 Filter: isListed = true (AddGarageActivity මගින් එකතු වූ) අය පමණක් පෙන්වයි.
                         if (mechanic.isListed == false) {
                             continue
                         }
