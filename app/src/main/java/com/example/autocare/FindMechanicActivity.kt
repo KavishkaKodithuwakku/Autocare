@@ -142,7 +142,7 @@ class FindMechanicActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.
 
         db.collection("mechanics")
             .get()
-            .addOnSuccessListener { result: QuerySnapshot -> // 🛑 QuerySnapshot type  explicit
+            .addOnSuccessListener { result: QuerySnapshot -> // 🛑 QuerySnapshot type  explicit ලෙස දීම
                 if (result.isEmpty) {
                     Toast.makeText(this, "No verified mechanics found in the database.", Toast.LENGTH_LONG).show()
                     return@addOnSuccessListener

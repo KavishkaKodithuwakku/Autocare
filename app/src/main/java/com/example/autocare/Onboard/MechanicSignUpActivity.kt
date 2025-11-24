@@ -81,7 +81,7 @@ class MechanicSignUpActivity : AppCompatActivity() {
         }
 
         selectLocationButton.setOnClickListener {
-            // 🛑 MapPickerActivity  Path
+            // 🛑 MapPickerActivity සඳහා නිවැරදි Path
             val intent = Intent(this, MapPickerActivity::class.java)
             locationPickerLauncher.launch(intent)
         }
