@@ -22,9 +22,9 @@ class MechanicDashboardActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_mechanic) // Your new XML
+        setContentView(R.layout.activity_mechanic)
 
-        // Initialize views
+
         imgProfile = findViewById(R.id.imgProfile)
         txtName = findViewById(R.id.txtName)
         txtEmail = findViewById(R.id.txtEmail)
@@ -32,22 +32,22 @@ class MechanicDashboardActivity : AppCompatActivity() {
         cardMessages = findViewById(R.id.cardMessages)
         cardAddGarage = findViewById(R.id.cardAddGarage)
 
-        // Click: Go to profile
+
         imgProfile.setOnClickListener {
             startActivity(Intent(this, MechanicProfileActivity::class.java))
         }
 
-        // Click: Messages
+
         cardMessages.setOnClickListener {
             startActivity(Intent(this, MechanicMessageActivity::class.java))
         }
 
-        // Click: Add Garage
+
         cardAddGarage.setOnClickListener {
             startActivity(Intent(this, AddGarageActivity::class.java))
         }
 
-        // Load mechanic details from Firebase
+
         loadMechanicDetails()
     }
 
@@ -64,11 +64,11 @@ class MechanicDashboardActivity : AppCompatActivity() {
                 val imgUrl = snapshot.child("profileImageUrl").value?.toString()
                 val isAvailable = snapshot.child("availability").getValue(Boolean::class.java) ?: false
 
-                // Set text fields
+
                 txtName.text = name
                 txtEmail.text = email
 
-                // Set online/offline status
+
                 if (isAvailable) {
                     txtStatus.text = "Online"
                     txtStatus.setTextColor(getColor(R.color.green)) // define green in colors.xml
@@ -77,7 +77,7 @@ class MechanicDashboardActivity : AppCompatActivity() {
                     txtStatus.setTextColor(getColor(R.color.red)) // define red in colors.xml
                 }
 
-                // Load profile image with Glide
+
                 Glide.with(this@MechanicDashboardActivity)
                     .load(imgUrl)
                     .circleCrop()

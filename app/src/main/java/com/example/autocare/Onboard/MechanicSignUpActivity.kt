@@ -65,7 +65,7 @@ class MechanicSignUpActivity : AppCompatActivity() {
         auth = FirebaseAuth.getInstance()
         db = FirebaseFirestore.getInstance()
 
-        // Initialize Views
+
         emailEditText = findViewById(R.id.editTextEmailMech)
         passwordEditText = findViewById(R.id.editTextPasswordMech)
         garageNameEditText = findViewById(R.id.editTextGarageName)
@@ -89,7 +89,7 @@ class MechanicSignUpActivity : AppCompatActivity() {
         locationEditText.keyListener = null
         locationEditText.isFocusable = false
 
-        // Login Link
+
         loginLink.setOnClickListener {
             // Replace with your actual Login Activity if different
             val intent = Intent(this, MechanicLoginActivity::class.java)
@@ -148,7 +148,7 @@ class MechanicSignUpActivity : AppCompatActivity() {
             .addOnSuccessListener {
                 Toast.makeText(this, "Garage registration successful. Please log in.", Toast.LENGTH_SHORT).show()
 
-                // Replace with your actual Login Activity if different
+
                 val intent = Intent(this, MechanicLoginActivity::class.java)
                 startActivity(intent)
                 finish()

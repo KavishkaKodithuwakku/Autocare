@@ -40,13 +40,13 @@ class MechanicLoginActivity : AppCompatActivity() {
             performLogin()
         }
 
-        // SignUp Link
+
         signUpLink.setOnClickListener {
             val intent = Intent(this, MechanicSignUpActivity::class.java)
             startActivity(intent)
         }
 
-        // Forgot Password Link
+
         forgotPasswordLink.setOnClickListener {
             val intent = Intent(this, ForgotPasswordActivity::class.java)
             startActivity(intent)

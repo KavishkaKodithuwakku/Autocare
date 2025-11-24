@@ -10,7 +10,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- TOP HEADER -->
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="150dp"
@@ -52,7 +52,7 @@
                     android:textColor="#64B5F6"
                     android:textSize="14sp"/>
 
-                <!-- STATUS -->
+
                 <TextView
                     android:id="@+id/txtStatus"
                     android:layout_width="wrap_content"
@@ -66,13 +66,13 @@
 
         </LinearLayout>
 
-        <!-- CARDS SECTION -->
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- MESSAGES CARD -->
+
             <LinearLayout
                 android:id="@+id/cardMessages"
                 android:layout_width="match_parent"
@@ -99,7 +99,7 @@
                     android:layout_marginStart="20dp"/>
             </LinearLayout>
 
-            <!-- ADD GARAGE CARD -->
+
             <LinearLayout
                 android:id="@+id/cardAddGarage"
                 android:layout_width="match_parent"

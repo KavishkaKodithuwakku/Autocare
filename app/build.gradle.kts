@@ -43,7 +43,7 @@ android {
 
 dependencies {
 
-    // --- Core Android dependencies ---
+    //  Core Android dependencies
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
@@ -51,7 +51,7 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
     implementation(libs.play.services.maps)
 
-    // --- Firebase dependencies (using BoM for version control) ---
+    // Firebase dependencies (using BoM for version control)
     implementation(platform("com.google.firebase:firebase-bom:33.4.0"))
 
     // Firebase services
@@ -59,19 +59,19 @@ dependencies {
     implementation("com.google.firebase:firebase-database-ktx")
     implementation("com.google.firebase:firebase-firestore-ktx")
 
-    // --- Supabase dependencies ---
+    // Supabase dependencies
     implementation("io.github.jan-tennert.supabase:storage-kt:2.0.0")
     implementation("io.github.jan-tennert.supabase:realtime-kt:2.0.0")
 
-    // --- Ktor (used by Supabase) ---
+    // Ktor (used by Supabase)
     implementation("io.ktor:ktor-client-android:2.3.7")
     implementation("io.ktor:ktor-client-core:2.3.7")
     implementation("io.ktor:ktor-utils:2.3.7")
 
-    // --- Coil (Image loading) ---
+    // Coil (Image loading)
     implementation("io.coil-kt:coil:2.4.0")
 
-    // --- AndroidX Credentials (for Google Sign-In or similar auth) ---
+    // AndroidX Credentials (for Google Sign-In or similar auth)
     implementation(libs.androidx.credentials)
     implementation(libs.androidx.credentials.play.services.auth)
     implementation(libs.googleid)
@@ -82,7 +82,7 @@ dependencies {
     kapt("com.github.bumptech.glide:compiler:4.16.0")
 
 
-    // --- Testing dependencies ---
+    // Testing dependencies
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

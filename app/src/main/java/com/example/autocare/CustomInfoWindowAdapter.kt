@@ -16,10 +16,10 @@ class CustomInfoWindowAdapter(context: Context) : GoogleMap.InfoWindowAdapter {
         val titleView = view.findViewById<TextView>(R.id.info_window_title)
         val snippetView = view.findViewById<TextView>(R.id.info_window_snippet)
 
-        // Title
+
         titleView.text = marker.title
 
-        // Snippet
+
         snippetView.text = marker.snippet
     }
 

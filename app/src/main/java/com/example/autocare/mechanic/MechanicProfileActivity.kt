@@ -50,7 +50,7 @@ class MechanicProfileActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.mechanic_profile)
 
-        // Initialize views
+
         imgAvatar = findViewById(R.id.imgAvatar)
         tvMechanicName = findViewById(R.id.tvMechanicName)
         layoutServices = findViewById(R.id.layoutServices)
@@ -64,7 +64,7 @@ class MechanicProfileActivity : AppCompatActivity() {
         btnContactSupport = findViewById(R.id.btnSupport)
         btnAbout = findViewById(R.id.btnAbout)
 
-        // Firebase
+
         database = FirebaseDatabase.getInstance().getReference("Mechanics")
         mechanicUid = FirebaseAuth.getInstance().currentUser?.uid ?: ""
 
@@ -72,11 +72,9 @@ class MechanicProfileActivity : AppCompatActivity() {
             fetchMechanicProfile(mechanicUid)
         }
 
-        // ----------------------------
-        //        CLICK HANDLERS
-        // ----------------------------
 
-        // Edit Profile
+
+
         btnEditProfile.setOnClickListener {
             val intent = Intent(this, EditMechanicProfileActivity::class.java)
             intent.putExtra("currentName", mechanicProfile.name)
@@ -84,13 +82,13 @@ class MechanicProfileActivity : AppCompatActivity() {
             startActivityForResult(intent, EDIT_PROFILE_REQUEST)
         }
 
-        // Add Service
+
         btnAddService.setOnClickListener {
             val intent = Intent(this, AddServiceActivity::class.java)
             startActivityForResult(intent, ADD_SERVICE_REQUEST)
         }
 
-        // Logout
+
         btnLogout.setOnClickListener {
             FirebaseAuth.getInstance().signOut()
             Toast.makeText(this, "Logging out...", Toast.LENGTH_SHORT).show()
@@ -99,25 +97,23 @@ class MechanicProfileActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
-        // Change Password
+
         btnChangePassword.setOnClickListener {
             startActivity(Intent(this, ForgotPasswordActivity::class.java))
         }
 
-        // Contact Support
+
         btnContactSupport.setOnClickListener {
             startActivity(Intent(this, ContactSupportActivity::class.java))
         }
 
-        // About AutoCare
+
         btnAbout.setOnClickListener {
             startActivity(Intent(this, AboutAutoCareActivity::class.java))
         }
     }
 
-    // ----------------------------
-    //     FETCH FROM FIREBASE
-    // ----------------------------
+
     private fun fetchMechanicProfile(uid: String) {
         database.child(uid).addValueEventListener(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
@@ -134,7 +130,7 @@ class MechanicProfileActivity : AppCompatActivity() {
                         }
                     }
 
-                    // Bind data to views
+
                     bindProfile(mechanicProfile)
                 }
             }
@@ -145,9 +141,7 @@ class MechanicProfileActivity : AppCompatActivity() {
         })
     }
 
-    // ----------------------------
-    //      BIND PROFILE
-    // ----------------------------
+
     private fun bindProfile(profile: MechanicProfile) {
         tvMechanicName.text = profile.name
         ratingBar.rating = profile.rating
@@ -160,7 +154,7 @@ class MechanicProfileActivity : AppCompatActivity() {
                 .into(imgAvatar)
         }
 
-        // Display services
+
         layoutServices.removeAllViews()
         for (service in profile.services) {
             val chip = TextView(this).apply {
@@ -176,14 +170,14 @@ class MechanicProfileActivity : AppCompatActivity() {
                 params.setMargins(10, 0, 0, 0)
                 layoutParams = params
 
-                // DELETE service on long click
+
                 setOnLongClickListener {
                     val index = layoutServices.indexOfChild(this)
                     if (index != -1) {
                         mechanicProfile.services.removeAt(index)  // remove from list
                         layoutServices.removeViewAt(index)       // remove from UI
 
-                        // Update Firebase
+
                         database.child(mechanicUid).child("services").setValue(mechanicProfile.services)
 
                         Toast.makeText(this@MechanicProfileActivity, "Service deleted", Toast.LENGTH_SHORT).show()
@@ -195,9 +189,7 @@ class MechanicProfileActivity : AppCompatActivity() {
         }
     }
 
-    // ----------------------------
-    //      ACTIVITY RESULTS
-    // ----------------------------
+
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
 

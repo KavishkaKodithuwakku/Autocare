@@ -32,7 +32,7 @@ class MessagesFragment : Fragment() {
 
         recyclerMessages.layoutManager = LinearLayoutManager(requireContext())
         recyclerMessages.adapter = MessageAdapter(messages) { message ->
-            // Handle message click → e.g. open ChatActivity
+
         }
 
         view.findViewById<View>(R.id.btnBack).setOnClickListener {

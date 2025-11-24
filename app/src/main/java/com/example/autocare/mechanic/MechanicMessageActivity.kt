@@ -18,7 +18,7 @@ class MechanicMessageActivity : AppCompatActivity() {
         recyclerView = findViewById(R.id.recyclerMessages)
         recyclerView.layoutManager = LinearLayoutManager(this)
 
-        // Sample data, replace with Firebase data later
+
         val messageList = listOf(
             MechanicMessageModel("KM-2829 Gtr", "The check engine light is on", "08:43"),
             MechanicMessageModel("CAH-2525 Alto", "Hello", "Tue"),

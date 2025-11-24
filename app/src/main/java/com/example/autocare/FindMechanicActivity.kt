@@ -67,12 +67,12 @@ class FindMechanicActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.
             val mechanicName = infoWindowMarker.title
             val snippet = infoWindowMarker.snippet
 
-            // Contact Number එක Snippet එකෙන් extract කිරීම
+
             val contactRegex = "Contact: (\\+?\\d+)".toRegex()
             val match = contactRegex.find(snippet ?: "")
             val contactNumber = match?.groups?.get(1)?.value
 
-            // Booking Activity
+
             val intent = Intent(this, MechanicBookingActivity::class.java).apply {
                 putExtra("MECHANIC_NAME", mechanicName)
                 putExtra("MECHANIC_CONTACT", contactNumber)
@@ -80,12 +80,12 @@ class FindMechanicActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.
             startActivity(intent)
         }
 
-        // Marker Click Listener
+
         googleMap.setOnMarkerClickListener(this)
         checkLocationPermission()
     }
 
-    // ---Location Permission Check and Request ---
+
     private fun checkLocationPermission() {
         if (ActivityCompat.checkSelfPermission(
                 this,
@@ -118,7 +118,7 @@ class FindMechanicActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.
         }
     }
 
-    // --- Get Current Location ---
+
     private fun getDeviceLocation(moveMap: Boolean) {
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             checkLocationPermission()
@@ -207,10 +207,9 @@ class FindMechanicActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.
             }
     }
 
-    // --- 4. Handle Marker Click (Show Info Window) ---
+
     override fun onMarkerClick(marker: Marker): Boolean {
-        // Custom Info Window
-        // Booking  onInfoWindowClickListener
+
         marker.showInfoWindow()
         return true
     }
