@@ -65,6 +65,7 @@
         <activity android:name=".mechanic.MechanicMessageActivity" android:exported="false"/>
 
 
+
         <receiver android:name=".ReminderReceiver" android:exported="false"/>
         <receiver android:name=".TestReceiver" android:exported="false"/>
 

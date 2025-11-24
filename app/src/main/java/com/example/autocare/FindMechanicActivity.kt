@@ -183,7 +183,7 @@ class FindMechanicActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.
                                 googleMap.addMarker(
                                     MarkerOptions()
                                         .position(mechanicLatLng)
-                                        .title(mechanic.name)
+                                        .title(mechanic.garageName)
                                         .snippet("${distanceText}Rating: ${mechanic.rating} / 5.0 | Contact: ${mechanic.contact}")
                                 )
                                 foundCount++
