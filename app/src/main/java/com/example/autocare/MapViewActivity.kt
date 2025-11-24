@@ -23,11 +23,13 @@ class MapViewActivity : AppCompatActivity(), OnMapReadyCallback {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_map_view)
 
+        // Firestore
         db = FirebaseFirestore.getInstance()
 
-        val btnBack = findViewById<ImageView>(R.id.btnBack)
-        btnBack.setOnClickListener { finish() }
+        // Back button
+        findViewById<ImageView>(R.id.btnBack).setOnClickListener { finish() }
 
+        // Map fragment
         val mapFragment = supportFragmentManager.findFragmentById(R.id.map) as SupportMapFragment
         mapFragment.getMapAsync(this)
     }
@@ -36,10 +38,10 @@ class MapViewActivity : AppCompatActivity(), OnMapReadyCallback {
         mMap = googleMap
         mMap.uiSettings.isZoomControlsEnabled = true
 
-        loadMechanicMarkers()
+        loadMechanics()
     }
 
-    private fun loadMechanicMarkers() {
+    private fun loadMechanics() {
         db.collection("mechanics")
             .get()
             .addOnSuccessListener { result: QuerySnapshot ->
@@ -55,26 +57,22 @@ class MapViewActivity : AppCompatActivity(), OnMapReadyCallback {
                     try {
                         val mechanic = doc.toObject(Mechanic::class.java)
 
-                        // 🚨 Show only listed
-                        if (mechanic.isListed == false) continue
+                        // Show only listed mechanics
+                        if (!mechanic.isListed) continue
 
-                        val lat = mechanic.latitude
-                        val lon = mechanic.longitude
+                        // Skip if invalid coordinates
+                        if (mechanic.latitude == 0.0 || mechanic.longitude == 0.0) continue
 
-                        if (lat != 0.0 && lon != 0.0) {
-                            val position = LatLng(lat, lon)
+                        val position = LatLng(mechanic.latitude, mechanic.longitude)
 
-                            if (firstLocation == null) {
-                                firstLocation = position
-                            }
+                        if (firstLocation == null) firstLocation = position
 
-                            mMap.addMarker(
-                                MarkerOptions()
-                                    .position(position)
-                                    .title(mechanic.garageName)
-                                    .snippet("Rating: ${mechanic.rating} | Contact: ${mechanic.contact}")
-                            )
-                        }
+                        mMap.addMarker(
+                            MarkerOptions()
+                                .position(position)
+                                .title(mechanic.garageName)
+                                .snippet("Rating: ${mechanic.rating} | Contact: ${mechanic.contact}")
+                        )
 
                     } catch (e: Exception) {
                         Log.e("MapView", "Error parsing mechanic: ${doc.id}", e)
@@ -86,8 +84,8 @@ class MapViewActivity : AppCompatActivity(), OnMapReadyCallback {
                     mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(it, 14f))
                 }
             }
-            .addOnFailureListener {
-                Log.e("MapView", "Firestore Error: ${it.message}")
+            .addOnFailureListener { e ->
+                Log.e("MapView", "Error fetching mechanics: ${e.message}")
             }
     }
 }

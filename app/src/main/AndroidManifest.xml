@@ -63,6 +63,7 @@
         <activity android:name=".FeedbackActivity" android:exported="false"/>
         <activity android:name=".mechanic.AddGarageActivity" android:exported="false"/>
         <activity android:name=".mechanic.MechanicMessageActivity" android:exported="false"/>
+        <activity android:name=".NewChatActivity" android:exported="false"/>
 
 
 

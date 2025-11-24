@@ -72,6 +72,7 @@ dependencies {
     // Image loading
     implementation("io.coil-kt:coil:2.4.0")
     implementation("com.github.bumptech.glide:glide:4.16.0")
+    implementation(libs.androidx.ui.text)
     kapt("com.github.bumptech.glide:compiler:4.16.0")
 
     // RecyclerView & CardView
@@ -87,5 +88,9 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
+
+    implementation("com.itextpdf:itext7-core:7.2.5")
+// For PDF generation
+    implementation("com.google.android.material:material:1.10.0")
 }
 

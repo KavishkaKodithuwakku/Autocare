@@ -1,18 +1,19 @@
 package com.example.autocare
 
-import com.example.autocare.models.Mechanic
-import com.example.autocare.BookingActivity
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.location.Location
 import android.os.Bundle
 import android.util.Log
-import android.widget.Button
+import android.view.LayoutInflater
+import android.view.View
+import android.widget.TextView
 import android.widget.Toast
 import androidx.annotation.RequiresPermission
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
+import com.example.autocare.models.Mechanic
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.maps.CameraUpdateFactory
@@ -30,7 +31,7 @@ class FindMechanicActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.
     private lateinit var googleMap: GoogleMap
     private lateinit var fusedLocationClient: FusedLocationProviderClient
     private lateinit var db: FirebaseFirestore
-    private lateinit var searchButton: Button
+    private lateinit var searchButton: TextView
 
     private val LOCATION_PERMISSION_REQUEST_CODE = 1
     private val DEFAULT_ZOOM = 14f
@@ -43,12 +44,10 @@ class FindMechanicActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.
         db = FirebaseFirestore.getInstance()
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
 
-        val mapFragment = supportFragmentManager
-            .findFragmentById(R.id.map_fragment) as SupportMapFragment?
-        mapFragment?.getMapAsync(this)
+        val mapFragment = supportFragmentManager.findFragmentById(R.id.map_fragment) as SupportMapFragment
+        mapFragment.getMapAsync(this)
 
         searchButton = findViewById(R.id.searchButton)
-
         searchButton.setOnClickListener {
             getDeviceLocation(true)
         }
@@ -58,19 +57,28 @@ class FindMechanicActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.
         googleMap = map
         googleMap.uiSettings.isZoomControlsEnabled = true
 
-        googleMap.setOnInfoWindowClickListener { infoWindowMarker ->
+        // --- Set custom InfoWindow ---
+        googleMap.setInfoWindowAdapter(object : GoogleMap.InfoWindowAdapter {
+            override fun getInfoWindow(marker: Marker): View? = null // use default frame
+            override fun getInfoContents(marker: Marker): View {
+                val view = LayoutInflater.from(this@FindMechanicActivity)
+                    .inflate(R.layout.custom_info_window, null)
 
-            val mechanicName = infoWindowMarker.title
-            val snippet = infoWindowMarker.snippet
+                view.findViewById<TextView>(R.id.tvGarageName).text = marker.title
+                val snippetParts = marker.snippet?.split("|")
+                view.findViewById<TextView>(R.id.tvContact).text = snippetParts?.get(2)?.trim() ?: ""
 
-            val contactRegex = "Contact: (\\+?\\d+)".toRegex()
-            val match = contactRegex.find(snippet ?: "")
-            val contactNumber = match?.groups?.get(1)?.value
-
-            val intent = Intent(this, BookingActivity::class.java).apply {
-                putExtra("MECHANIC_NAME", mechanicName)
-                putExtra("MECHANIC_CONTACT", contactNumber)
+                // The last TextView acts as "BOOK" button (infoWindow click handles it)
+                return view
             }
+        })
+
+        // --- InfoWindow click navigates to booking ---
+        googleMap.setOnInfoWindowClickListener { marker ->
+            val intent = Intent(this, MechanicBookingActivity::class.java)
+            intent.putExtra("MECHANIC_NAME", marker.title)
+            val contactNumber = marker.snippet?.split("|")?.get(2)?.split(":")?.get(1)?.trim()
+            intent.putExtra("MECHANIC_CONTACT", contactNumber)
             startActivity(intent)
         }
 
@@ -78,10 +86,9 @@ class FindMechanicActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.
         checkLocationPermission()
     }
 
-    // --- Location Permission Methods ---
+    // --- Permissions ---
     private fun checkLocationPermission() {
-        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED)
-        {
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.ACCESS_FINE_LOCATION), LOCATION_PERMISSION_REQUEST_CODE)
             return
         }
@@ -111,26 +118,20 @@ class FindMechanicActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.
         }
 
         fusedLocationClient.lastLocation.addOnSuccessListener { location: Location? ->
-            val currentLatLng = if (location != null) {
-                LatLng(location.latitude, location.longitude)
-            } else {
-                DEFAULT_LOCATION
-            }
-
+            val currentLatLng = if (location != null) LatLng(location.latitude, location.longitude) else DEFAULT_LOCATION
             if (moveMap) {
                 googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, DEFAULT_ZOOM))
             }
             fetchMechanicsFromFirestore(location)
+        }.addOnFailureListener {
+            Toast.makeText(this, "Location not available. Showing default area.", Toast.LENGTH_SHORT).show()
+            googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(DEFAULT_LOCATION, 10f))
+            fetchMechanicsFromFirestore(null)
         }
-            .addOnFailureListener {
-                Toast.makeText(this, "Location not available. Showing default area.", Toast.LENGTH_SHORT).show()
-                googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(DEFAULT_LOCATION, 10f))
-                fetchMechanicsFromFirestore(null)
-            }
     }
 
-    // --- Data Fetch and Filtering Logic ---
-    private fun fetchMechanicsFromFirestore(userLocation: Location? = null) {
+    // --- Fetch mechanics ---
+    private fun fetchMechanicsFromFirestore(userLocation: Location?) {
         googleMap.clear()
         val maxDistanceMeters = 10000.0 // 10 km
 
@@ -138,65 +139,54 @@ class FindMechanicActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.
             .get()
             .addOnSuccessListener { result: QuerySnapshot ->
                 if (result.isEmpty) {
-                    Toast.makeText(this, "No verified mechanics found in the database.", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, "No verified mechanics found.", Toast.LENGTH_LONG).show()
                     return@addOnSuccessListener
                 }
 
                 var foundCount = 0
+                var firstLocation: LatLng? = null
+
                 for (document in result) {
                     try {
                         val mechanic = document.toObject(Mechanic::class.java)
+                        if (!mechanic.isListed) continue
+                        if (mechanic.latitude == 0.0 || mechanic.longitude == 0.0) continue
 
-                        // 🛑 Filter: isListed = true (AddGarageActivity මගින් එකතු වූ) අය පමණක් පෙන්වයි.
-                        if (mechanic.isListed == false) {
-                            continue
+                        val mechanicLatLng = LatLng(mechanic.latitude, mechanic.longitude)
+                        val distance: Float? = userLocation?.let {
+                            val mechanicLocation = Location("mechanic").apply {
+                                latitude = mechanic.latitude
+                                longitude = mechanic.longitude
+                            }
+                            it.distanceTo(mechanicLocation)
                         }
 
-                        if (mechanic.latitude != 0.0 && mechanic.longitude != 0.0) {
+                        if (distance == null || distance <= maxDistanceMeters) {
+                            if (firstLocation == null) firstLocation = mechanicLatLng
 
-                            val distance: Float? = if (userLocation != null) {
-                                val mechanicLocation = Location("Mechanic").apply {
-                                    latitude = mechanic.latitude
-                                    longitude = mechanic.longitude
-                                }
-                                userLocation.distanceTo(mechanicLocation)
-                            } else {
-                                null
-                            }
-
-                            if (distance == null || distance <= maxDistanceMeters) {
-                                val mechanicLatLng = LatLng(mechanic.latitude, mechanic.longitude)
-
-                                val distanceText = if (distance != null) {
-                                    "Distance: ${"%.1f".format(distance / 1000)} km | "
-                                } else {
-                                    ""
-                                }
-
-                                googleMap.addMarker(
-                                    MarkerOptions()
-                                        .position(mechanicLatLng)
-                                        .title(mechanic.garageName)
-                                        .snippet("${distanceText}Rating: ${mechanic.rating} / 5.0 | Contact: ${mechanic.contact}")
-                                )
-                                foundCount++
-                            }
+                            googleMap.addMarker(
+                                MarkerOptions()
+                                    .position(mechanicLatLng)
+                                    .title(mechanic.garageName)
+                                    .snippet("Distance: ${distance?.div(1000)?.let { "%.1f".format(it) } ?: "-"} km | Rating: ${mechanic.rating} | Contact: ${mechanic.contact}")
+                            )
+                            foundCount++
                         }
+
                     } catch (e: Exception) {
-                        Log.e("FindMechanic", "Error parsing mechanic document: ${document.id}", e)
+                        Log.e("FindMechanic", "Error parsing document ${document.id}", e)
                     }
                 }
 
-                val searchScope = if (userLocation != null) "within 10 km" else "in database (Default)"
-                Toast.makeText(this, "Found $foundCount verified mechanics $searchScope.", Toast.LENGTH_SHORT).show()
+                firstLocation?.let { googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(it, DEFAULT_ZOOM)) }
+                Toast.makeText(this, "Found $foundCount mechanics nearby.", Toast.LENGTH_SHORT).show()
             }
-            .addOnFailureListener { exception: Exception ->
-                Log.w("FindMechanic", "Error fetching mechanics: ", exception)
-                Toast.makeText(this, "Error fetching data. Check your network.", Toast.LENGTH_LONG).show()
+            .addOnFailureListener { e ->
+                Log.e("FindMechanic", "Error fetching mechanics: ${e.message}")
+                Toast.makeText(this, "Error fetching data.", Toast.LENGTH_LONG).show()
             }
     }
 
-    // --- Handle Marker Click ---
     override fun onMarkerClick(marker: Marker): Boolean {
         marker.showInfoWindow()
         return true

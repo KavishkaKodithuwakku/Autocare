@@ -8,7 +8,7 @@
     android:padding="12dp"
     android:clickable="true">
 
-
+    <!-- Circular Profile Image -->
     <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/profileImage"
         android:layout_width="50dp"

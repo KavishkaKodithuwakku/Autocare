@@ -10,6 +10,7 @@ import com.example.autocare.AboutAutoCareActivity
 import com.example.autocare.ContactSupportActivity
 import com.example.autocare.Onboard.ForgotPasswordActivity
 import com.example.autocare.Onboard.MechanicLoginActivity
+import com.example.autocare.Onboard.UserSelectionActivity
 import com.example.autocare.R
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.*
@@ -92,7 +93,7 @@ class MechanicProfileActivity : AppCompatActivity() {
         btnLogout.setOnClickListener {
             FirebaseAuth.getInstance().signOut()
             Toast.makeText(this, "Logging out...", Toast.LENGTH_SHORT).show()
-            val intent = Intent(this, MechanicLoginActivity::class.java)
+            val intent = Intent(this, UserSelectionActivity::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(intent)
         }
