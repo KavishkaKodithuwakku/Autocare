@@ -85,12 +85,12 @@ class AddGarageActivity : AppCompatActivity() {
 
         val garageData = hashMapOf(
             "email" to email,
-            "name" to garageName,
+            "garageName" to garageName,
             "contact" to contact,
             "latitude" to selectedLatitude,
             "longitude" to selectedLongitude,
             "rating" to 0.0,
-            "isListed" to true // 🛑 Map එකේ පෙන්වයි
+            "isListed" to true
         )
 
         db.collection("mechanics")

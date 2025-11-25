@@ -123,7 +123,7 @@ class AddReminderActivity : AppCompatActivity() {
 
         val calendar = Calendar.getInstance().apply {
             time = dueDate
-            add(Calendar.DAY_OF_MONTH, -1) // 1 day before reminder
+            add(Calendar.DAY_OF_MONTH, -7)
             set(Calendar.HOUR_OF_DAY, 1)
             set(Calendar.MINUTE, 19)
             set(Calendar.SECOND, 0)

@@ -1,6 +1,6 @@
-package com.example.autocare.repositories
+package com.example.autocare
 
-import com.example.autocare.models.Message
+import com.example.autocare.Message
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
 import com.google.firebase.storage.FirebaseStorage
@@ -16,16 +16,36 @@ class ChatRepository {
             .collection("messages")
             .orderBy("timestamp")
             .addSnapshotListener { snap, err ->
-                if (err != null) return@addSnapshotListener
-                val list = snap?.documents?.mapNotNull { it.toObject(Message::class.java) } ?: emptyList()
+                if (err != null) {
+                    err.printStackTrace()
+                    return@addSnapshotListener
+                }
+                val list = snap?.documents?.mapNotNull { doc ->
+                    val msg = doc.toObject(Message::class.java)
+                    // Ensure message has the document ID for delete functionality
+                    msg?.copy(id = doc.id)
+                } ?: emptyList()
                 onChange(list)
             }
     }
 
     fun sendMessage(chatId: String, message: Message, callback: (Boolean, Exception?) -> Unit) {
         val ref = db.collection("chats").document(chatId).collection("messages").document()
-        val msg = message.copy(id = ref.id)
+        val msg = message.copy(id = ref.id, status = "sent")
         ref.set(msg)
+            .addOnSuccessListener {
+                // Mark as delivered immediately after sending
+                updateMessageStatus(chatId, ref.id, "delivered") { _, _ -> }
+                callback(true, null)
+            }
+            .addOnFailureListener { e -> callback(false, e) }
+    }
+
+    fun updateMessageStatus(chatId: String, messageId: String, status: String, callback: (Boolean, Exception?) -> Unit) {
+        db.collection("chats").document(chatId)
+            .collection("messages")
+            .document(messageId)
+            .update("status", status)
             .addOnSuccessListener { callback(true, null) }
             .addOnFailureListener { e -> callback(false, e) }
     }
@@ -48,5 +68,33 @@ class ChatRepository {
                 docRef.set(map)
             }
         }
+    }
+
+    fun deleteMessage(chatId: String, messageId: String, callback: (Boolean, Exception?) -> Unit) {
+        db.collection("chats").document(chatId)
+            .collection("messages")
+            .document(messageId)
+            .delete()
+            .addOnSuccessListener { callback(true, null) }
+            .addOnFailureListener { e -> callback(false, e) }
+    }
+
+    fun deleteChat(chatId: String, callback: (Boolean, Exception?) -> Unit) {
+        // Delete all messages in the chat first
+        db.collection("chats").document(chatId)
+            .collection("messages")
+            .get()
+            .addOnSuccessListener { messagesSnapshot ->
+                val batch = db.batch()
+                messagesSnapshot.documents.forEach { doc ->
+                    batch.delete(doc.reference)
+                }
+                // Delete the chat document
+                batch.delete(db.collection("chats").document(chatId))
+                batch.commit()
+                    .addOnSuccessListener { callback(true, null) }
+                    .addOnFailureListener { e -> callback(false, e) }
+            }
+            .addOnFailureListener { e -> callback(false, e) }
     }
 }

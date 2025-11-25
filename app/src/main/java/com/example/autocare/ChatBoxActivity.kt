@@ -9,16 +9,19 @@ import android.view.View
 import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.example.autocare.adapters.ChatAdapter
-import com.example.autocare.models.Message
-import com.example.autocare.repositories.ChatRepository
+import com.example.autocare.ChatAdapter
+import com.example.autocare.Message
+import com.example.autocare.ChatRepository
 import com.google.firebase.firestore.FirebaseFirestore
-import kotlinx.coroutines.CoroutineScope
+import com.google.firebase.firestore.ListenerRegistration
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class ChatBoxActivity : AppCompatActivity() {
     private val PICK_IMAGE = 2001
@@ -28,6 +31,7 @@ class ChatBoxActivity : AppCompatActivity() {
     private lateinit var recycler: RecyclerView
     private lateinit var input: EditText
     private lateinit var sendBtn: ImageButton
+    private lateinit var photoBtn: ImageButton
     private val messages = mutableListOf<Message>()
     private lateinit var adapter: ChatAdapter
 
@@ -35,6 +39,7 @@ class ChatBoxActivity : AppCompatActivity() {
     private lateinit var myRole: String
     private lateinit var otherId: String
     private lateinit var chatId: String
+    private var messageListener: ListenerRegistration? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -69,15 +74,56 @@ class ChatBoxActivity : AppCompatActivity() {
         recycler = findViewById(R.id.recyclerMessages)
         input = findViewById(R.id.messageInput)
         sendBtn = findViewById(R.id.sendButton)
+        photoBtn = findViewById(R.id.photoButton)
 
-        adapter = ChatAdapter(messages, myId)
+        adapter = ChatAdapter(
+            messages = messages,
+            currentUserId = myId,
+            onPhotoClick = { imageUrl ->
+                // Open full screen image viewer
+                if (!imageUrl.isNullOrEmpty()) {
+                    try {
+                        val intent = Intent(this, FullScreenImageActivity::class.java)
+                        intent.putExtra("imageUrl", imageUrl)
+                        startActivity(intent)
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                        Toast.makeText(this, "Unable to open image", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            },
+            onPhotoLongPress = { message ->
+                // Show delete confirmation for photo
+                if (message.senderId == myId) {
+                    showDeleteConfirmation(message, isPhoto = true)
+                }
+            },
+            onMessageLongPress = { message ->
+                // Show delete confirmation for message
+                if (message.senderId == myId) {
+                    showDeleteConfirmation(message, isPhoto = false)
+                }
+            }
+        )
         recycler.layoutManager = LinearLayoutManager(this)
         recycler.adapter = adapter
 
+        // Photo button click - open image picker
+        photoBtn.setOnClickListener {
+            pickImage()
+        }
+
+        // Send button click - send text message
         sendBtn.setOnClickListener {
             val txt = input.text.toString().trim()
             if (txt.isNotEmpty()) {
-                val msg = Message(senderId = myId, senderRole = myRole, text = txt)
+                val msg = Message(
+                    senderId = myId,
+                    senderRole = myRole,
+                    text = txt,
+                    timestamp = System.currentTimeMillis(),
+                    status = "sent"
+                )
                 repo.sendMessage(chatId, msg) { ok, ex ->
                     if (ok) runOnUiThread { input.text.clear() }
                     else {
@@ -87,33 +133,59 @@ class ChatBoxActivity : AppCompatActivity() {
                         }
                     }
                 }
-            } else {
-                pickImage()
             }
         }
 
-        repo.listenMessages(chatId) { list ->
+        // Load messages with real-time listener
+        messageListener = repo.listenMessages(chatId) { list ->
             runOnUiThread {
-                messages.clear()
-                messages.addAll(list)
-                adapter.notifyDataSetChanged()
-                if (messages.isNotEmpty()) recycler.scrollToPosition(messages.size - 1)
+                try {
+                    messages.clear()
+                    messages.addAll(list)
+                    adapter.notifyDataSetChanged()
+                    if (messages.isNotEmpty()) {
+                        recycler.scrollToPosition(messages.size - 1)
+                        // Mark incoming messages as delivered and seen
+                        markIncomingMessagesAsSeen(list)
+                    }
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
             }
         }
 
-        // header info
+        // header info - try users collection first, then mechanics
         val profileThumb = findViewById<android.widget.ImageView>(R.id.profileThumb)
         val chatName = findViewById<android.widget.TextView>(R.id.chatName)
         db.collection("users").document(otherId).get().addOnSuccessListener { doc ->
-            chatName.text = doc.getString("name") ?: otherId
-            val url = doc.getString("profileUrl")
-            if (!url.isNullOrEmpty()) com.bumptech.glide.Glide.with(this).load(url).into(profileThumb)
+            if (doc.exists()) {
+                chatName.text = doc.getString("name") ?: otherId
+                val url = doc.getString("profileUrl")
+                if (!url.isNullOrEmpty()) {
+                    com.bumptech.glide.Glide.with(this).load(url).into(profileThumb)
+                }
+            } else {
+                // Try mechanics collection
+                db.collection("mechanics").document(otherId).get().addOnSuccessListener { mechanicDoc ->
+                    if (mechanicDoc.exists()) {
+                        chatName.text = mechanicDoc.getString("name") ?: otherId
+                        val url = mechanicDoc.getString("profileUrl") ?: mechanicDoc.getString("profileImageUrl")
+                        if (!url.isNullOrEmpty()) {
+                            com.bumptech.glide.Glide.with(this).load(url).into(profileThumb)
+                        }
+                    } else {
+                        chatName.text = otherId
+                    }
+                }
+            }
         }
-        findViewById<View?>(R.id.btnBack)?.setOnClickListener { onBackPressed() }
+        findViewById<View?>(R.id.btnBack)?.setOnClickListener {
+            onBackPressedDispatcher.onBackPressed()
+        }
     }
 
     private fun makeChatId(a: String, b: String): String {
-        return if (a < b) "${a}_${b}" else "${b}_${a}"
+        return if (a < b) "${a}${b}" else "${b}${a}"
     }
 
     private fun pickImage() {
@@ -128,10 +200,19 @@ class ChatBoxActivity : AppCompatActivity() {
             val uri: Uri = data.data ?: return
             val inputStream = contentResolver.openInputStream(uri) ?: return
             val bytes = inputStream.readBytes()
-            CoroutineScope(Dispatchers.Main).launch {
+            lifecycleScope.launch {
                 try {
-                    val imageUrl = repo.uploadImage(chatId, bytes)
-                    val msg = Message(senderId = myId, senderRole = myRole, text = null, imageUrl = imageUrl)
+                    val imageUrl = withContext(Dispatchers.IO) {
+                        repo.uploadImage(chatId, bytes)
+                    }
+                    val msg = Message(
+                        senderId = myId,
+                        senderRole = myRole,
+                        text = null,
+                        imageUrl = imageUrl,
+                        timestamp = System.currentTimeMillis(),
+                        status = "sent"
+                    )
                     repo.sendMessage(chatId, msg) { ok, ex ->
                         if (!ok) {
                             ex?.printStackTrace()
@@ -148,5 +229,50 @@ class ChatBoxActivity : AppCompatActivity() {
                 }
             }
         }
+    }
+
+    private fun showDeleteConfirmation(message: Message, isPhoto: Boolean) {
+        val messageText = if (isPhoto) "this photo" else "this message"
+        AlertDialog.Builder(this)
+            .setTitle("Delete Message")
+            .setMessage("Are you sure you want to delete $messageText?")
+            .setPositiveButton("Yes") { _, _ ->
+                deleteMessage(message)
+            }
+            .setNegativeButton("No", null)
+            .show()
+    }
+
+    private fun markIncomingMessagesAsSeen(messages: List<Message>) {
+        // Mark all incoming messages as seen
+        messages.forEach { msg ->
+            if (msg.senderId != myId && msg.status != "seen" && msg.id.isNotEmpty()) {
+                repo.updateMessageStatus(chatId, msg.id, "seen") { _, _ -> }
+            }
+        }
+    }
+
+    private fun deleteMessage(message: Message) {
+        if (message.id.isEmpty()) {
+            Toast.makeText(this, "Cannot delete message", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        repo.deleteMessage(chatId, message.id) { success, exception ->
+            runOnUiThread {
+                if (success) {
+                    Toast.makeText(this, "Message deleted", Toast.LENGTH_SHORT).show()
+                } else {
+                    exception?.printStackTrace()
+                    Toast.makeText(this, "Failed to delete message", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        messageListener?.remove()
+        messageListener = null
     }
 }
