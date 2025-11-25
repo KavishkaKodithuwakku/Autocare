@@ -1,4 +1,4 @@
-package com.example.autocare.models
+package com.example.autocare
 
 data class Message(
     val id: String = "",
@@ -6,5 +6,6 @@ data class Message(
     val senderRole: String = "", // "user" or "mechanic"
     val text: String? = null,
     val imageUrl: String? = null,
-    val timestamp: Long = System.currentTimeMillis()
+    val timestamp: Long = System.currentTimeMillis(),
+    val status: String = "sent" // "sent", "delivered", "seen"
 )

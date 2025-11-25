@@ -14,12 +14,28 @@
         android:visibility="gone"
         android:layout_marginEnd="8dp"/>
 
-    <TextView
-        android:id="@+id/msgText"
+    <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:orientation="vertical"
         android:background="@drawable/bg_outgoing"
-        android:padding="12dp"
-        android:textColor="#FFFFFF"
-        android:textSize="16sp" />
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/msgText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/msgStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:textColor="#CCCCCC"
+            android:textSize="10sp"
+            android:text="sent"
+            android:paddingTop="4dp" />
+    </LinearLayout>
 </LinearLayout>

@@ -1,4 +1,4 @@
-package com.example.autocare.adapters
+package com.example.autocare
 
 import android.view.LayoutInflater
 import android.view.View
@@ -12,7 +12,8 @@ import com.example.autocare.models.ChatListItem
 
 class ChatListAdapter(
     private val items: List<ChatListItem>,
-    private val onItemClick: (ChatListItem) -> Unit
+    private val onItemClick: (ChatListItem) -> Unit,
+    private val onItemLongPress: (ChatListItem) -> Unit
 ) : RecyclerView.Adapter<ChatListAdapter.VH>() {
 
     inner class VH(view: View) : RecyclerView.ViewHolder(view) {
@@ -41,6 +42,10 @@ class ChatListAdapter(
         }
 
         holder.itemView.setOnClickListener { onItemClick(item) }
+        holder.itemView.setOnLongClickListener {
+            onItemLongPress(item)
+            true
+        }
     }
 
     override fun getItemCount(): Int = items.size

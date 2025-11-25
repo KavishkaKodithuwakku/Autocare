@@ -37,7 +37,7 @@ class UserSelectionActivity : AppCompatActivity() {
         }
 
         buttonMechanic.setOnClickListener {
-            val intent = Intent(this, LoginActivity::class.java)
+            val intent = Intent(this, MechanicLoginActivity::class.java)
             intent.putExtra("role", "mechanic")
             startActivity(intent)
         }
