@@ -68,7 +68,7 @@ class DocumentFragment : Fragment() {
         loadDocumentsFromFirestore()
     }
 
-    // --- Upload file to Firebase Storage
+    //  Upload file to Firebase Storage
     private fun uploadPdfToFirebase(uri: Uri) {
         val fileName = "document_${System.currentTimeMillis()}.pdf"
         val storageRef = storage.reference.child("documents/$fileName")
@@ -103,7 +103,7 @@ class DocumentFragment : Fragment() {
             }
     }
 
-    // --- Load documents from Firestore
+    //  Load documents from Firestore
     private fun loadDocumentsFromFirestore() {
         db.collection("documents")
             .get()

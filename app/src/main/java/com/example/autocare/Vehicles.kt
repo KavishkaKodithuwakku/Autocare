@@ -22,4 +22,5 @@ data class Vehicles(
     override fun toString(): String {
         return "$make $model ($licensePlate)"
     }
+
 }

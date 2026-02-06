@@ -96,7 +96,7 @@ class GenerateReportActivity : AppCompatActivity() {
                 else -> emptyList()
             }
 
-            // Pass full vehicle object via intent
+            //Pass full vehicle object via intent
             val intent = Intent(this, ReportPreviewActivity::class.java).apply {
                 putExtra("reportType", selectedRadio)
                 putStringArrayListExtra("reportData", ArrayList(reportList))

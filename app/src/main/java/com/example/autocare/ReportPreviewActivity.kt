@@ -57,7 +57,7 @@ class ReportPreviewActivity : AppCompatActivity() {
 
         tvReportType.text = reportType
 
-        // Build details text
+        //Build details text
         tvDetails.text = buildString {
             append("$detailsHeader\n")
             append("Start Date: $startDate\nEnd Date: $endDate\n\n")
